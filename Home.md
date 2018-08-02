@@ -495,6 +495,37 @@ public function Handler()
 
 ### HTML
 
+В разделе _HTML_, помимо самого html используется **TWIG** - компилирующий обработчик шаблонов с открытым исходным кодом, написанный на языке программирования PHP, информацию по нему легко можно найти в интернете.
+
+_Примеры_:
+
+```html
+
+```
+
+```html
+{% for group in part.thisgroups.items %} // запрос переменных part
+    {% for record in part.gvalues[group.id].items %}
+        <div id="id-{{ record.id }}" class="block">
+            <div class="photo"><a href="{{ record.url }}"><img src="{{ record.image }}" class="image" alt="{{ record.image_alt }}" /></a></div>
+            <h2 class="name"><a href="{{ record.url }}">{{ record.name }}</a></h2>
+            {% if record.fields.info %} // произвольная переменная
+                <p class="info-block">{{ record.fields.info }}</p>
+            {% else %}
+                <p class="info-block">No info</p>
+            {% endif %}
+            <div class="description">{{ record.note }}</div>
+            <a href="{{ record.url }}" class="btn" >Read more</a>
+        </div>
+    {% endfor %}
+{% endfor %}
+```
+
+
+```html
+{% for group in part.thisgroups.items %}
+```
+
 ### Контроллер
 
 ### CSS
