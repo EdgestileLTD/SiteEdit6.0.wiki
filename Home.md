@@ -297,45 +297,45 @@ _Аргумент_ принимает значения задаваемые в �
 
 ### part (массив переменных текущего раздела)
 
-Данный массив хранит переменные записей групп
+Данный массив хранит переменные записей групп.
 
-[part]
-	- [groups]
-	- [valuesCount]
-	- [values]
-		- [count]
-		- [items]
-			- [id]
-			- [idParent]
-			- [idSection]
-			- [idLang]
-			- [name]
-			- [code]
-			- [url]
-			- [note]
-			- [isDatePublic]
-			- [datePublic]
-			- [pageTitle]
-			- [metaTitle]
-			- [metaKeywords]
-			- [metaDescription]
-			- [visible]
-			- [sort]
-			- [visits]
-			- [updatedAt]
-			- [createdAt]
-			- [image]
-			- [groups]
+- _part_
+	- _groups_
+	- _valuesCount_
+	- _values_
+		- _count_
+		- _items_
+			- _id_
+			- _idParent_
+			- _idSection_
+			- _idLang_
+			- _name_
+			- _code_
+			- _url_
+			- _note_
+			- _isDatePublic_
+			- _datePublic_
+			- _pageTitle_
+			- _metaTitle_
+			- _metaKeywords_
+			- _metaDescription_
+			- _visible_
+			- _sort_
+			- _visits_
+			- _updatedAt_
+			- _createdAt_
+			- _image_
+			- _groups_
 				- ...
-			- [rating]
-			- [comments]
-			- [image_prev]
-			- [files]
-				- [count]
-					- [items]
+			- _rating_
+			- _comments_
+			- _image_prev_
+			- _files_
+				- _count_
+					- _items_
 						- ...
-			- [fields]
-				- [spec] => STYLIST
+			- _fields_
+				- _spec_ `STYLIST`
 
 
 ### handler (ссылка на слушающий метод контроллера)
