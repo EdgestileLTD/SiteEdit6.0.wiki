@@ -79,11 +79,11 @@ _Структура_ имеет следующий вид:
 - _псевдоним модуля_ [обязательно] `'<имя модуля>.<метод(main, item, group)>'`
 - _псевдоним раздела_ [опционально] `'home'` если нет - берет из псевдонима модуля
 - _аргументы_ [опционально] `{'limit':1000}` принимает один из:
-    - _limit_ [числовое] лимит
-    - _offset_ [числовое] смещение
-    - _sort_ [массив] сортировка
-    - _filter_ [массив] фильтрация записей
-    - _search_ [массив] поиск
+    - _limit_ {числовое} лимит
+    - _offset_ {числовое} смещение
+    - _sort_ {массив} сортировка
+    - _filter_ {массив} фильтрация записей
+    - _search_ {массив} поиск
 
 
 #### limit (лимит)
@@ -299,43 +299,159 @@ _Аргумент_ принимает значения задаваемые в �
 
 Данный массив хранит переменные разделов, групп, записей.
 
-- _part_
-	- _groups_
-	- _valuesCount_
-	- _values_
-		- _count_
-		- _items_
-			- _id_
-			- _idParent_
-			- _idSection_
-			- _idLang_
-			- _name_
-			- _code_
-			- _url_
-			- _note_
-			- _isDatePublic_
-			- _datePublic_
-			- _pageTitle_
-			- _metaTitle_
-			- _metaKeywords_
-			- _metaDescription_
-			- _visible_
-			- _sort_
-			- _visits_
-			- _updatedAt_
-			- _createdAt_
-			- _image_
-			- _groups_
-				- ...
-			- _rating_
-			- _comments_
-			- _image_prev_
-			- _files_
-				- _count_
-					- _items_
-						- ...
-			- _fields_
-				- _spec_ `STYLIST`
+- _part_ {массив}
+    - _args_ {массив} аргументы
+        - _limit_ {числовое} максимальное число выводимых записей
+	- _groups_ {массив} данные по группам
+    	- _count_ {числовое} количество групп
+    	- __items__ {массив} значения групп
+	- _valuesCount_ {числовое} количество записе
+	- _values_ {массив} значения
+		- _count_ {числовое} количество значений
+		- _items_ {массив} записей
+    		- `0` запись 1
+    			- _id_ {числовое} индетефикатор записи
+    			- _idParent_ {числовое} индетефикатор родителя
+    			- _idSection_ {числовое} индетефикатор сектора
+    			- _name_ {строка} имя
+    			- _code_ {строка} код
+    			- _url_ {строка} адрес
+    			- _note_ {строка} заметка
+    			- _datePublic_ {строка} дата публикации
+    			- _pageTitle_ {строка} заголовок страницы
+    			- _metaTitle_ {строка} мета заголовок страницы
+    			- _metaKeywords_ {строка} мета ключевые слова
+    			- _metaDescription_ {строка} мета описание
+    			- _visible_ {логическая} видимость `true` - отображать
+    			- _sort_ {числовое} позиция в списке
+    			- _visits_ {числовое} количество просмотров
+    			- _updatedAt_ {строка} дата последнего обновления
+    			- _createdAt_ {строка} дата создания
+    			- _image_ {строка} главное изображение товара
+    			- __groups__ {массив} категории записи
+    			- _rating_ {числовое} рейтинг записи
+    			- _commentsCount_ {числовое} количество коментариев
+    			- _imagePrev_ {строка} адрес предпоказ-изображения записи
+    			- _files_ {массив} файлы записи
+    				- _count_ {числовое} количество файлов
+					- __items__ {массив} данные по файлам
+    			- _fields_ {массив} поля
+    				- _spec_ `STYLIST`
+			- `1` запись 2 ...
+- _thisgroups_ {массив} массив по категориям
+    - __items__ {массив} массив данных по категориям
+        - `0`
+        - `1`
+- _groupId_ {числовое} индетефикатор группы
+
+
+```
+[args] => Array
+        (
+            [limit] => 3
+        )
+
+    [groups] => Array
+        (
+            [count] => 0
+            [items] => Array
+                (
+                )
+
+        )
+
+    [valuesCount] => 3
+    [values] => Array
+        (
+            [count] => 3
+            [items] => Array
+                (
+                    [0] => Array
+                        (
+                            [id] => 24
+                            [idParent] =>
+                            [idSection] => 5
+                            [idLang] =>
+                            [name] => MARY FRUITION
+                            [code] => mary-fruition
+                            [url] => /specialist/mary-fruition
+                            [note] => Before setting up her own salon, Mary's been working at a prestigious SPA venue in North Carolina...
+
+
+
+                            [isDatePublic] => 0
+                            [datePublic] => 0000-00-00 00:00:00
+                            [pageTitle] => s1
+                            [metaTitle] => s2
+                            [metaKeywords] => s3
+                            [metaDescription] => s4
+                            [visible] => 1
+                            [sort] => 0
+                            [visits] => 1
+                            [updatedAt] => 2018-07-30 09:12:44
+                            [createdAt] => 2018-07-27 11:14:12
+                            [image] => /apps/cache/68b7da7149563baa373723e89a2c5941_m800.jpg
+                            [groups] => Array
+                                (
+                                    [0] =>
+                                )
+
+                            [rating] => 0
+                            [comments] => 0
+                            [image_prev] => /apps/cache/68b7da7149563baa373723e89a2c5941_m250x250.jpg
+                            [files] => Array
+                                (
+                                    [count] => 0
+                                    [items] => Array
+                                        (
+                                        )
+
+                                )
+
+                            [fields] => Array
+                                (
+                                    [spec] => STYLIST
+                                )
+
+                        )
+
+
+
+
+
+
+[thisgroups] => Array
+        (
+            [items] => Array
+                (
+                    [] => Array
+                        (
+                        )
+
+                )
+
+        )
+
+    [groupId] =>
+```
+
+_Примеры вывода переменных part_:
+
+```html
+{% for record in part.values.items %} // запрос переменных part
+	<div id="id-{{ record.id }}" class="block">
+		<div class="photo"><a href="{{ record.url }}"><img src="{{ record.image }}" class="image" alt="{{ record.image_alt }}" /></a></div>
+		<h2 class="name"><a href="{{ record.url }}">{{ record.name }}</a></h2>
+		{% if record.fields.info %} // произвольная переменная
+			<p class="info-block">{{ record.fields.info }}</p>
+		{% else %}
+			<p class="info-block">No info</p>
+		{% endif %}
+		<div class="description">{{ record.note }}</div>
+		<a href="{{ record.url }}" class="btn" >Read more</a>
+	</div>
+{% endfor %}
+```
 
 
 ### handler (ссылка на слушающий метод контроллера)
