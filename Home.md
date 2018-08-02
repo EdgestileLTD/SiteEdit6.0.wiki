@@ -344,7 +344,7 @@ _Аргумент_ принимает значения задаваемые в �
 
 Метод `handler` создается в _Контроллере_ модуля. Данный метод позволяет **в любой момент** обратиться к _Контроллеру_ из _JavaScript_.
 
-_Пример вызова метода_ `handler`:
+_Пример вызова метода_ `handler` [JavaScript]:
 
 ```js
 $("#partner-form").on('submit', function(e){
@@ -377,7 +377,7 @@ $("#partner-form").on('submit', function(e){
 });
 ```
 
-_Пример метода_ `handler`:
+_Пример метода_ `handler` [Контроллер]:
 
 ```php
 public function Handler()
