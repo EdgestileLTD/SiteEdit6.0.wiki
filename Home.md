@@ -297,7 +297,7 @@ _Аргумент_ принимает значения задаваемые в �
 
 ### part (массив переменных текущего раздела)
 
-Данный массви хранит переменные записей групп
+Данный массив хранит переменные записей групп
 
 [part]
 	- [groups]
@@ -343,6 +343,46 @@ _Аргумент_ принимает значения задаваемые в �
 Содержит динамические URL к методу `handler` текущего модуля. Используется для ассинхронных запросов из _JavaScript_.
 
 Метод `handler` создается в _Контроллере_ модуля. Данный метод позволяет **в любой момент** обратиться к _Контроллеру_ из _JavaScript_.
+
+_Пример метода_ `handler`:
+
+```php
+public function Handler()
+{
+    $response = array();
+
+    $email = trim($_REQUEST['email']);
+    $phone = trim($_REQUEST['phone']);
+    $name = trim($_REQUEST['name']);
+
+    if (!$this->validateName($name)) {
+        $response['error'] = 'Необходимо указать имя!';
+    }
+    elseif (!$this->validateEmail($email)) {
+        $response['error'] = 'Необходимо указать корректный email!';
+    }
+    elseif (!$this->validatePhone($phone)) {
+        $response['error'] = 'Необходимо указать корректный номер телефона!';
+    }
+    elseif (!$this->validateCapcha()) {
+        $response['error'] = 'Укажите, что Вы не робот!';
+    }
+    else {
+        $mail = new plugin_emailtemplates();
+        $macros = $this->fetchMacros();
+        if (!$result = $mail->sendmail('getplan', $macros)) {
+            $response['error'] = 'Во время отправки произошла ошибка! Попробуйте позднее.';
+        }
+        else {
+            $mail2 = new plugin_emailtemplates($email);
+            $result = $mail2->sendmail('planclient', $macros, 0, BASE_DIR . '/se/files/file.pdf');
+            $response['success'] = 'Ваша заявка успешно отправлена!';
+        }
+    }
+
+    echo json_encode($response);
+}
+```
 
 ### HTML
 
