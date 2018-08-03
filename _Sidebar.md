@@ -1,0 +1,770 @@
+# Меню Структура
+
+
+Компонентами раздела `Структура` являются  шаблоны и модули.
+
+## Подменю Редактор шаблона
+
+- добавить: вводится имя шаблона, так же сразу можно создать страницу с этим шаблоном
+- удалить
+- сохранить
+- вставить ссылку: позволяет вставить в код редактора шаблона динамическую ссылку на страницу (что позволяет избавиться от битых ссылок при изменении URL страниц). Имеет синтаксис `{{ url('aservices') }}` - функция динамической ссылки по псевдониму. Имеет структуру `{{ url('<флаг><псевдоним>') }}`
+    - `a` - флаг страницы
+    - `g` - флаг группы раздела
+    - `s` - флаг записи раздела
+    - `l` - флаг ссылки
+    - Пример:
+```
+<a href="{{ url('aspecialists') }}">Ссылка</a>
+```
+- вставить модуль
+    - Пример:
+```
+{{ module('preview_card.item') }}
+```
+
+
+- селектор шаблона (из созданных)
+- растянуть на весь экран
+
+
+
+### Переменные
+
+Вставки переменных в код производятся по средству двойных фигурных скобок `{{<переменная>}}`
+
+_Пример_:
+
+```
+<title>Stephania {{ pageTitle }}</title>
+```
+
+Присутствуют переменные следующих _типов_:
+
+- _pageTitle_ Заголовок страницы `Новости`
+- _metaTitle_ МЕТА-заголовок `Новости`
+- _metaKeywords_ Ключевые слова
+- _metaDescription_ META-описание
+- _url_ массив адреса:
+    - _alias_ <флаг><псевдоним страницы> `snews`
+    - _this_ адрес ` /news/novost-2`
+    - _page_ URL страницы `/news`
+- _req_ массив запроса:
+    - _uri_ адрес запроса ` /news/novost-2`
+    - _get_ get параметр
+    - _post_ post параметр
+    - _code_ переменная используемая в ссылки (связан например с кодом записи раздела) `/news/{id}`, `/news/{code}`
+    - _page_ URL страницы `/news`
+- _section_ ид раздела `38`
+- _user_ массив данных авторизованного пользователя **TODO**
+
+### Модули
+
+Вставки модулей в код производятся по средству двойных фигурных скобок `{{<модуль>}}`
+
+_Пример_:
+
+```
+{{ module('banner_block.main', 'home', {'filter':{'groups':{'code':'cat_banners'}}}) }}
+```
+
+_Структура_ имеет следующий вид:
+
+```
+{{ module(<псевдоним модуля>, <псевдоним раздела>, <аргументы>) }}
+```
+
+Модуль принимает следующие _значения_:
+
+- _псевдоним модуля_ [обязательно] `'<имя модуля>.<метод(main, item, group)>'`
+- _псевдоним раздела_ [опционально] `'home'` если нет - берет из псевдонима модуля
+- _аргументы_ [опционально] `{'limit':1000}` принимает один из:
+    - _limit_ {числовое} лимит
+    - _offset_ {числовое} смещение
+    - _sort_ {массив} сортировка
+    - _filter_ {массив} фильтрация записей
+    - _search_ {массив} поиск
+
+
+#### limit (лимит)
+
+_Пример_:
+
+```
+'limit':1000
+```
+
+Числовое, указывается максимальное количество выводимых записей
+
+
+#### offset (смещение)
+
+_Пример_:
+
+```
+'offset':5
+```
+
+Числовое, указывает смещение (сдвиг) начала вывода на N записей. Другими словами если offset = 5 идет выдача начиная с пятой записи
+
+
+#### sort (сортировка)
+
+Массив, определяет порядок сортировки. Передается _Поле_ и _Направление_ (по возрастанию/по убыванию)
+
+_Пример_:
+
+```
+'sort': {'field':'name', 'direction':'asc'}
+```
+
+Аргумент принимает следующие _значения_:
+
+- _Поле_ `field` принимает одно из следующих значений:
+    - `'id'`
+    - `'url'`
+    - `'name'`
+    - `'note'`
+    - `'code'`
+    - `'date_public'`
+    - `'page_title'`
+    - `'meta_title'`
+    - `'meta_keywords'`
+    - `'meta_description'`
+    - если _не задано или задано неправильно_ - сортировка идет согласно порядку заданному в списке записей
+- _Направление_ `direction` принимает одно из следующих значений:
+    - `'asc'` по возрастанию
+    - `'desc'` по убыванию
+
+
+#### filter (фильтрация)
+
+Массив, определяет порядок фильтрации значений. Передается _тип_
+
+_Пример_:
+
+```
+'filter':{'groups':{'code':'cat_banners'}}
+```
+
+_Структура_ имеет следующий вид:
+
+```
+'filter':{<тип>:{<поле1>:<значение_поля1>, <поле2>:{<значение_поля2.1>, <значение_поля2.2>}, ...}}
+```
+
+Аргумент принимает следующие _значения_:
+
+- _groups_ фильтрация по группам записей
+    - `'id'`
+    - `'code'`
+    - `'name'`
+    - `'note'`
+    - `'page_title'`
+    - `'meta_title'`
+    - `'meta_keywords'`
+    - `'meta_description'`
+- _collections_ фильтрация по записям
+    - `'id'`
+    - `'code'`
+    - `'name'`
+    - `'url'`
+    - `'note'`
+    - `'page_title'`
+    - `'meta_title'`
+    - `'meta_keywords'`
+    - `'meta_description`
+- _fields_ фильтрация по дополнительным параметрам
+    - задается код, который берется из доп. параметров меню `Разделы`.
+
+
+#### search (поиск)
+
+Массив, определяет порядок поиска значений. Передается _поле_, _значение_, *параметр поиска в БД*
+
+_Пример_:
+
+```
+'search': {'field':'name', 'value':'name_unut1', 'sign':'='}
+```
+
+Аргумент принимает следующие _значения_:
+
+- _поле_ `field` задается поле поиска. Передается/ются (при нескольких значениях: в строчку через запятую без пробелов `'name,note'`) следующие значения:
+    - `'id'`
+    - `'url'`
+    - `'name'`
+    - `'note'`
+    - `'code'`
+    - `'date_public'`
+    - `'page_title'`
+    - `'meta_title'`
+    - `'meta_keywords'`
+    - `'meta_description'`
+- _значение_ `value` задается искомое значение
+- *параметр поиска в БД* `sign` задается параметр _SQL_ запроса. Одно из следующих значений:
+    - `'LIKE'` устанавливает соответствие символьной строки с шаблоном
+    - `'IN'` устанав. соотв. со значением в списке
+    - `'='` устанав. соотв. со значением
+
+
+
+### URL
+
+Ссылки на страницы устанавливается динамически (что позволяет избавиться от битых ссылок при изменении URL страниц).
+
+_Пример в контексте_:
+
+```
+<a href="{{ url('aspecialists') }}">Ссылка</a>
+```
+
+_Пример_:
+
+```
+{{ url('aservices') }}
+```
+
+_Структура_ имеет следующий вид:
+
+```
+{{ url('<флаг><псевдоним>') }}
+```
+
+_Флаг_ принимает следующие значения:
+
+- `a` - флаг страницы
+- `g` - флаг группы раздела
+- `s` - флаг записи раздела
+- `l` - флаг ссылки
+
+#### URL с параметрами
+
+При вызове страниц можно задавать параметры
+
+_Пример_:
+
+```
+{{ url('snews', {'code':'novost-1'}) }}
+```
+
+_Структура_ имеет следующий вид:
+
+```
+{{ url(<флаг><псевдоним>, {<аргумент>:<переменная>}) }}
+```
+
+_Аргумент_ принимает значения задаваемые в меню `Разделы > Настройки > Задаем родительскую страницу > Шаблон ссылки на страницы записей`:
+
+```
+/departments/{code}
+```
+
+В данном примере определяется по параметру `code` (поле в БД). Возможные _значения_:
+
+- `id`
+- `code`
+
+
+## Подменю Редактор модуля
+
+Данный раздел отвечает за создание модулей для сайта.
+
+- _добавить модуль_
+- _удалить_
+- _сохранить_
+- _выбрать_ (HTML/Контроллер/CSS/JavaScript)
+    - `HTML` - верстка модуля
+    - `Контроллер`
+        - _main_ - отвечает за вывод текущей страница
+        - _item_ - внутренняя страница с содержанием одной записи
+        - _group_ - внутренняя страница с содержанием одно (выбранной) группы
+    - `CSS` - настройки css для модулей
+    - `JavaScript` - скрипты для отображения и работы с Ajax
+
+
+- _селектор модуля_ (из созданных)
+- _растянуть на весь экран_
+
+
+### Создание модуля
+
+- _Псевдоним модуля_: системное имя модуля для подключения. Имеет структуру `<имя контроллера>.<тип(main, item, group)>`
+- _Описание модуля_: краткое описание для разработчика
+- _Выбрать шаблон модуля_: образец готового модуля. Для ознакомления и использования в качестве основы
+- _Связать с разделом_: связка модуля с конкретным разделом (данными из меню `Разделы`)
+
+
+### part (массив переменных текущего раздела)
+
+Данный массив хранит переменные разделов, групп, записей.
+
+- _part_ {массив}
+    - _args_ {массив} содержит список переданных аргументов
+	- _groups_ {массив} данные по группам
+    	- _count_ {числовое} количество групп
+    	- _items_ {массив} значения групп
+        	- `[0]` {массив} запись 1
+            	- _id_ {числовое} индетефикатор группы
+            	- _idSection_ {числовое} индетефикатор раздела
+            	- _idParent_ {числовое} индетефикатор родителя
+            	- _name_ {строка} имя
+            	- _code_ {строка} код
+            	- _note_ {строка} текст записи (или описание)
+            	- _pageTitle_ {строка} заголовок страницы
+            	- _metaTitle_ {строка} мета заголовок страницы
+            	- _metaKeywords_ {строка} мета ключевые слова
+            	- _metaDescription_ {строка} мета описание
+            	- _sort_ {числовое} позиция в списке
+            	- _updatedAt_ {строка} дата последнего обновления
+            	- _createdAt_ {строка} дата создания
+            	- _url_ {строка} адрес
+            - `[1]` {массив} запись 2 ...
+	- _valuesCount_ {числовое} количество записе
+	- _values_ {массив} значения
+		- _count_ {числовое} количество значений
+		- _items_ {массив} записи
+    		- `[0]` {массив} запись 1
+    			- _id_ {числовое} индетефикатор записи
+    			- _idParent_ {числовое} индетефикатор родителя
+    			- _idSection_ {числовое} индетефикатор раздела
+    			- _name_ {строка} имя
+    			- _code_ {строка} код
+    			- _url_ {строка} адрес
+    			- _note_ {строка} текст записи (или описание)
+    			- _datePublic_ {строка} дата публикации
+    			- _pageTitle_ {строка} заголовок страницы
+    			- _metaTitle_ {строка} мета заголовок страницы
+    			- _metaKeywords_ {строка} мета ключевые слова
+    			- _metaDescription_ {строка} мета описание
+    			- _visible_ {логическая} видимость `true` - отображать
+    			- _sort_ {числовое} позиция в списке
+    			- _visits_ {числовое} количество просмотров
+    			- _updatedAt_ {строка} дата последнего обновления
+    			- _createdAt_ {строка} дата создания
+    			- _image_ {строка} главное изображение товара
+    			- _groups_ {массив} категории записи
+        			- `[0]` {числовое} индетефикатор группы
+    			- _rating_ {числовое} рейтинг записи
+    			- _commentsCount_ {числовое} количество коментариев
+    			- _imagePrev_ {строка} адрес предпоказ-изображения записи
+    			- _files_ {массив} файлы записи
+    				- _count_ {числовое} количество файлов
+					- _items_ {массив} данные по файлам
+    					- `[0]` {массив} запись 1
+        					- _file_ {строка} файл (с указанием расширения)
+        					- _title_ {строка} название файла
+        					- _description_ {строка} описание файла
+        					- _icon_ {строка} ссылка на изображение иконки
+        					- _url_ {строка} адрес изображения в URL
+    			- _fields_ {массив} поля
+    				- _~additionalVariable~_  код доп. переменной (задается в настройках раздела)
+			- `[1]` {массив} запись 2 ...
+- _gvalues_ {массив} записи принадлежащие группам
+    - `[3]` {массив} индетефикатор группы
+        - _items_ {массив} записи
+            - `[0]` {массив} запись
+                - _id_ {числовое} индетефикатор записи
+                - _idParent_ {числовое} индетефикатор родителя
+                - _idSection_ {числовое} индетефикатор раздела
+                - ... аналогично _part.values.items_ в данном списке
+- _thisgroups_ {массив} список подгрупп выбранной группы
+    - _items_ {массив} массив данных групп
+        - `[3]` {массив} индетефикатор группы
+            - _id_ {числовое} индетефикатор группы
+            - _idSection_ {числовое} индетефикатор раздела
+            - _idParent_ {числовое} индетефикатор родителя
+            - _name_ {строка} имя
+            - _code_ {строка} код
+            - _note_ {строка} текст записи (или описание)
+            - _pageTitle_ {строка} заголовок страницы
+            - _metaTitle_ {строка} мета заголовок страницы
+            - _metaKeywords_ {строка} мета ключевые слова
+            - _metaDescription_ {строка} мета описание
+            - _sort_ {числовое} позиция в списке
+            - _updatedAt_ {строка} дата последнего обновления
+            - _createdAt_ {строка} дата создания
+            - _url_ {строка} адрес изображения в URL
+- _groupId_ {числовое} индетефикатор группы
+
+_Примеры вывода переменных part_:
+
+```html
+{% for group in part.thisgroups.items %} // запрос переменных part
+	{% for record in part.gvalues[group.id].items %}
+		<div id="id-{{ record.id }}" class="block">
+			<div class="photo"><a href="{{ record.url }}"><img src="{{ record.image }}" class="image" alt="{{ record.image_alt }}" /></a></div>
+			<h2 class="name"><a href="{{ record.url }}">{{ record.name }}</a></h2>
+			{% if record.fields.info %} // произвольная переменная
+				<p class="info-block">{{ record.fields.info }}</p>
+			{% else %}
+				<p class="info-block">No info</p>
+			{% endif %}
+			<div class="description">{{ record.note }}</div>
+			<a href="{{ record.url }}" class="btn" >Read more</a>
+		</div>
+	{% endfor %}
+{% endfor %}
+```
+
+
+### handler (ссылка на слушающий метод контроллера)
+
+Содержит динамические URL к методу `handler` текущего модуля. Используется для ассинхронных запросов из _JavaScript_.
+
+Метод `handler` создается в _Контроллере_ модуля. Данный метод позволяет **в любой момент** обратиться к _Контроллеру_ из _JavaScript_.
+
+_Пример подключения метода_ `handler` [HTML]:
+
+```html
+<form id="partner-form" action="{{ handler }}" class="normal partner-form">
+```
+
+_Пример вызова метода_ `handler` [JavaScript]:
+
+```js
+$("#partner-form").on('submit', function(e){
+    e.preventDefault();
+    var form = $(this);
+    form.find('.error-message').remove();
+    form.find('.success-message').remove();
+    form.removeClass('form-with-message');
+    $.ajax({
+        url: form[0].action, // данный синтаксис указывает на вызов метода handler
+        type:"post",
+        dataType: 'json',
+        data: form.serialize(),
+        success:function(data){
+            if(data.error){
+                form.before('<div class="error-message">'+data.error+'</div>');
+                form.addClass('form-with-message');
+            }
+            else if(data.success){
+               form.before('<div class="success-message">'+data.success+'</div>');
+               form.addClass('form-with-message');
+               grecaptcha.reset();
+            }
+        },
+        error:function(data){
+            form.before('<div class="error-message error-message-form">Во время отправки произошла ошибка! Попробуйте позднее.</div>');
+            form.addClass('form-with-message');
+        }
+    });
+});
+```
+
+_Пример метода_ `handler` [Контроллер]:
+
+```php
+public function Handler()
+{
+    $response = array();
+
+    $email = trim($_REQUEST['email']);
+    $phone = trim($_REQUEST['phone']);
+    $name = trim($_REQUEST['name']);
+
+    if (!$this->validateName($name)) {
+        $response['error'] = 'Необходимо указать имя!';
+    }
+    elseif (!$this->validateEmail($email)) {
+        $response['error'] = 'Необходимо указать корректный email!';
+    }
+    elseif (!$this->validatePhone($phone)) {
+        $response['error'] = 'Необходимо указать корректный номер телефона!';
+    }
+    elseif (!$this->validateCapcha()) {
+        $response['error'] = 'Укажите, что Вы не робот!';
+    }
+    else {
+        $mail = new plugin_emailtemplates();
+        $macros = $this->fetchMacros();
+        if (!$result = $mail->sendmail('getplan', $macros)) {
+            $response['error'] = 'Во время отправки произошла ошибка! Попробуйте позднее.';
+        }
+        else {
+            $mail2 = new plugin_emailtemplates($email);
+            $result = $mail2->sendmail('planclient', $macros, 0, BASE_DIR . '/se/files/file.pdf');
+            $response['success'] = 'Ваша заявка успешно отправлена!';
+        }
+    }
+
+    echo json_encode($response);
+}
+```
+
+### HTML
+
+В разделе _HTML_, помимо самого html используется **TWIG 1.x** - компилирующий обработчик шаблонов с открытым исходным кодом, написанный на языке программирования PHP, информацию по нему легко можно найти в интернете ([на официальном](https://twig.symfony.com/doc/1.x/) или [русско-язычном](https://x-twig.ru/) сайте).
+
+Все переменные хранятся в массиве _part_, описанном в разделе `part (массив переменных текущего раздела)` этого руководства.
+
+_Примеры_:
+
+```html
+{% for group in part.thisgroups.items %} // запрос переменных part
+    {% for record in part.gvalues[group.id].items %}
+        <div id="id-{{ record.id }}" class="block">
+            <div class="photo"><a href="{{ record.url }}"><img src="{{ record.image }}" class="image" alt="{{ record.image_alt }}" /></a></div>
+            <h2 class="name"><a href="{{ record.url }}">{{ record.name }}</a></h2>
+            {% if record.fields.info %} // произвольная переменная
+                <p class="info-block">{{ record.fields.info }}</p>
+            {% else %}
+                <p class="info-block">No info</p>
+            {% endif %}
+            <div class="description">{{ record.note }}</div>
+            <a href="{{ record.url }}" class="btn" >Read more</a>
+        </div>
+    {% endfor %}
+{% endfor %}
+```
+
+
+```html
+<div class="container">
+		<div class=" row tm_pb_row tm_pb_row_9">
+		    {% for group in part.thisgroups.items %}
+    	    {% for record in part.gvalues[group.id].items %}
+			<div class="tm_pb_column tm_pb_column_1_2  tm_pb_column_14 col-xs-12 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+				<div class="tm_pb_testimonial tm_pb_testimonial_0 tm_pb_bg_layout_light tm_pb_text_align_center tm_pb_testimonial_no_bg  clearfix tm_pb_module" data-icon="">
+					<div class="tm_pb_testimonial_portrait" style="background-image: url({{ record.image }});">
+					</div>
+					<div class="tm_pb_testimonial_description">
+						<div class="tm_pb_testimonial_description_inner">
+							<p>{{ record.note }}</p>
+							<strong class="tm_pb_testimonial_author">
+							{{ record.name }} <em>—</em> 		</strong>
+							<span class="tm_pb_testimonial_job_title">
+							client		</span>
+							<p class="tm_pb_testimonial_meta"></p>
+						</div>
+						<!-- .tm_pb_testimonial_description_inner -->
+					</div>
+					<!-- .tm_pb_testimonial_description -->
+				</div>
+				<!-- .tm_pb_testimonial -->
+			</div>
+			<!-- .tm_pb_column -->
+			{% endfor %}
+			{% endfor %}
+		</div>
+		<!-- .tm_pb_row -->
+	</div>
+```
+
+```html
+{% set record = part.values.item %}
+<div class="row invert head_wrap gradient">
+	<div class="col-xs-12 col-sm-12 col-lg-12 col-xl-6 bg_image_wrap" style="background-image:url({{ record.image }})"></div>
+	<div class="col-xs-12 col-sm-12 col-lg-12 col-xl-6 single_content_wrap">
+		<div class="title_wrap">
+			<div class="container">
+				<h1 class="services-macros">{{ record.name }}</h1>
+			</div>
+		</div>
+		<div class="content_wrap">
+			<div class="container">
+				<div class="services-macros">
+					<p>{{ record.fields.full_text }}
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+```
+
+### Контроллер
+
+#### Свойства контроллера
+
+Контрполлер имеет следующие свойства:
+
+- _$app_ {массив} все аргументы приложения. Значения аргументов раскрыты в разделе _Меню Строктура/Подменю Раздел шаблона/Переменные_
+- _$Alias_ {строка} псевдоним модуля
+- _$sectionAlias_ {строка} псевдоним раздела
+- _$vars_ {массив}
+    - содержит переменные _$app['vars']_
+- _$valuesLimit_ {числовое} лимит
+- _$valuesOffset_ {числовое} смещение
+- _$sortBy_ {строка} сортировка
+
+#### Методы контроллера
+
+- _setVars_ перезаписывает или дополняет переменную
+- _Handler_ происходиит обращение к методу _Handler_, содержимое которого задается произвольно
+- _Main_ обрабатывает список записей -> устанавливает _$vars_, _$part_
+- _Item_ обрабатывает запись или группу раздела -> возвращает _$vars_, _$part_
+
+Пример _Контроллера_ с обращением к методу _Main_:
+
+```php
+<?php
+
+class BlogPreviewCard_Controller extends Controller
+{
+	public function Main($args = false)
+	{
+		parent::Main($args);
+	}
+}
+```
+
+### CSS
+
+CSS определяет стили, подключение к HTML происходит автоматически, код размещается в теле страницы HTML
+
+_Пример_:
+
+```css
+.cta-848_wrap {background-color:#00a8ac; background-position:center center; background-repeat:repeat; background-size:auto; }
+.cta-848_wrap .service-cta_desc {color:#ffffff; }
+.cta-848_wrap .service-cta_title {color:#ffffff; }
+```
+
+### JavaScript
+
+В JavaScript прописываются фрондэнт скрипты
+
+_Пример_ подключения к HTML элементу по имени класса `block`, подключение к элементу по id происходит так же стандартно.
+
+```js
+var block = document.getElementsByClassName('block');
+alert( block.length );
+```
+
+_Пример_ вызова метода в модуле _banner_block_:
+
+Редактор _html_:
+
+```html
+<form id="mainform"  method="post" action="{{ handler }}">
+    <input type="hidden" name="key" value="custom_value">
+</form>
+```
+
+_Представление_ на странице. `handler` в `action` заменяется на имя вызываемого модуля `/?ajax=banner_block`
+
+```html
+<form id="mainform" method="post" action="/?ajax=banner_block">
+</form>
+```
+
+Редактор _JavaScript_:
+
+```js
+$("#mainform").on('submit', function(e){ // происходит получение данных из HTML-элемента с id = "mainform"
+    e.preventDefault();
+    var form = $(this);
+    $.ajax({
+        url: form[0].action, // данный синтаксис указывает на вызов метода handler
+        type:"post",
+        dataType: 'json',
+        data: form.serialize(), // запаковываем в JSON все данные формы
+        success:function(data){
+            // какой нибудь код
+        },
+        error:function(data){
+            // какой нибудь код
+        }
+    });
+});
+```
+
+Редактор _Контроллера_:
+
+```php
+<?php
+
+class BannerBlock_Controller extends Controller
+{
+
+    // происходит обращение к данному методу, с передачей всех аргументов
+    // вызов методов внутри контроллера происходит по аргументу name="key" (в данном случае в html-input)
+    public function Handler($args = false)
+    {
+        if ($args['post']['key']=='custom_value'){
+            // какой нибудь код
+            echo json_encode(array('status'=>'success', 'result'=>'...')); // возвращаемые данные
+            exit;
+        }
+        // какой нибудь код
+    }
+
+	public function Main($args = false)
+	{
+        // какой нибудь код
+	}
+}
+```
+
+
+### DB TODO: описать методы
+
+
+_Примеры_ вызова методов DB:
+
+```php
+$u = new DB('shop_price', 'sp');  // подключаемся к таблице shop_price и присваиваем псевдоним sp
+$u->reConnection();               // перезагрузка запроса (опционально)
+$u->select('COUNT(*) `count`');   // отобрать данные из строкчек
+$result = $u->getList();          // получить данные
+```
+
+```php
+$u = new DB('shop_feature', 'sf');
+$u->select('sf.id Id, CONCAT_WS(\'#\', smg.name, sf.name) name');
+$u->innerJoin('shop_group_feature sgf', 'sgf.id_feature = sf.id'); // пример синтаксиса INNER JOIN
+$u->innerJoin('shop_modifications_group smg', 'smg.id = sgf.id_group');
+$u->groupBy('sgf.id');   // пример синтаксиса GROUP BY
+$u->orderBy('smg.name'); // ORDER BY
+$modsCols = $u->getList();
+```
+
+```php
+$u = new DB('shop_discounts', 'sd');
+$u->select('sd.*');
+$u->innerJoin('shop_discount_links sdl', 'sdl.discount_id = sd.id');
+$u->where('sdl.id_price = ?', $id); // пример синтаксиса WHERE
+$u->orderBy('sd.id');
+$u->getList();
+```
+
+```php
+$u = new DB('shop_img', 'si');
+$u->select('id, picture');
+$u->where('picture IN (?)', $imagesStr);  // пример синтаксиса WHERE IN
+$u->andWhere('id_price IN (?)', $idsStr); // при нескольких WHERE
+$objects = $u->getList();
+```
+
+```php
+DB::insertList('shop_comm', $data); // пример синтаксиса отправки в БД группы записей
+```
+
+```php
+$u = new DB('shop_reviews');
+if (!$idsExists)
+    $u->where('id_price IN (?)', $idsStr)->deleteList(); // пример синтаксиса удаления группы записей
+else $u->where("NOT id IN ({$idsExists}) AND id_price IN (?)", $idsStr)->deleteList(); // пример синтаксиса удаления группы записей
+```
+
+Пример классического SQL-запроса
+
+```php
+DB::query("
+    DELETE a.* FROM shop_price_group a,
+        (SELECT
+            b.id_price, b.id_group, b.is_main, MIN(b.id) mid
+            FROM shop_price_group b
+            GROUP BY b.id_price, b.id_group, b.is_main
+        ) c
+    WHERE
+        a.id_price = c.id_price
+        AND a.id_group = c.id_group
+        AND a.is_main = c.is_main
+        AND a.id > c.mid
+");
+```
+
+## Создание "Hello world!"
