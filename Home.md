@@ -368,7 +368,7 @@ _Аргумент_ принимает значения задаваемые в �
                 - _idParent_ {числовое} индетефикатор родителя
                 - _idSection_ {числовое} индетефикатор раздела
                 - ... аналогично _part.values.items_ в данном списке
-- _thisgroups_ {массив} массив групп
+- _thisgroups_ {массив} список подгрупп выбранной группы
     - _items_ {массив} массив данных групп
         - `[3]` {массив} индетефикатор группы
             - _id_ {числовое} индетефикатор группы
@@ -497,11 +497,9 @@ public function Handler()
 
 В разделе _HTML_, помимо самого html используется **TWIG 1.x** - компилирующий обработчик шаблонов с открытым исходным кодом, написанный на языке программирования PHP, информацию по нему легко можно найти в интернете ([на официальном](https://twig.symfony.com/doc/1.x/) или [русско-язычном](https://x-twig.ru/) сайте).
 
+Все переменные хранятся в массиве _part_, описанном в разделе `part (массив переменных текущего раздела)` этого руководства.
+
 _Примеры_:
-
-```html
-
-```
 
 ```html
 {% for group in part.thisgroups.items %} // запрос переменных part
@@ -523,14 +521,148 @@ _Примеры_:
 
 
 ```html
+<div class="container">
+		<div class=" row tm_pb_row tm_pb_row_9">
+		    {% for group in part.thisgroups.items %}
+    	    {% for record in part.gvalues[group.id].items %}
+			<div class="tm_pb_column tm_pb_column_1_2  tm_pb_column_14 col-xs-12 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+				<div class="tm_pb_testimonial tm_pb_testimonial_0 tm_pb_bg_layout_light tm_pb_text_align_center tm_pb_testimonial_no_bg  clearfix tm_pb_module" data-icon="">
+					<div class="tm_pb_testimonial_portrait" style="background-image: url({{ record.image }});">
+					</div>
+					<div class="tm_pb_testimonial_description">
+						<div class="tm_pb_testimonial_description_inner">
+							<p>{{ record.note }}</p>
+							<strong class="tm_pb_testimonial_author">
+							{{ record.name }} <em>—</em> 		</strong>
+							<span class="tm_pb_testimonial_job_title">
+							client		</span>
+							<p class="tm_pb_testimonial_meta"></p>
+						</div>
+						<!-- .tm_pb_testimonial_description_inner -->
+					</div>
+					<!-- .tm_pb_testimonial_description -->
+				</div>
+				<!-- .tm_pb_testimonial -->
+			</div>
+			<!-- .tm_pb_column -->
+			{% endfor %}
+			{% endfor %}
+		</div>
+		<!-- .tm_pb_row -->
+	</div>
+```
+
+```html
+{% set record = part.values.item %}
+<div class="row invert head_wrap gradient">
+	<div class="col-xs-12 col-sm-12 col-lg-12 col-xl-6 bg_image_wrap" style="background-image:url({{ record.image }})"></div>
+	<div class="col-xs-12 col-sm-12 col-lg-12 col-xl-6 single_content_wrap">
+		<div class="title_wrap">
+			<div class="container">
+				<h1 class="services-macros">{{ record.name }}</h1>
+			</div>
+		</div>
+		<div class="content_wrap">
+			<div class="container">
+				<div class="services-macros">
+					<p>{{ record.fields.full_text }}
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
 ```
 
 ### Контроллер
 
+#### DB TODO: описать методы
+
 ### CSS
+
+CSS определяет стили, подключение к HTML происходит автоматически, код размещается в теле страницы HTML
+
+_Пример_:
+
+```css
+.cta-848_wrap {background-color:#00a8ac; background-position:center center; background-repeat:repeat; background-size:auto; }
+.cta-848_wrap .service-cta_desc {color:#ffffff; }
+.cta-848_wrap .service-cta_title {color:#ffffff; }
+```
 
 ### JavaScript
 
+В JavaScript прописываются фрондэнт скрипты
 
-## DB TODO: описать методы
+_Пример_ подключения к HTML элементу по имени класса `block`, подключение к элементу по id происходит так же стандартно.
+
+```js
+var block = document.getElementsByClassName('block');
+alert( block.length );
+```
+
+_Пример_ вызова метода в модуле _banner_block_:
+
+Редактор _html_:
+
+```html
+<form id="mainform"  method="post" action="{{ handler }}">
+    <input type="hidden" name="key" value="custom_value">
+</form>
+```
+
+_Представление_ на странице. `handler` в `action` заменяется на имя вызываемого модуля `/?ajax=banner_block`
+
+```html
+<form id="mainform" method="post" action="/?ajax=banner_block">
+</form>
+```
+
+Редактор _JavaScript_:
+
+```js
+$("#mainform").on('submit', function(e){ // происходит получение данных из HTML-элемента с id = "mainform"
+    e.preventDefault();
+    var form = $(this);
+    form.find('.error-message').remove();
+    form.find('.success-message').remove();
+    form.removeClass('form-with-message');
+    $.ajax({
+        url: form[0].action, // данный синтаксис указывает на вызов метода handler
+        type:"post",
+        dataType: 'json',
+        data: form.serialize(), // запаковываем в JSON все данные формы
+        success:function(data){
+            // какой нибудь код
+        },
+        error:function(data){
+            // какой нибудь код
+        }
+    });
+});
+```
+
+Редактор _Контроллера_:
+
+```php
+<?php
+
+class BannerBlock_Controller extends Controller
+{
+
+    // происходит обращение к данному методу, с передачей всех аргументов
+    // вызов методов внутри контроллера происходит по аргументу name="key" (в данном случае в html-input)
+    public function Handler($args = false)
+    {
+        // какой нибудь код
+    }
+
+	public function Main($args = false)
+	{
+        // какой нибудь код
+	}
+}
+```
+
+
 ## Алгоритм действий
