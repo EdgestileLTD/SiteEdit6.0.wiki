@@ -576,6 +576,54 @@ _Примеры_:
 
 ### Контроллер
 
+#### Alias (свойства контроллера)
+
+Контрполлер имеет следующие свойства:
+
+- _$app_ {массив} все аргументы приложения. Значения аргументов раскрыты в разделе _Меню Строктура/Подменю Раздел шаблона/Переменные_
+    - _app_
+    - _idApp_
+    - _type_
+    - _section_
+    - _args_
+        - _uri_
+        - _get_
+        - _post_
+        - _page_
+    - _vars_
+        - _pageTitle_
+        - _metaTitle_
+        - _metaKeywords_
+        - _metaDescription_
+        - _url_
+            - _alias_
+            - _this_
+            - _page_
+        - _req_
+            - _uri_
+            - _get_
+            - _post_
+            - _page_
+        - _section_
+        - _user_
+- _$Alias_ {строка} псевдоним модуля
+- _$sectionAlias_ {строка} псевдоним раздела
+- _$vars_ {массив}
+    - содержит переменные _$app['vars']_
+- _$valuesLimit_ {числовое} лимит
+- _$valuesOffset_ {числовое} смещение
+- _$sortBy_ {строка} сортировка
+
+```
+protected $Alias;
+protected $sectionAlias;
+protected $vars = array();
+protected $valuesLimit = 0;
+protected $valuesOffset = 0;
+protected $sortBy = 'id';
+protected $app;
+```
+
 #### DB TODO: описать методы
 
 ### CSS
@@ -624,9 +672,6 @@ _Представление_ на странице. `handler` в `action` зам
 $("#mainform").on('submit', function(e){ // происходит получение данных из HTML-элемента с id = "mainform"
     e.preventDefault();
     var form = $(this);
-    form.find('.error-message').remove();
-    form.find('.success-message').remove();
-    form.removeClass('form-with-message');
     $.ajax({
         url: form[0].action, // данный синтаксис указывает на вызов метода handler
         type:"post",
@@ -654,6 +699,11 @@ class BannerBlock_Controller extends Controller
     // вызов методов внутри контроллера происходит по аргументу name="key" (в данном случае в html-input)
     public function Handler($args = false)
     {
+        if ($args['post']['key']=='custom_value'){
+            // какой нибудь код
+            echo json_encode(array('status'=>'success', 'result'=>'...')); // возвращаемые данные
+            exit;
+        }
         // какой нибудь код
     }
 
@@ -665,4 +715,4 @@ class BannerBlock_Controller extends Controller
 ```
 
 
-## Алгоритм действий
+## Создание "Hello world!"
