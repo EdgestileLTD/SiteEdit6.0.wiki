@@ -699,7 +699,61 @@ class BannerBlock_Controller extends Controller
 ```
 
 
-### DB TODO: описать методы
+### SQL запросы к DB
+
+- *initConnection* подключение к DB
+- *setErrorMode* включает вывод ошибок
+- *getTables* выводит все таблицы БД
+- *existTable* проверка наличия таблицы
+- *beginTransaction* инициализация транзакции
+- *commit* фиксирует транзакцию
+- *rollBack* откат транзакции
+- *query* выполняет SQL-запрос и возвращает результирующий набор в виде объекта PDOStatement
+- *exec* выполняет SQL-запрос и возвращает количество затронутых строк
+- *quote* заключает строку в кавычки для использования в запросе
+- *prepare* подготавливает запрос к выполнению и возвращает связанный с этим запросом объект
+- *add_index* добавить индекс
+- *is_field* проверить наличие столбца таблицы
+- *is_index* проверить наличие индекса таблицы
+- *getField* получить поля таблицы
+- *addField* добавить поле в таблицу
+- *strToCamelCase* приводит строку к formatString
+- *strToUnderscore* приводит строку к format_string
+- *insertList* добавляет в таблицу несколько записей
+- *saveManyToMany* **todo**
+- *getFields* получить значения столбцов таблицы
+- *getColumns* получить имена столбцов таблицы
+- *select* вернеть значения ...
+- *innerJoin* выбрать записи, имеющие соответствующие значения в обеих таблицах
+- *leftJoin* вернуть все записи из левой таблицы и сопоставленные записи из правой таблицы
+- *rightJoin* вернуть все записи из правой таблицы и сопоставленные записи из левой таблицы
+- *groupBy* группировать по ...
+- *orderBy* сортировать по ...
+- *addOrderBy* сортировать по нескольким полям ...
+- *getListCount* получить количество записей
+- *getListAggregation* **todo**
+- *getList* получить массив записей
+- *getInfo* получить информацию записи по id
+- *find*
+- *setLimit*
+- *andWhere*
+- *where*
+- *findList*
+- *fetchOne*
+- *deleteList*
+- *getSql*
+- *getSelectSql*
+- *getDeleteSql*
+- *setValuesFields*
+- *save*
+- *isNumericField*
+- *getValuesString*
+- *setValueField*
+- *bindValues*
+- *join*
+- *getAliasByTableName*
+- *convertFieldToModel*
+- *convertModelToField*
 
 
 _Примеры_ вызова методов DB:
@@ -734,11 +788,13 @@ $u->getList();
 $u = new DB('shop_img', 'si');
 $u->select('id, picture');
 $u->where('picture IN (?)', $imagesStr);  // пример синтаксиса WHERE IN
-$u->andWhere('id_price IN (?)', $idsStr); // при нескольких WHERE
+$u->andWhere('id_price IN (?)', $idsStr); // при нескольких WHERE, $idsStr = '43,23,54,12'
 $objects = $u->getList();
 ```
 
 ```php
+$data = array($entry1 => array('column1' => 'value', 'column2' => 'value', 'column3' => 'value'), $entry2 => array('column1' => 'value', 'column2' => 'value', 'column3' => 'value'));
+
 DB::insertList('shop_comm', $data); // пример синтаксиса отправки в БД группы записей
 ```
 
