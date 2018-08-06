@@ -392,7 +392,7 @@ _Аргумент_ принимает значения задаваемые в �
 
         - _fields_ {массив} поля
 
-          - _~additionalVariable~_ код доп. переменной (задается в настройках раздела)
+          - _additionalVariable_ код доп. переменной (задается в настройках раздела)
 
       - `[1]` {массив} запись 2 ...
 
@@ -748,7 +748,7 @@ class BannerBlock_Controller extends Controller
 ### SQL запросы к DB
 
 Метод БД           | Параметрый на входе                                      | Параметры на выходе | Описане
------------------- | -------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------
+------------------ | -------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 initConnection     | $connection                                              | -                   | подключение к DB передается массив: DBSerial, DBPassword, ProjectKey, HostName, DBName, DBUserName, DBPassword
 setErrorMode       | $errorMode                                               | -                   | включает вывод ошибок
 getTables          | -                                                        | array               | выводит все таблицы БД
@@ -768,7 +768,7 @@ addField           | $field, $type = 'varchar(20)', $default = null, $index=0 | 
 strToCamelCase     | $str                                                     | str                 | приводит строку к formatString
 strToUnderscore    | $str                                                     | str                 | приводит строку к format_string
 insertList         | $tableName, $data, $isIgnoreMode = false                 | bool                | добавляет в таблицу несколько записей
-saveManyToMany     | $idKey, $links = array(), $setting = array()             | -                   | **todo**
+saveManyToMany     | $idKey, $links = array(), $setting = array()             | -                   | используется для составления cводных таблиц, например в `shop_discount_links` при присваивании скидок группам товаров. _Пример входящих параметров_: `28, Array([0] => Array([id]=>1 [title]=>скидка1 [action]=>single [stepTime]=>0 [stepDiscount]=>0 ...)), Array([table] => shop_discount_links [key] => id_group [link] => discount_id)`
 getFields          | -                                                        | array               | получить значения столбцов таблицы
 getColumns         | -                                                        | array               | получить имена столбцов таблицы
 select             | $selectExpression                                        | -                   | вернеть значения ...
@@ -779,7 +779,7 @@ groupBy            | $field = null                                            | 
 orderBy            | $field = null, $desc = false                             | -                   | сортировать по ...
 addOrderBy         | $field, $desc = false                                    | -                   | сортировать по нескольким полям ...
 getListCount       | -                                                        | num                 | получить количество записей
-getListAggregation | $statement                                               | num                 | **todo**
+getListAggregation | $statement                                               | array               | возвращает масивзапрошенных параметров + всего элементов (int/float)
 getList            | $limit = null, $offset = null                            | array               | получить массив записей
 getInfo или _find_ | $id (ид)                                                 | array               | получить информацию записи по id
 setLimit           | $limit (лимит), $offset                                  | -                   | устанавливает лимит выдачи
@@ -858,5 +858,11 @@ DB::query("
         AND a.id > c.mid
 ");
 ```
+
+### MySQL таблицы **todo**
+
+таблица | описание
+------- | --------
+-       | -
 
 ## Создание "Hello world!"
