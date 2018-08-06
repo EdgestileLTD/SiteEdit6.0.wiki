@@ -1,862 +1,922 @@
-# Меню Структура
-
-Компонентами раздела `Структура` являются шаблоны и модули.
-
-## Подменю Редактор шаблона
-
-- добавить: вводится имя шаблона, так же сразу можно создать страницу с этим шаблоном
-- удалить
-- сохранить
-- вставить ссылку: позволяет вставить в код редактора шаблона динамическую ссылку на страницу (что позволяет избавиться от битых ссылок при изменении URL страниц). Имеет синтаксис `{{ url('aservices') }}` - функция динамической ссылки по псевдониму. Имеет структуру `{{ url('<флаг><псевдоним>') }}`
-
-  - `a` - флаг страницы
-  - `g` - флаг группы раздела
-  - `s` - флаг записи раздела
-  - `l` - флаг ссылки
-  - Пример:
-
-    ```
-    <a href="{{ url('aspecialists') }}">Ссылка</a>
-    ```
-
-- вставить модуль
-
-  - Пример:
-
-    ```
-    {{ module('preview_card.item') }}
-    ```
-
-- селектор шаблона (из созданных)
-
-- растянуть на весь экран
-
-### Переменные
-
-Вставки переменных в код производятся по средству двойных фигурных скобок `{{<переменная>}}`
-
-_Пример_:
-
-```
-<title>Stephania {{ pageTitle }}</title>
-```
-
-Присутствуют переменные следующих _типов_:
-
-- _pageTitle_ Заголовок страницы `Новости`
-- _metaTitle_ МЕТА-заголовок `Новости`
-- _metaKeywords_ Ключевые слова
-- _metaDescription_ META-описание
-- _url_ массив адреса:
-
-  - _alias_ <флаг><псевдоним страницы> `snews`
-  - _this_ адрес `/news/novost-2`
-  - _page_ URL страницы `/news`
-
-- _req_ массив запроса:
-
-  - _uri_ адрес запроса `/news/novost-2`
-  - _get_ get параметр
-  - _post_ post параметр
-  - _code_ переменная используемая в ссылки (связан например с кодом записи раздела) `/news/{id}`, `/news/{code}`
-  - _page_ URL страницы `/news`
-
-- _section_ ид раздела `38`
-
-- _user_ массив данных авторизованного пользователя **TODO**
-
-### Модули
-
-Вставки модулей в код производятся по средству двойных фигурных скобок `{{<модуль>}}`
-
-_Пример_:
-
-```
-{{ module('banner_block.main', 'home', {'filter':{'groups':{'code':'cat_banners'}}}) }}
-```
-
-_Структура_ имеет следующий вид:
-
-```
-{{ module(<псевдоним модуля>, <псевдоним раздела>, <аргументы>) }}
-```
-
-Модуль принимает следующие _значения_:
-
-- _псевдоним модуля_ [обязательно] `'<имя модуля>.<метод(main, item, group)>'`
-- _псевдоним раздела_ [опционально] `'home'` если нет - берет из псевдонима модуля
-- _аргументы_ [опционально] `{'limit':1000}` принимает один из:
-
-  - _limit_ {числовое} лимит
-  - _offset_ {числовое} смещение
-  - _sort_ {массив} сортировка
-  - _filter_ {массив} фильтрация записей
-  - _search_ {массив} поиск
-
-#### limit (лимит)
-
-_Пример_:
-
-```
-'limit':1000
-```
-
-Числовое, указывается максимальное количество выводимых записей
-
-#### offset (смещение)
-
-_Пример_:
-
-```
-'offset':5
-```
-
-Числовое, указывает смещение (сдвиг) начала вывода на N записей. Другими словами если offset = 5 идет выдача начиная с пятой записи
-
-#### sort (сортировка)
-
-Массив, определяет порядок сортировки. Передается _Поле_ и _Направление_ (по возрастанию/по убыванию)
-
-_Пример_:
-
-```
-'sort': {'field':'name', 'direction':'asc'}
-```
-
-Аргумент принимает следующие _значения_:
-
-- _Поле_ `field` принимает одно из следующих значений:
-
-  - `'id'`
-  - `'url'`
-  - `'name'`
-  - `'note'`
-  - `'code'`
-  - `'date_public'`
-  - `'page_title'`
-  - `'meta_title'`
-  - `'meta_keywords'`
-  - `'meta_description'`
-  - если _не задано или задано неправильно_ - сортировка идет согласно порядку заданному в списке записей
-
-- _Направление_ `direction` принимает одно из следующих значений:
-
-  - `'asc'` по возрастанию
-  - `'desc'` по убыванию
-
-#### filter (фильтрация)
-
-Массив, определяет порядок фильтрации значений. Передается _тип_
-
-_Пример_:
-
-```
-'filter':{'groups':{'code':'cat_banners'}}
-```
-
-_Структура_ имеет следующий вид:
-
-```
-'filter':{<тип>:{<поле1>:<значение_поля1>, <поле2>:{<значение_поля2.1>, <значение_поля2.2>}, ...}}
-```
-
-Аргумент принимает следующие _значения_:
-
-- _groups_ фильтрация по группам записей
-
-  - `'id'`
-  - `'code'`
-  - `'name'`
-  - `'note'`
-  - `'page_title'`
-  - `'meta_title'`
-  - `'meta_keywords'`
-  - `'meta_description'`
-
-- _collections_ фильтрация по записям
-
-  - `'id'`
-  - `'code'`
-  - `'name'`
-  - `'url'`
-  - `'note'`
-  - `'page_title'`
-  - `'meta_title'`
-  - `'meta_keywords'`
-  - `'meta_description`
-
-- _fields_ фильтрация по дополнительным параметрам
-
-  - задается код, который берется из доп. параметров меню `Разделы`.
-
-#### search (поиск)
-
-Массив, определяет порядок поиска значений. Передается _поле_, _значение_, _параметр поиска в БД_
-
-_Пример_:
-
-```
-'search': {'field':'name', 'value':'name_unut1', 'sign':'='}
-```
-
-Аргумент принимает следующие _значения_:
-
-- _поле_ `field` задается поле поиска. Передается/ются (при нескольких значениях: в строчку через запятую без пробелов `'name,note'`) следующие значения:
-
-  - `'id'`
-  - `'url'`
-  - `'name'`
-  - `'note'`
-  - `'code'`
-  - `'date_public'`
-  - `'page_title'`
-  - `'meta_title'`
-  - `'meta_keywords'`
-  - `'meta_description'`
-
-- _значение_ `value` задается искомое значение
-
-- _параметр поиска в БД_ `sign` задается параметр _SQL_ запроса. Одно из следующих значений:
-
-  - `'LIKE'` устанавливает соответствие символьной строки с шаблоном
-  - `'IN'` устанав. соотв. со значением в списке
-  - `'='` устанав. соотв. со значением
-
-### URL
-
-Ссылки на страницы устанавливается динамически (что позволяет избавиться от битых ссылок при изменении URL страниц).
-
-_Пример в контексте_:
-
-```
-<a href="{{ url('aspecialists') }}">Ссылка</a>
-```
-
-_Пример_:
-
-```
-{{ url('aservices') }}
-```
-
-_Структура_ имеет следующий вид:
-
-```
-{{ url('<флаг><псевдоним>') }}
-```
-
-_Флаг_ принимает следующие значения:
-
-- `a` - флаг страницы
-- `g` - флаг группы раздела
-- `s` - флаг записи раздела
-- `l` - флаг ссылки
-
-#### URL с параметрами
-
-При вызове страниц можно задавать параметры
-
-_Пример_:
-
-```
-{{ url('snews', {'code':'novost-1'}) }}
-```
-
-_Структура_ имеет следующий вид:
-
-```
-{{ url(<флаг><псевдоним>, {<аргумент>:<переменная>}) }}
-```
-
-_Аргумент_ принимает значения задаваемые в меню `Разделы > Настройки > Задаем родительскую страницу > Шаблон ссылки на страницы записей`:
-
-```
-/departments/{code}
-```
-
-В данном примере определяется по параметру `code` (поле в БД). Возможные _значения_:
-
-- `id`
-- `code`
-
-## Подменю Редактор модуля
-
-Данный раздел отвечает за создание модулей для сайта.
-
-- _добавить модуль_
-- _удалить_
-- _сохранить_
-- _выбрать_ (HTML/Контроллер/CSS/JavaScript)
-
-  - `HTML` - верстка модуля
-  - `Контроллер`
-
-    - _main_ - отвечает за вывод текущей страница
-    - _item_ - внутренняя страница с содержанием одной записи
-    - _group_ - внутренняя страница с содержанием одно (выбранной) группы
-
-  - `CSS` - настройки css для модулей
-
-  - `JavaScript` - скрипты для отображения и работы с Ajax
-
-- _селектор модуля_ (из созданных)
-
-- _растянуть на весь экран_
-
-### Создание модуля
-
-- _Псевдоним модуля_: системное имя модуля для подключения. Имеет структуру `<имя контроллера>.<тип(main, item, group)>`
-- _Описание модуля_: краткое описание для разработчика
-- _Выбрать шаблон модуля_: образец готового модуля. Для ознакомления и использования в качестве основы
-- _Связать с разделом_: связка модуля с конкретным разделом (данными из меню `Разделы`)
-
-### part (массив переменных текущего раздела)
-
-Данный массив хранит переменные разделов, групп, записей.
-
-- _part_ {массив}
-
-  - _args_ {массив} содержит список переданных аргументов
-  - _groups_ {массив} данные по группам
-
-    - _count_ {числовое} количество групп
-    - _items_ {массив} значения групп
-
-      - `[0]` {массив} запись 1
-
-        - _id_ {числовое} индетефикатор группы
-        - _idSection_ {числовое} индетефикатор раздела
-        - _idParent_ {числовое} индетефикатор родителя
-        - _name_ {строка} имя
-        - _code_ {строка} код
-        - _note_ {строка} текст записи (или описание)
-        - _pageTitle_ {строка} заголовок страницы
-        - _metaTitle_ {строка} мета заголовок страницы
-        - _metaKeywords_ {строка} мета ключевые слова
-        - _metaDescription_ {строка} мета описание
-        - _sort_ {числовое} позиция в списке
-        - _updatedAt_ {строка} дата последнего обновления
-        - _createdAt_ {строка} дата создания
-        - _url_ {строка} адрес
-
-      - `[1]` {массив} запись 2 ...
-
-  - _valuesCount_ {числовое} количество записе
-
-  - _values_ {массив} значения
-
-    - _count_ {числовое} количество значений
-    - _items_ {массив} записи
-
-      - `[0]` {массив} запись 1
-
-        - _id_ {числовое} индетефикатор записи
-        - _idParent_ {числовое} индетефикатор родителя
-        - _idSection_ {числовое} индетефикатор раздела
-        - _name_ {строка} имя
-        - _code_ {строка} код
-        - _url_ {строка} адрес
-        - _note_ {строка} текст записи (или описание)
-        - _datePublic_ {строка} дата публикации
-        - _pageTitle_ {строка} заголовок страницы
-        - _metaTitle_ {строка} мета заголовок страницы
-        - _metaKeywords_ {строка} мета ключевые слова
-        - _metaDescription_ {строка} мета описание
-        - _visible_ {логическая} видимость `true` - отображать
-        - _sort_ {числовое} позиция в списке
-        - _visits_ {числовое} количество просмотров
-        - _updatedAt_ {строка} дата последнего обновления
-        - _createdAt_ {строка} дата создания
-        - _image_ {строка} главное изображение товара
-        - _groups_ {массив} категории записи
-
-          - `[0]` {числовое} индетефикатор группы
-
-        - _rating_ {числовое} рейтинг записи
-
-        - _commentsCount_ {числовое} количество коментариев
-
-        - _imagePrev_ {строка} адрес предпоказ-изображения записи
-
-        - _files_ {массив} файлы записи
-
-          - _count_ {числовое} количество файлов
-          - _items_ {массив} данные по файлам
-
-            - `[0]` {массив} запись 1
-
-              - _file_ {строка} файл (с указанием расширения)
-              - _title_ {строка} название файла
-              - _description_ {строка} описание файла
-              - _icon_ {строка} ссылка на изображение иконки
-              - _url_ {строка} адрес изображения в URL
-
-        - _fields_ {массив} поля
-
-          - _~additionalVariable~_ код доп. переменной (задается в настройках раздела)
-
-      - `[1]` {массив} запись 2 ...
-
-- _gvalues_ {массив} записи принадлежащие группам
-
-  - `[3]` {массив} индетефикатор группы
-
-    - _items_ {массив} записи
-
-      - `[0]` {массив} запись
-
-        - _id_ {числовое} индетефикатор записи
-        - _idParent_ {числовое} индетефикатор родителя
-        - _idSection_ {числовое} индетефикатор раздела
-        - ... аналогично _part.values.items_ в данном списке
-
-- _thisgroups_ {массив} список подгрупп выбранной группы
-
-  - _items_ {массив} массив данных групп
-
-    - `[3]` {массив} индетефикатор группы
-
-      - _id_ {числовое} индетефикатор группы
-      - _idSection_ {числовое} индетефикатор раздела
-      - _idParent_ {числовое} индетефикатор родителя
-      - _name_ {строка} имя
-      - _code_ {строка} код
-      - _note_ {строка} текст записи (или описание)
-      - _pageTitle_ {строка} заголовок страницы
-      - _metaTitle_ {строка} мета заголовок страницы
-      - _metaKeywords_ {строка} мета ключевые слова
-      - _metaDescription_ {строка} мета описание
-      - _sort_ {числовое} позиция в списке
-      - _updatedAt_ {строка} дата последнего обновления
-      - _createdAt_ {строка} дата создания
-      - _url_ {строка} адрес изображения в URL
-
-- _groupId_ {числовое} индетефикатор группы
-
-_Примеры вывода переменных part_:
-
-```html
-{% for group in part.thisgroups.items %} // запрос переменных part
-    {% for record in part.gvalues[group.id].items %}
-        <div id="id-{{ record.id }}" class="block">
-            <div class="photo"><a href="{{ record.url }}"><img src="{{ record.image }}" class="image" alt="{{ record.image_alt }}" /></a></div>
-            <h2 class="name"><a href="{{ record.url }}">{{ record.name }}</a></h2>
-            {% if record.fields.info %} // произвольная переменная
-                <p class="info-block">{{ record.fields.info }}</p>
-            {% else %}
-                <p class="info-block">No info</p>
-            {% endif %}
-            <div class="description">{{ record.note }}</div>
-            <a href="{{ record.url }}" class="btn" >Read more</a>
-        </div>
-    {% endfor %}
-{% endfor %}
-```
-
-### handler (ссылка на слушающий метод контроллера)
-
-Содержит динамические URL к методу `handler` текущего модуля. Используется для ассинхронных запросов из _JavaScript_.
-
-Метод `handler` создается в _Контроллере_ модуля. Данный метод позволяет **в любой момент** обратиться к _Контроллеру_ из _JavaScript_.
-
-_Пример подключения метода_ `handler` [HTML]:
-
-```html
-<form id="partner-form" action="{{ handler }}" class="normal partner-form">
-```
-
-_Пример вызова метода_ `handler` [JavaScript]:
-
-```javascript
-$("#partner-form").on('submit', function(e){
-    e.preventDefault();
-    var form = $(this);
-    form.find('.error-message').remove();
-    form.find('.success-message').remove();
-    form.removeClass('form-with-message');
-    $.ajax({
-        url: form[0].action, // данный синтаксис указывает на вызов метода handler
-        type:"post",
-        dataType: 'json',
-        data: form.serialize(),
-        success:function(data){
-            if(data.error){
-                form.before('<div class="error-message">'+data.error+'</div>');
-                form.addClass('form-with-message');
-            }
-            else if(data.success){
-               form.before('<div class="success-message">'+data.success+'</div>');
-               form.addClass('form-with-message');
-               grecaptcha.reset();
-            }
-        },
-        error:function(data){
-            form.before('<div class="error-message error-message-form">Во время отправки произошла ошибка! Попробуйте позднее.</div>');
-            form.addClass('form-with-message');
-        }
-    });
-});
-```
-
-_Пример метода_ `handler` [Контроллер]:
-
-```php
-public function Handler()
-{
-    $response = array();
-
-    $email = trim($_REQUEST['email']);
-    $phone = trim($_REQUEST['phone']);
-    $name = trim($_REQUEST['name']);
-
-    if (!$this->validateName($name)) {
-        $response['error'] = 'Необходимо указать имя!';
-    }
-    elseif (!$this->validateEmail($email)) {
-        $response['error'] = 'Необходимо указать корректный email!';
-    }
-    elseif (!$this->validatePhone($phone)) {
-        $response['error'] = 'Необходимо указать корректный номер телефона!';
-    }
-    elseif (!$this->validateCapcha()) {
-        $response['error'] = 'Укажите, что Вы не робот!';
-    }
-    else {
-        $mail = new plugin_emailtemplates();
-        $macros = $this->fetchMacros();
-        if (!$result = $mail->sendmail('getplan', $macros)) {
-            $response['error'] = 'Во время отправки произошла ошибка! Попробуйте позднее.';
-        }
-        else {
-            $mail2 = new plugin_emailtemplates($email);
-            $result = $mail2->sendmail('planclient', $macros, 0, BASE_DIR . '/se/files/file.pdf');
-            $response['success'] = 'Ваша заявка успешно отправлена!';
-        }
-    }
-
-    echo json_encode($response);
-}
-```
-
-### HTML
-
-В разделе _HTML_, помимо самого html используется **TWIG 1.x** - компилирующий обработчик шаблонов с открытым исходным кодом, написанный на языке программирования PHP, информацию по нему легко можно найти в интернете ([на официальном](https://twig.symfony.com/doc/1.x/) или [русско-язычном](https://x-twig.ru/) сайте).
-
-Все переменные хранятся в массиве _part_, описанном в разделе `part (массив переменных текущего раздела)` этого руководства.
-
-_Примеры_:
-
-```html
-{% for group in part.thisgroups.items %} // запрос переменных part
-    {% for record in part.gvalues[group.id].items %}
-        <div id="id-{{ record.id }}" class="block">
-            <div class="photo"><a href="{{ record.url }}"><img src="{{ record.image }}" class="image" alt="{{ record.image_alt }}" /></a></div>
-            <h2 class="name"><a href="{{ record.url }}">{{ record.name }}</a></h2>
-            {% if record.fields.info %} // произвольная переменная
-                <p class="info-block">{{ record.fields.info }}</p>
-            {% else %}
-                <p class="info-block">No info</p>
-            {% endif %}
-            <div class="description">{{ record.note }}</div>
-            <a href="{{ record.url }}" class="btn" >Read more</a>
-        </div>
-    {% endfor %}
-{% endfor %}
-```
-
-```html
-<div class="container">
-        <div class=" row tm_pb_row tm_pb_row_9">
-            {% for group in part.thisgroups.items %}
-            {% for record in part.gvalues[group.id].items %}
-            <div class="tm_pb_column tm_pb_column_1_2  tm_pb_column_14 col-xs-12 col-sm-6 col-md-6 col-lg-6 col-xl-6">
-                <div class="tm_pb_testimonial tm_pb_testimonial_0 tm_pb_bg_layout_light tm_pb_text_align_center tm_pb_testimonial_no_bg  clearfix tm_pb_module" data-icon="">
-                    <div class="tm_pb_testimonial_portrait" style="background-image: url({{ record.image }});">
-                    </div>
-                    <div class="tm_pb_testimonial_description">
-                        <div class="tm_pb_testimonial_description_inner">
-                            <p>{{ record.note }}</p>
-                            <strong class="tm_pb_testimonial_author">
-                            {{ record.name }} <em>—</em>         </strong>
-                            <span class="tm_pb_testimonial_job_title">
-                            client        </span>
-                            <p class="tm_pb_testimonial_meta"></p>
-                        </div>
-                        <!-- .tm_pb_testimonial_description_inner -->
-                    </div>
-                    <!-- .tm_pb_testimonial_description -->
-                </div>
-                <!-- .tm_pb_testimonial -->
-            </div>
-            <!-- .tm_pb_column -->
-            {% endfor %}
-            {% endfor %}
-        </div>
-        <!-- .tm_pb_row -->
-    </div>
-```
-
-```html
-{% set record = part.values.item %}
-<div class="row invert head_wrap gradient">
-    <div class="col-xs-12 col-sm-12 col-lg-12 col-xl-6 bg_image_wrap" style="background-image:url({{ record.image }})"></div>
-    <div class="col-xs-12 col-sm-12 col-lg-12 col-xl-6 single_content_wrap">
-        <div class="title_wrap">
-            <div class="container">
-                <h1 class="services-macros">{{ record.name }}</h1>
-            </div>
-        </div>
-        <div class="content_wrap">
-            <div class="container">
-                <div class="services-macros">
-                    <p>{{ record.fields.full_text }}
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-```
-
-### Контроллер
-
-#### Свойства контроллера
-
-Контрполлер имеет следующие свойства:
-
-- _$app_ {массив} все аргументы приложения. Значения аргументов раскрыты в разделе _Меню Строктура/Подменю Раздел шаблона/Переменные_
-- _$Alias_ {строка} псевдоним модуля
-- _$sectionAlias_ {строка} псевдоним раздела
-- _$vars_ {массив}
-
-  - содержит переменные _$app['vars']_
-
-- _$valuesLimit_ {числовое} лимит
-
-- _$valuesOffset_ {числовое} смещение
-
-- _$sortBy_ {строка} сортировка
-
-#### Методы контроллера
-
-- _setVars_ перезаписывает или дополняет переменную
-- _Handler_ происходиит обращение к методу _Handler_, содержимое которого задается произвольно
-- _Main_ обрабатывает список записей -> устанавливает _$vars_, _$part_
-- _Item_ обрабатывает запись или группу раздела -> возвращает _$vars_, _$part_
-
-Пример _Контроллера_ с обращением к методу _Main_:
-
-```php
 <?php
 
-class BlogPreviewCard_Controller extends Controller
-{
-    public function Main($args = false)
-    {
-        parent::Main($args);
-    }
-}
-```
+namespace SE;
 
-### CSS
+use \PDO as PDO;
 
-CSS определяет стили, подключение к HTML происходит автоматически, код размещается в теле страницы HTML
 
-_Пример_:
+// библиотека получения курсов валют
+IF (IS_EXT)
+    $dirRoot = $_SERVER['DOCUMENT_ROOT'];
+else $dirRoot = $_SERVER['DOCUMENT_ROOT'] . '/api';
+$dirLib = $dirRoot . "/lib";
+$scriptCurrency = $dirLib . "/lib_currency.php";
+if ($isCurrLib = file_exists($scriptCurrency))
+    require_once $scriptCurrency;
+define("IS_CURR_LIB", $isCurrLib);
 
-```css
-.cta-848_wrap {background-color:#00a8ac; background-position:center center; background-repeat:repeat; background-size:auto; }
-.cta-848_wrap .service-cta_desc {color:#ffffff; }
-.cta-848_wrap .service-cta_title {color:#ffffff; }
-```
-
-### JavaScript
-
-В JavaScript прописываются фрондэнт скрипты
-
-_Пример_ подключения к HTML элементу по имени класса `block`, подключение к элементу по id происходит так же стандартно.
-
-```javascript
-var block = document.getElementsByClassName('block');
-alert( block.length );
-```
-
-_Пример_ вызова метода в модуле _banner_block_:
-
-Редактор _html_:
-
-```html
-<form id="mainform"  method="post" action="{{ handler }}">
-    <input type="hidden" name="key" value="custom_value">
-</form>
-```
-
-_Представление_ на странице. `handler` в `action` заменяется на имя вызываемого модуля `/?ajax=banner_block`
-
-```html
-<form id="mainform" method="post" action="/?ajax=banner_block">
-</form>
-```
-
-Редактор _JavaScript_:
-
-```javascript
-$("#mainform").on('submit', function(e){ // происходит получение данных из HTML-элемента с id = "mainform"
-    e.preventDefault();
-    var form = $(this);
-    $.ajax({
-        url: form[0].action, // данный синтаксис указывает на вызов метода handler
-        type:"post",
-        dataType: 'json',
-        data: form.serialize(), // запаковываем в JSON все данные формы
-        success:function(data){
-            // какой нибудь код
-        },
-        error:function(data){
-            // какой нибудь код
-        }
-    });
-});
-```
-
-Редактор _Контроллера_:
-
-```php
-<?php
-
-class BannerBlock_Controller extends Controller
+class DB
 {
 
-    // происходит обращение к данному методу, с передачей всех аргументов
-    // вызов методов внутри контроллера происходит по аргументу name="key" (в данном случае в html-input)
-    public function Handler($args = false)
+    /* @var $lastQuery string */
+    static public $lastQuery;
+    /* @var $connect string */
+    static public $connect;
+    /* @var $dbSerial string */
+    static public $dbSerial;
+    /* @var $projectKey string */
+    static public $projectKey;
+    /* @var $dbPassword string */
+    static public $dbPassword;
+    /* @var $dbh PDO */
+    static protected $dbh = null;
+    static private $tables = array();
+
+    private $isCamelCaseMode = true;
+    /* @var $lastQuery string */
+    private $rawQuery;
+
+    /* @var $tableName string */
+    protected $tableName;
+    /* @var $aliasName string */
+    protected $aliasName;
+    /* @var $selectExpression string */
+    protected $selectExpression;
+    /* @var $groupBy string */
+    protected $groupBy;
+    protected $orderBy = array();
+    protected $joins = array();
+    /* @var $limit integer */
+    protected $limit;
+    /* @var $offset integer */
+    protected $offset;
+    /* @var $whereDefinitions string */
+    protected $whereDefinitions;
+    protected $whereValues = array();
+    protected $dataValues = array();
+    protected $inputData = array();
+
+    private $fields = array();
+
+    // сборка
+    function __construct($tableName, $alias = null, $isCamelCaseMode = true)
     {
-        if ($args['post']['key']=='custom_value'){
-            // какой нибудь код
-            echo json_encode(array('status'=>'success', 'result'=>'...')); // возвращаемые данные
-            exit;
-        }
-        // какой нибудь код
+        $this->tableName = trim($tableName, "`");
+        $this->aliasName = !empty($alias) ? $alias : $this->getAliasByTableName($tableName);
+        $this->isCamelCaseMode = $isCamelCaseMode;
     }
 
-    public function Main($args = false)
+    // задать
+    function __set($name, $value)
     {
-        // какой нибудь код
+        if ($this->isCamelCaseMode)
+            $name = $this->convertModelToField($name);
+        $this->dataValues[$name] = $value;
+    }
+
+    // получить
+    function __get($name)
+    {
+        if ($this->isCamelCaseMode)
+            $name = $this->convertFieldToModel($name);
+        if (isset($this->dataValues[$name]))
+            return $this->dataValues[$name];
+    }
+
+    // в этом соединении
+    public static function initConnection($connection)
+    {
+        try {
+            self::$connect    = $connection;
+            self::$dbSerial   = $connection['DBSerial'];
+            self::$dbPassword = $connection['DBPassword'];
+            self::$projectKey = $connection['ProjectKey'];
+            self::$dbh = new PDO("mysql:host={$connection['HostName']};dbname={$connection['DBName']};charset=UTF8",
+                $connection['DBUserName'], $connection['DBPassword'], array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+            self::$dbh->exec('SET NAMES utf8');
+        } catch (\PDOException $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    /*
+     * Переподключение к БД
+     * для экспорта/импорта больших баз
+     */
+    public function reConnection()
+    {
+        $connection = self::$connect;
+        self::$dbh  = null;
+        self::initConnection($connection);
+    }
+
+    /**
+     * @param $errorMode int
+     */
+    // Установить режим ошибки
+    public static function setErrorMode($errorMode)
+    {
+        if (self::$dbh)
+            self::$dbh->setAttribute(PDO::ATTR_ERRMODE, $errorMode);
+        else throw new Exception("The connection is not initialized!");
+    }
+
+    // получить таблицы
+    public static function getTables()
+    {
+        if (self::$tables)
+            return self::$tables;
+
+        $stmt = self::$dbh->query('SHOW TABLES');
+        $stmt->setFetchMode(PDO::FETCH_NUM);
+        $items = $stmt->fetchAll();
+        foreach ($items as $item)
+            self::$tables[] = $item[0];
+        return self::$tables;
+    }
+
+    // существующая таблица
+    public static function existTable($tableName)
+    {
+        $tableName = trim($tableName, "`");
+        return in_array($tableName, self::getTables());
+    }
+
+    // Начать транзакцию
+    public static function beginTransaction()
+    {
+        if (self::$dbh)
+            self::$dbh->beginTransaction();
+        else throw new Exception("The connection is not initialized!");
+    }
+
+    // совершить
+    public static function commit()
+    {
+        if (self::$dbh)
+            self::$dbh->commit();
+        else throw new Exception("The connection is not initialized!");
+    }
+
+    // откат
+    public static function rollBack()
+    {
+        if (self::$dbh)
+            self::$dbh->rollBack();
+        else throw new Exception("The connection is not initialized!");
+    }
+
+    // запрос
+    public static function query($statement)
+    {
+        if (self::$dbh) {
+            self::$lastQuery = $statement;
+            return self::$dbh->query($statement);
+        } else throw new Exception("The connection is not initialized!");
+    }
+
+    // соединить
+    public static function exec($statement)
+    {
+        if (self::$dbh) {
+            self::$lastQuery = $statement;
+            return self::$dbh->exec($statement);
+        } else throw new Exception("The connection is not initialized!");
+    }
+
+    // котировка
+    public static function quote($string)
+    {
+        if (self::$dbh) {
+            return self::$dbh->quote($string);
+        } else throw new Exception("The connection is not initialized!");
+    }
+
+    // подготовить
+    public static function prepare($statement)
+    {
+        if (self::$dbh) {
+            self::$lastQuery = $statement;
+            return self::$dbh->prepare($statement);
+        } else throw new Exception("The connection is not initialized!");
+    }
+
+    // добавить индекс
+    public function add_index($field_name, $index = 1)
+    {
+        if (!DB::is_index($field_name)) {
+            $index = ($index == 1) ? 'INDEX' : 'UNIQUE';
+            DB::query("ALTER TABLE `{$this->tableName}` ADD {$index}(`{$field_name}`);");
+        }
+    }
+
+    // поле
+    public function is_field($field)
+    {
+        $sql = "SHOW COLUMNS FROM `{$this->tableName}` WHERE Field='$field'";
+        $flist = DB::query($sql)->fetchAll();
+        return (count($flist) > 0);
+    }
+
+    // индекс
+    public function is_index($field_name, $name_index = '')
+    {
+        $key_index = ($name_index) ? " AND `Key_name`='{$name_index}'" : '';
+        $sql = "SHOW INDEX FROM `{$this->tableName}` WHERE `Column_name` = '{$field_name}'" . $key_index;
+        $flist = DB::query($sql)->fetchAll();
+        return (count($flist) > 0);
+
+    }
+
+    // получить поле
+    public function getField($field)
+    {
+        $sql = "SHOW COLUMNS FROM `{$this->tableName}` WHERE Field='{$field}'";
+        try {
+            $stmt = self::$dbh->query($sql);
+            $stmt->setFetchMode(PDO::FETCH_ASSOC);
+            return $stmt->fetch();
+        } catch (Exception $e) {
+            throw new Exception("Отсутствует таблица {$this->tableName}");
+        }
+    }
+
+    // добавить поле
+    public function addField($field, $type = 'varchar(20)', $default = null, $index = 0)
+    {
+        $this->add_field($field, $type, $default, $index);
+    }
+
+    // добавить поле
+    public function add_field($field, $type = 'varchar(20)', $default = null, $index = 0)
+    {
+        if (!$this->is_field($field)) {
+            $type = str_replace(array('integer', 'string', 'integer(2)', 'integer(4)', 'bool', 'boolean'),
+                array('int', 'varchar', 'int', 'bigint', 'tinyint(1)', 'tinyint(1)'), $type);
+            if (preg_match("/float(\([\d\,]+\))?/u", $type, $m)) {
+                $m[1] = preg_replace("/[\(\)]/", '', $m[1]);
+                if (!empty($m[1])) {
+                    list($dec,) = explode(',', $m[1]);
+                    if (floatval($dec) < 8) $newType = 'float(' . $m[1] . ')';
+                    else $newType = 'double(' . $m[1] . ')';
+                } else $newType = 'double(10,2)';
+                $type = str_replace($m[0], $newType, $type);
+            }
+            $after = '';
+            $fields = $this->getFields();
+            foreach ($fields as $fld) {
+                $after = $fld['Field'];
+            }
+            if ($after) {
+                $after = " AFTER `{$after}`";
+            }
+            if ($default !== null) {
+                $default = ' default ' . $default . ' ';
+            } else {
+                $default = ' default NULL ';
+            }
+            //writeLog("ALTER TABLE `{$this->tableName}` ADD `{$field}` {$type}{$default}{$after};");
+            DB::exec("ALTER TABLE `{$this->tableName}` ADD `{$field}` {$type}{$default}{$after}");
+        }
+        if ($index) {
+            $this->add_index($field, $index);
+        }
+    }
+
+
+    // строка к случаю верблюда?
+    public static function strToCamelCase($str)
+    {
+        $separator = '_';
+        $name = lcfirst(ucwords(str_replace($separator, ' ', $str)));
+        return str_replace(" ", "", $name);
+    }
+
+    // подчеркнуть строку
+    public static function strToUnderscore($str)
+    {
+        $separator = '_';
+        $result = null;
+        for ($i = 0; $i < strlen($str); $i++) {
+            if (ctype_upper($str[$i]))
+                $result .= $separator;
+            $result .= $str[$i];
+        }
+        return strtolower($result);
+    }
+
+    /** вставить список
+     * @param string $tableName  название таблицы
+     * @param array $data  нумерованный массив с вложенными именными массивами (имена: названия столбцов)
+     * @param bool $isIgnoreMode если совпадение ключа - вставку не производить - продолжить по списку
+     * @return bool
+     */
+    public static function insertList($tableName, $data, $isIgnoreMode = false)
+    {
+        if (empty($data) || !is_array($data))
+            return false;
+
+        try {
+            reset($data);
+            $query[] = $isIgnoreMode ? 'INSERT IGNORE INTO' : 'INSERT INTO';
+            $query[] = $tableName;
+            $query[] = "SET";
+            $fields = array();
+            while (list($columns,) = each($data[0])) {
+                $columns = str_replace('`', '', $columns);
+                $fields[] = '`' . str_replace('`', '', $columns) . '` = :' . $columns;
+            }
+            $fields = implode(", ", $fields);
+            $query[] = $fields;
+            $sql = implode(" ", $query);
+            self::$lastQuery = $sql;
+            $stmt = self::$dbh->prepare($sql);
+            foreach ($data as $values) {
+                foreach ($values as $key => $value) {
+                    $type = PDO::PARAM_STR;
+                    if (is_numeric($value))
+                        $type = PDO::PARAM_INT;
+                    if (is_bool($value))
+                        $type = PDO::PARAM_BOOL;
+                    $stmt->bindValue(":{$key}", $value, $type);
+                }
+                $stmt->execute();
+            }
+            return true;
+        } catch (\PDOException $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    // сохранить множество к множеству
+    public static function saveManyToMany($idKey, $links = array(), $setting = array())
+    {
+        try {
+            $existIds = array();
+            $sql = "SELECT {$setting['link']} FROM {$setting["table"]} WHERE {$setting['table']}.{$setting['key']} = {$idKey}";
+            $items = DB::query($sql)->fetchAll();
+            foreach ($items as $item)
+                if (!empty($item[$setting["link"]]))
+                    $existIds[] = $item[$setting["link"]];
+
+            $deleteIds = array();
+            foreach ($existIds as $id) {
+                $isFind = false;
+                foreach ($links as $link) {
+                    $isFind = $link["id"] == $id;
+                    if ($isFind)
+                        break;
+                }
+                if (!$isFind)
+                    $deleteIds[] = $id;
+            }
+            if ($deleteIds) {
+                $ids = implode(",", $deleteIds);
+                DB::exec("DELETE FROM {$setting['table']} WHERE
+                                  {$setting['table']}.{$setting['key']} = {$idKey} AND {$setting['link']} IN ({$ids})");
+            }
+
+            $newLinks = array();
+            $updateLinks = array();
+            foreach ($links as $link) {
+                $item = empty($setting["isSort"]) ? array("id" => $link["id"]) :
+                    array("id" => $link["id"], "sort" => $link["sort"]);
+                if (!in_array($link["id"], $existIds))
+                    $newLinks[] = $item;
+                else $updateLinks[] = $item;
+            }
+            if ($newLinks) {
+                $sql = array();
+                foreach ($newLinks as $link)
+                    $sql[] = empty($setting["isSort"]) ? "({$link["id"]}, {$idKey})" :
+                        "({$link["id"]}, {$idKey}, {$link["sort"]})";
+                $sql = (empty($setting["isSort"]) ?
+                        "INSERT INTO {$setting['table']} ({$setting['link']}, {$setting['key']}) VALUES " :
+                        "INSERT INTO {$setting['table']} ({$setting['link']}, {$setting['key']}, sort) VALUES ") . implode(",", $sql);
+                DB::exec($sql);
+            }
+            if ($updateLinks && !empty($setting["isSort"])) {
+                $sql = array();
+                foreach ($updateLinks as $link)
+                    $sql[] = "UPDATE {$setting['table']} SET sort = {$link["sort"]}
+                              WHERE ({$setting['link']} = {$link["id"]} AND {$setting['key']} = {$idKey})";
+                $sql = implode(";\n", $sql);
+                DB::exec($sql);
+            }
+
+        } catch (\PDOException $e) {
+            throw new Exception("Query: " . self::$lastQuery . "\nError: " . $e->getMessage());
+        }
+    }
+
+    // получить поля
+    public function getFields()
+    {
+        if ($this->fields)
+            return $this->fields;
+
+        try {
+            $stmt = self::$dbh->query("SHOW COLUMNS FROM `{$this->tableName}`");
+            $stmt->setFetchMode(PDO::FETCH_ASSOC);
+            while ($row = $stmt->fetch())
+                if (!in_array($row['Field'], array("updated_at", "created_at")))
+                    $this->fields[$row['Field']] = $row;
+        } catch (Exception $e) {
+            throw new Exception("Отсутствует таблица {$this->tableName}");
+        }
+
+        return $this->fields;
+    }
+
+    // получить столбцы
+    public function getColumns()
+    {
+        return array_keys($this->getFields());
+    }
+
+    // выбрать
+    public function select($selectExpression)
+    {
+        $this->selectExpression = $selectExpression;
+    }
+
+    // внутреннее соединение
+    public function innerJoin($tableName, $condition = null)
+    {
+        $this->join(0, $tableName, $condition);
+    }
+
+    // левое соединение
+    public function leftJoin($tableName, $condition = null)
+    {
+        $this->join(1, $tableName, $condition);
+    }
+
+    // правое соединение
+    public function rightJoin($tableName, $condition = null)
+    {
+        $this->join(2, $tableName, $condition);
+    }
+
+    // группа по...
+    public function groupBy($field = null)
+    {
+        $this->groupBy = !empty($field) ? $field : $this->aliasName . ".id";
+    }
+
+    // сортировать по...
+    public function orderBy($field = null, $desc = false)
+    {
+        $field = empty($field) ? $this->aliasName . ".id" : $field;
+        $this->orderBy = array();
+        $this->addOrderBy($field, $desc);
+    }
+
+    // добавить ордер от
+    public function addOrderBy($field, $desc = false)
+    {
+        $this->orderBy[] = array("field" => $this->convertModelToField($field), "asc" => !$desc);
+    }
+
+    // получить список
+    public function getListCount()
+    {
+        $result = $this->getListAggregation("COUNT(*) `count`");
+        return (int)$result['count'];
+    }
+
+    public static function getCourse($baseCurrency, $unitCurrency)
+    {
+        /** Получить курс валюты (относительно базовой валюты сайта)
+         * @param str $baseCurrency базовая валюта сайта
+         * @param str $unitCurrency валюта позиции
+         * @return float|int|null курс валюты
+         */
+
+        if ($baseCurrency == $unitCurrency)
+            return 1;
+
+        $baseValues     = getCurrencyValues($baseCurrency);
+        $currencyValues = getCurrencyValues($unitCurrency);
+
+        $baserate = (float)str_replace(",", ".", $baseValues['Value']) / str_replace(",", ".", $baseValues['Nominal']);
+        if (empty($baserate)) $baserate = 1;
+        $currrate = (float)str_replace(",", ".", $currencyValues['Value']) / str_replace(",", ".", $currencyValues['Nominal']);
+        if (empty($currrate)) $currrate = 1;
+        if ($baserate > 0)
+            $course = ($currrate / $baserate);
+        else $course = null;
+        if ($course < 0)
+            $course = null;
+
+        return $course;
+    }
+
+    public function getListAggregation($statement, $settingsFetch, $currData, $colCurr)
+    {
+        /** Получить агрегацию списков - итого таблицы
+         * 1 конвертация
+         *
+         * @param str $statement  строка для селекта
+         * @param $settingsFetch
+         * @param $currData
+         * @param boll $colCurr  наличеие валюты в таблице
+         * @return array $result  возвращает масивзапрошенных параметров + всего элементов (int/float)
+         */
+        if ($colCurr == TRUE) $sql = "SELECT {$statement} FROM (" . $this->getSelectSql(true) . ") res_count GROUP BY res_count.curr";
+        else $sql = "SELECT {$statement} FROM (" . $this->getSelectSql(true) . ") res_count";
+        try {
+            $stmt = self::$dbh->prepare($sql);
+            $this->bindValues($stmt);
+            $stmt->execute();
+            $stmt->setFetchMode(PDO::FETCH_ASSOC);
+
+            $items = array();
+            while ($row = $stmt->fetch()) {
+                $item = array();
+                foreach ($row as $key => $value) {
+                    if ($this->isNumericField($key) && !is_null($value))
+                        $value += 0;
+                    $item[$this->convertFieldToModel($key)] = $value;
+                }
+
+                if ($settingsFetch["convertingValues"]) { // 1
+                    if ($settingsFetch["convertingValues"]) {
+                        $course = DB::getCourse($currData["name"], $item["curr"]);
+                        foreach ($settingsFetch["convertingValues"] as $key => $i) {
+                            $items[$i] += round($item[$i] * $course, 2);
+                        }
+                        $item["curr"] = $currData["name"];
+                        $items["count"] += $item["count"];
+                    }
+                } else $items = $item;
+            }
+            return $items;
+        } catch (\PDOException $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    // Получить список
+    public function getList($limit = null, $offset = null)
+    {
+        if ($limit)
+            $this->setLimit($limit, $offset);
+        $sql = $this->getSelectSql();
+        try {
+            self::$lastQuery = $this->rawQuery = $sql;
+            $stmt = self::$dbh->prepare($sql);
+            $this->bindValues($stmt);
+            $stmt->execute();
+            $stmt->setFetchMode(PDO::FETCH_ASSOC);
+            $items = array();
+            while ($row = $stmt->fetch()) {
+                $item = array();
+                foreach ($row as $key => $value) {
+                    if ($this->isNumericField($key) && !is_null($value))
+                        $value += 0;
+                    $item[$this->convertFieldToModel($key)] = $value;
+                }
+                $items[] = $item;
+            }
+            return $items;
+        } catch (\PDOException $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    // получить данные
+    public function getInfo($id)
+    {
+        if (is_numeric($id))
+            $this->where("{$this->aliasName}.id = ?", $id);
+        $this->dataValues = $result = $this->getList(1);
+        if (count($result))
+            return $result[0];
+        return null;
+    }
+
+    // найти
+    public function find($id)
+    {
+        return $this->getInfo($id);
+    }
+
+    // задать предел
+    public function setLimit($limit, $offset = null)
+    {
+        $this->offset = $offset;
+        $this->limit = $limit;
+    }
+
+    // а также где
+    public function andWhere($where, $values = null)
+    {
+        if (empty($where))
+            return $this;
+
+        if (!is_array($values)) {
+            $value = $values;
+            $where = str_replace("?", $value, $where);
+        }
+        if (!empty($this->whereDefinitions))
+            $this->whereDefinitions = "{$this->whereDefinitions} AND ({$where})";
+        else $this->whereDefinitions = $where;
+        if (is_array($values))
+            $this->whereValues = $values;
+        return $this;
+    }
+
+    // где
+    public function where($where, $values = null)
+    {
+        $this->whereDefinitions = null;
+        return $this->andWhere($where, $values);
+    }
+
+    // найти список
+    public function findList($findText)
+    {
+        if (is_numeric($findText))
+            $this->where("{$this->aliasName}.id = ?", $findText);
+        else $this->where($findText);
+        return $this;
+    }
+
+    // забрать один
+    public function fetchOne()
+    {
+        $result = $this->getList(1);
+        if (count($result))
+            return $result[0];
+        return null;
+    }
+
+    // удалить список
+    public function deleteList()
+    {
+        try {
+            self::$lastQuery = $this->rawQuery = $query = $this->getDeleteSql();
+            return self::$dbh->exec($query);
+        } catch (\PDOException $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    // получить SQL
+    public function getSql()
+    {
+        if (empty($this->rawQuery))
+            return $this->getSelectSql();
+        else return $this->rawQuery;
+    }
+
+    // выбрать полученную SQL
+    function getSelectSql($countMode = false)
+    {
+        $result[] = "SELECT";
+        $result[] = !empty($this->selectExpression) ? $this->selectExpression : "*";
+        $result[] = "FROM";
+        $result[] = "`{$this->tableName}`";
+        $result[] = "`{$this->aliasName}`";
+        if ($this->joins) {
+            foreach ($this->joins as $join) {
+                switch ($join["type"]) {
+                    case 0:
+                        $result[] = "INNER";
+                        break;
+                    case 1:
+                        $result[] = "LEFT";
+                        break;
+                    case 2:
+                        $result[] = "RIGHT";
+                        break;
+                }
+                $result[] = "JOIN";
+                $result[] = $join["name"];
+                $result[] = "ON";
+                $result[] = $join["condition"];
+            }
+        }
+        if (!empty($this->whereDefinitions)) {
+            $result[] = "WHERE";
+            $result[] = $this->whereDefinitions;
+        }
+        if (!empty($this->groupBy)) {
+            $result[] = "GROUP BY";
+            if (strpos($this->groupBy, ".") === false)
+                $this->groupBy = "{$this->aliasName}.$this->groupBy";
+            $result[] = $this->groupBy;
+        }
+        if (!$countMode) {
+            if (!empty($this->orderBy)) {
+                $result[] = "ORDER BY";
+                $orders = array();
+                foreach ($this->orderBy as $orderBy) {
+                    $field = $orderBy["field"];
+                    if (!$orderBy["asc"])
+                        $field .= " DESC";
+                    $orders[] = $field;
+                }
+                $result[] = implode(",", $orders);
+            }
+            if ($this->limit) {
+                $result[] = "LIMIT";
+                if ($this->offset)
+                    $result[] = "{$this->offset},";
+                $result[] = $this->limit;
+            }
+        }
+        return implode(" ", $result);
+    }
+
+    // удалить полученную SQL
+    function getDeleteSql()
+    {
+        if (empty($this->whereDefinitions))
+            return null;
+
+        $result[] = "DELETE";
+        $result[] = "FROM";
+        $result[] = $this->tableName;
+        $result[] = "WHERE";
+        $result[] = $this->whereDefinitions;
+
+        return implode(" ", $result);
+    }
+
+    // установить значение полей
+    public function setValuesFields($values)
+    {
+        $this->inputData = $values;
+        $fields = $this->getFields();
+        $this->whereDefinitions = null;
+        foreach ($values as $key => $value) {
+            if (($key == "id" && empty($value)) || (is_array($value) && $key != "ids") || is_object($value))
+                continue;
+
+            if (is_array($value) && $key == "ids") {
+                $ids = implode(",", $value);
+                $this->whereDefinitions = "id IN ($ids)";
+            }
+            $keyName = $key;
+            if (key_exists($keyName, $fields)) {
+                $this->setValueField($fields[$keyName], $value);
+                continue;
+            }
+            $keyName = $this->convertModelToField($keyName);
+            if (key_exists($keyName, $fields))
+                $this->setValueField($fields[$keyName], $value);
+        }
+    }
+
+    // сохранить
+    public function save($isInsertId = false, $insertIgnore = false)
+    {
+        if (empty($this->tableName))
+            return null;
+
+        $isInsert = !key_exists("id", $this->dataValues) && empty($this->whereDefinitions);
+        $isInsert = $isInsert || $isInsertId && key_exists("id", $this->dataValues);
+        if ($isInsert && key_exists("id", $this->dataValues) && !empty($this->dataValues["id"])) {
+            $values = $this->dataValues;
+            $object = $this->getInfo($this->dataValues["id"]);
+            $this->whereDefinitions = null;
+            $isInsert = is_null($object);
+            $this->dataValues = $values;
+        }
+        $values = $this->getValuesString($isInsert, $isInsertId);
+        if (empty($values)) {
+            if (!empty($this->inputData["ids"]))
+                $this->dataValues["id"] = $this->inputData["ids"][0];
+            if (!empty($this->dataValues["id"]))
+                return $this->dataValues["id"];
+        }
+
+        $insertUp = $isInsert     ? "INSERT INTO"        : "UPDATE";
+        $insertUp = $insertIgnore ? "INSERT IGNORE INTO" : $insertUp;
+        $query[]  = $insertUp;
+
+        $query[] = $this->tableName;
+        if (!empty($values)) {
+            $query[] = "SET";
+            $query[] = $values;
+        } elseif ($isInsert)
+            $query[] = "() VALUE ()";
+
+        if (!$isInsert) {
+            $query[] = "WHERE";
+            if (empty($this->whereDefinitions))
+                $this->where("id = :id", array("id" => $this->dataValues["id"]));
+            $query[] = $this->whereDefinitions;
+        }
+
+        try {
+            $sql = implode($query, " ");
+            self::$lastQuery = $this->rawQuery = $sql;
+
+            $stmt = self::$dbh->prepare($sql);
+            if (!empty($values))
+                $this->bindValues($stmt);
+
+            if ($stmt->execute()) {
+                if ($isInsert && !$isInsertId)
+                    return self::$dbh->lastInsertId();
+                else {
+                    if (!empty($this->inputData["ids"]))
+                        $this->dataValues["id"] = $this->inputData["ids"][0];
+                    return $this->dataValues["id"];
+                }
+            } else return null;
+        } catch (\PDOException $e) {
+            throw new Exception("Query: " . self::$lastQuery . "\nError: " . $e->getMessage());
+        }
+    }
+
+    // является числовым полем
+    private function isNumericField($name)
+    {
+        $fields = $this->getFields();
+        foreach ($fields as $field) {
+            if ($field["Field"] == $name)
+                if (strpos($field["Type"], "int") !== false || strpos($field["Type"], "decimal") !== false ||
+                    strpos($field["Type"], "float") !== false || strpos($field["Type"], "double") !== false
+                )
+                    return true;
+        }
+        return false;
+    }
+
+    // получить значение строки
+    private function getValuesString($isInsert, $isInsertId = false)
+    {
+        $result = array();
+        foreach ($this->dataValues as $field => $value) {
+            if ($isInsert && !$isInsertId && in_array($field, array("id", "ids")))
+                continue;
+            if (!$isInsert && in_array($field, array("id", "ids")) && empty($this->whereDefinitions))
+                continue;
+            $result[] = "`{$field}` = :{$field}";
+        }
+        return implode(", ", $result);
+    }
+
+    // установить значение поля
+    private function setValueField($field, $value)
+    {
+        $type = $field["Type"];
+        if ($type == "enum('Y','N')" && !is_string($value))
+            $value = $value ? 'Y' : 'N';
+        $this->dataValues[$field["Field"]] = $value;
+    }
+
+    /* @var $stmt \PDOStatement */
+    // значения привязки
+    private function bindValues($stmt)
+    {
+        $values = array_merge($this->dataValues, $this->whereValues);
+        foreach ($values as $key => $value) {
+            $type = PDO::PARAM_STR;
+            if (is_numeric($value))
+                $type = PDO::PARAM_INT;
+            if (is_bool($value))
+                $type = PDO::PARAM_BOOL;
+            $stmt->bindValue(":{$key}", $value, $type);
+        }
+    }
+
+    // присоединить
+    private function join($type, $tableName, $condition = null)
+    {
+        $this->joins[] = array("type" => $type, "name" => $tableName, "condition" => $condition);
+    }
+
+    // получить псевдоним по имени таблицы
+    static public function getAliasByTableName($tableName)
+    {
+        $result = null;
+        $tableName = trim($tableName, "`");
+        $words = explode("_", $tableName);
+        foreach ($words as $char)
+            $result .= $char[0];
+        return $result;
+    }
+
+    // преобразование поля в модель
+    public function convertFieldToModel($name)
+    {
+        if (!$this->isCamelCaseMode)
+            return $name;
+
+        return self::strToCamelCase($name);
+    }
+
+    // конвертировать модель в поле
+    public function convertModelToField($name)
+    {
+        if (!$this->isCamelCaseMode)
+            return $name;
+
+        return self::strToUnderscore($name);
     }
 }
-```
-
-### SQL запросы к DB
-
-Метод БД           | Параметрый на входе                                      | Параметры на выходе | Описане
------------------- | -------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------
-initConnection     | **внутреннее пользование?**                              | -                   | подключение к DB
-setErrorMode       | $errorMode                                               | -                   | включает вывод ошибок
-getTables          | -                                                        | array               | выводит все таблицы БД
-existTable         | $tableName (имя_таблицы)                                 | bool                | проверка наличия таблицы
-beginTransaction   | -                                                        | -                   | инициализация транзакции
-commit             | -                                                        | -                   | фиксирует транзакцию
-rollBack           | -                                                        | -                   | откат транзакции
-query              | $connection                                              | array               | выполняет SQL-запрос и возвращает результирующий набор в виде объекта PDOStatement
-exec               | $statement                                               | num                 | выполняет SQL-запрос и возвращает количество затронутых строк
-quote              | $string                                                  | str                 | заключает строку в кавычки для использования в запросе
-prepare            | $statement                                               | obj                 | подготавливает запрос к выполнению и возвращает связанный с этим запросом объект
-add_index          | $field_name, $index = 1                                  | -                   | добавить индекс
-is_field           | $field                                                   | bool                | проверить наличие столбца таблицы
-is_index           | $field_name, $name_index = ''                            | bool                | проверить наличие индекса таблицы
-getField           | $field                                                   | array               | получить поля таблицы
-addField           | $field, $type = 'varchar(20)', $default = null, $index=0 | -                   | добавить поле в таблицу
-strToCamelCase     | $str                                                     | str                 | приводит строку к formatString
-strToUnderscore    | $str                                                     | str                 | приводит строку к format_string
-insertList         | $tableName, $data, $isIgnoreMode = false                 | bool                | добавляет в таблицу несколько записей
-saveManyToMany     | $idKey, $links = array(), $setting = array()             | -                   | **todo**
-getFields          | -                                                        | -                   | получить значения столбцов таблицы
-getColumns         | -                                                        | array               | получить имена столбцов таблицы
-select             | $selectExpression                                        | -                   | вернеть значения ...
-innerJoin          | $tableName, $condition = null                            | -                   | выбрать записи, имеющие соответствующие значения в обеих таблицах
-leftJoin           | $tableName, $condition = null                            | -                   | вернуть все записи из левой таблицы и сопоставленные записи из правой таблицы
-rightJoin          | $tableName, $condition = null                            | -                   | вернуть все записи из правой таблицы и сопоставленные записи из левой таблицы
-groupBy            | $field = null                                            | -                   | группировать по ...
-orderBy            | $field = null, $desc = false                             | -                   | сортировать по ...
-addOrderBy         | $field, $desc = false                                    | -                   | сортировать по нескольким полям ...
-getListCount       | -                                                        | num                 | получить количество записей
-getListAggregation | $statement                                               | num                 | **todo**
-getList            | $limit = null, $offset = null                            | array               | получить массив записей
-getInfo или _find_ | $id (ид)                                                 | array               | получить информацию записи по id
-setLimit           | $limit (лимит), $offset                                  | -                   | устанавливает лимит выдачи
-where              | $where, $values = null                                   | obj                 | условие отбора
-andWhere           | $where, $values = null                                   | obj                 | дополнительное условие отбора
-findList           | $findText                                                | obj                 | получить информацию записи по списку id's
-fetchOne           | -                                                        | array               | возращает массив записей из БД
-deleteList         | -                                                        | -                   | удаляет массив записей в БД
-getSql             | -                                                        | str                 | дебаг (вывод строки SQL-запроса)
-setValuesFields    | $values                                                  | -                   | добавление или изменение значения полей в существующие записи БД
-save               | $isInsertId = false                                      | num                 | сохраняет запись в БД, возращает id
-
-_Примеры_ вызова методов DB:
-
-```php
-$u = new DB('shop_price', 'sp');  // подключаемся к таблице shop_price и присваиваем псевдоним sp
-$u->reConnection();               // перезагрузка запроса (опционально)
-$u->select('COUNT(*) `count`');   // отобрать данные из строкчек
-$result = $u->getList();          // получить данные
-```
-
-```php
-$u = new DB('shop_feature', 'sf');
-$u->select('sf.id Id, CONCAT_WS(\'#\', smg.name, sf.name) name');
-$u->innerJoin('shop_group_feature sgf', 'sgf.id_feature = sf.id'); // пример синтаксиса INNER JOIN
-$u->innerJoin('shop_modifications_group smg', 'smg.id = sgf.id_group');
-$u->groupBy('sgf.id');   // пример синтаксиса GROUP BY
-$u->orderBy('smg.name'); // ORDER BY
-$modsCols = $u->getList();
-```
-
-```php
-$u = new DB('shop_discounts', 'sd');
-$u->select('sd.*');
-$u->innerJoin('shop_discount_links sdl', 'sdl.discount_id = sd.id');
-$u->where('sdl.id_price = ?', $id); // пример синтаксиса WHERE
-$u->orderBy('sd.id');
-$u->getList();
-```
-
-```php
-$u = new DB('shop_img', 'si');
-$u->select('id, picture');
-$u->where('picture IN (?)', $imagesStr);  // пример синтаксиса WHERE IN
-$u->andWhere('id_price IN (?)', $idsStr); // при нескольких WHERE, $idsStr = '43,23,54,12'
-$objects = $u->getList();
-```
-
-```php
-$data = array($entry1 => array('column1' => 'value', 'column2' => 'value', 'column3' => 'value'), $entry2 => array('column1' => 'value', 'column2' => 'value', 'column3' => 'value'));
-
-DB::insertList('shop_comm', $data); // пример синтаксиса отправки в БД группы записей
-```
-
-```php
-$u = new DB('shop_reviews');
-if (!$idsExists)
-    $u->where('id_price IN (?)', $idsStr)->deleteList(); // пример синтаксиса удаления группы записей
-else $u->where("NOT id IN ({$idsExists}) AND id_price IN (?)", $idsStr)->deleteList(); // пример синтаксиса удаления группы записей
-```
-
-Пример классического SQL-запроса
-
-```php
-DB::query("
-    DELETE a.* FROM shop_price_group a,
-        (SELECT
-            b.id_price, b.id_group, b.is_main, MIN(b.id) mid
-            FROM shop_price_group b
-            GROUP BY b.id_price, b.id_group, b.is_main
-        ) c
-    WHERE
-        a.id_price = c.id_price
-        AND a.id_group = c.id_group
-        AND a.is_main = c.is_main
-        AND a.id > c.mid
-");
-```
-
-## Создание "Hello world!"
