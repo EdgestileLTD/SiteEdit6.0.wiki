@@ -701,6 +701,11 @@ class BannerBlock_Controller extends Controller
 
 ### SQL запросы к DB
 
+|Метод БД|Параметрый на входе|Параметры на выходе|Описане|
+|---|---|---|---|
+| initConnection  |   |   | подключение к DB  |
+| setErrorMode  |   |   | включает вывод ошибок  |
+
 - *initConnection* подключение к DB
 - *setErrorMode* включает вывод ошибок
 - *getTables* выводит все таблицы БД
@@ -733,27 +738,16 @@ class BannerBlock_Controller extends Controller
 - *getListCount* получить количество записей
 - *getListAggregation* **todo**
 - *getList* получить массив записей
-- *getInfo* получить информацию записи по id
-- *find*
-- *setLimit*
-- *andWhere*
-- *where*
-- *findList*
-- *fetchOne*
-- *deleteList*
-- *getSql*
-- *getSelectSql*
-- *getDeleteSql*
-- *setValuesFields*
-- *save*
-- *isNumericField*
-- *getValuesString*
-- *setValueField*
-- *bindValues*
-- *join*
-- *getAliasByTableName*
-- *convertFieldToModel*
-- *convertModelToField*
+- *getInfo* или *find* получить информацию записи по id
+- *setLimit* устанавливает лимит выдачи
+- *where* условие отбора
+- *andWhere* дополнительное условие отбора
+- *findList* получить информацию записи по списку id's
+- *fetchOne* возращает массив записей из БД
+- *deleteList* удаляет массив записей в БД
+- *getSql* дебаг (вывод строки SQL-запроса)
+- *setValuesFields* добавление или изменение значения полей в существующие записи БД
+- *save* сохраняет запись в БД
 
 
 _Примеры_ вызова методов DB:
