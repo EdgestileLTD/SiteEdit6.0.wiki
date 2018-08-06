@@ -742,7 +742,7 @@ class BannerBlock_Controller extends Controller
 | findList            | $findText                |   | получить информацию записи по списку id's  |
 | fetchOne            | -   |   | возращает массив записей из БД  |
 | deleteList          | -   |   | удаляет массив записей в БД  |
-| getSql              |   |   | дебаг (вывод строки SQL-запроса)  |
+| getSql              | -   |   | дебаг (вывод строки SQL-запроса)  |
 | setValuesFields     | $values  |   | добавление или изменение значения полей в существующие записи БД  |
 | save                | $isInsertId = false  |   | сохраняет запись в БД  |
 
