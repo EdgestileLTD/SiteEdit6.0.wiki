@@ -1,7 +1,6 @@
 # Меню Структура
 
-
-Компонентами раздела `Структура` являются  шаблоны и модули.
+Компонентами раздела `Структура` являются шаблоны и модули.
 
 ## Подменю Редактор шаблона
 
@@ -9,25 +8,28 @@
 - удалить
 - сохранить
 - вставить ссылку: позволяет вставить в код редактора шаблона динамическую ссылку на страницу (что позволяет избавиться от битых ссылок при изменении URL страниц). Имеет синтаксис `{{ url('aservices') }}` - функция динамической ссылки по псевдониму. Имеет структуру `{{ url('<флаг><псевдоним>') }}`
-    - `a` - флаг страницы
-    - `g` - флаг группы раздела
-    - `s` - флаг записи раздела
-    - `l` - флаг ссылки
-    - Пример:
-```
-<a href="{{ url('aspecialists') }}">Ссылка</a>
-```
-- вставить модуль
-    - Пример:
-```
-{{ module('preview_card.item') }}
-```
 
+  - `a` - флаг страницы
+  - `g` - флаг группы раздела
+  - `s` - флаг записи раздела
+  - `l` - флаг ссылки
+  - Пример:
+
+    ```
+    <a href="{{ url('aspecialists') }}">Ссылка</a>
+    ```
+
+- вставить модуль
+
+  - Пример:
+
+    ```
+    {{ module('preview_card.item') }}
+    ```
 
 - селектор шаблона (из созданных)
+
 - растянуть на весь экран
-
-
 
 ### Переменные
 
@@ -46,16 +48,21 @@ _Пример_:
 - _metaKeywords_ Ключевые слова
 - _metaDescription_ META-описание
 - _url_ массив адреса:
-    - _alias_ <флаг><псевдоним страницы> `snews`
-    - _this_ адрес ` /news/novost-2`
-    - _page_ URL страницы `/news`
+
+  - _alias_ <флаг><псевдоним страницы> `snews`
+  - _this_ адрес `/news/novost-2`
+  - _page_ URL страницы `/news`
+
 - _req_ массив запроса:
-    - _uri_ адрес запроса ` /news/novost-2`
-    - _get_ get параметр
-    - _post_ post параметр
-    - _code_ переменная используемая в ссылки (связан например с кодом записи раздела) `/news/{id}`, `/news/{code}`
-    - _page_ URL страницы `/news`
+
+  - _uri_ адрес запроса `/news/novost-2`
+  - _get_ get параметр
+  - _post_ post параметр
+  - _code_ переменная используемая в ссылки (связан например с кодом записи раздела) `/news/{id}`, `/news/{code}`
+  - _page_ URL страницы `/news`
+
 - _section_ ид раздела `38`
+
 - _user_ массив данных авторизованного пользователя **TODO**
 
 ### Модули
@@ -79,12 +86,12 @@ _Структура_ имеет следующий вид:
 - _псевдоним модуля_ [обязательно] `'<имя модуля>.<метод(main, item, group)>'`
 - _псевдоним раздела_ [опционально] `'home'` если нет - берет из псевдонима модуля
 - _аргументы_ [опционально] `{'limit':1000}` принимает один из:
-    - _limit_ {числовое} лимит
-    - _offset_ {числовое} смещение
-    - _sort_ {массив} сортировка
-    - _filter_ {массив} фильтрация записей
-    - _search_ {массив} поиск
 
+  - _limit_ {числовое} лимит
+  - _offset_ {числовое} смещение
+  - _sort_ {массив} сортировка
+  - _filter_ {массив} фильтрация записей
+  - _search_ {массив} поиск
 
 #### limit (лимит)
 
@@ -96,7 +103,6 @@ _Пример_:
 
 Числовое, указывается максимальное количество выводимых записей
 
-
 #### offset (смещение)
 
 _Пример_:
@@ -106,7 +112,6 @@ _Пример_:
 ```
 
 Числовое, указывает смещение (сдвиг) начала вывода на N записей. Другими словами если offset = 5 идет выдача начиная с пятой записи
-
 
 #### sort (сортировка)
 
@@ -121,21 +126,23 @@ _Пример_:
 Аргумент принимает следующие _значения_:
 
 - _Поле_ `field` принимает одно из следующих значений:
-    - `'id'`
-    - `'url'`
-    - `'name'`
-    - `'note'`
-    - `'code'`
-    - `'date_public'`
-    - `'page_title'`
-    - `'meta_title'`
-    - `'meta_keywords'`
-    - `'meta_description'`
-    - если _не задано или задано неправильно_ - сортировка идет согласно порядку заданному в списке записей
-- _Направление_ `direction` принимает одно из следующих значений:
-    - `'asc'` по возрастанию
-    - `'desc'` по убыванию
 
+  - `'id'`
+  - `'url'`
+  - `'name'`
+  - `'note'`
+  - `'code'`
+  - `'date_public'`
+  - `'page_title'`
+  - `'meta_title'`
+  - `'meta_keywords'`
+  - `'meta_description'`
+  - если _не задано или задано неправильно_ - сортировка идет согласно порядку заданному в списке записей
+
+- _Направление_ `direction` принимает одно из следующих значений:
+
+  - `'asc'` по возрастанию
+  - `'desc'` по убыванию
 
 #### filter (фильтрация)
 
@@ -156,31 +163,35 @@ _Структура_ имеет следующий вид:
 Аргумент принимает следующие _значения_:
 
 - _groups_ фильтрация по группам записей
-    - `'id'`
-    - `'code'`
-    - `'name'`
-    - `'note'`
-    - `'page_title'`
-    - `'meta_title'`
-    - `'meta_keywords'`
-    - `'meta_description'`
-- _collections_ фильтрация по записям
-    - `'id'`
-    - `'code'`
-    - `'name'`
-    - `'url'`
-    - `'note'`
-    - `'page_title'`
-    - `'meta_title'`
-    - `'meta_keywords'`
-    - `'meta_description`
-- _fields_ фильтрация по дополнительным параметрам
-    - задается код, который берется из доп. параметров меню `Разделы`.
 
+  - `'id'`
+  - `'code'`
+  - `'name'`
+  - `'note'`
+  - `'page_title'`
+  - `'meta_title'`
+  - `'meta_keywords'`
+  - `'meta_description'`
+
+- _collections_ фильтрация по записям
+
+  - `'id'`
+  - `'code'`
+  - `'name'`
+  - `'url'`
+  - `'note'`
+  - `'page_title'`
+  - `'meta_title'`
+  - `'meta_keywords'`
+  - `'meta_description`
+
+- _fields_ фильтрация по дополнительным параметрам
+
+  - задается код, который берется из доп. параметров меню `Разделы`.
 
 #### search (поиск)
 
-Массив, определяет порядок поиска значений. Передается _поле_, _значение_, *параметр поиска в БД*
+Массив, определяет порядок поиска значений. Передается _поле_, _значение_, _параметр поиска в БД_
 
 _Пример_:
 
@@ -191,23 +202,25 @@ _Пример_:
 Аргумент принимает следующие _значения_:
 
 - _поле_ `field` задается поле поиска. Передается/ются (при нескольких значениях: в строчку через запятую без пробелов `'name,note'`) следующие значения:
-    - `'id'`
-    - `'url'`
-    - `'name'`
-    - `'note'`
-    - `'code'`
-    - `'date_public'`
-    - `'page_title'`
-    - `'meta_title'`
-    - `'meta_keywords'`
-    - `'meta_description'`
+
+  - `'id'`
+  - `'url'`
+  - `'name'`
+  - `'note'`
+  - `'code'`
+  - `'date_public'`
+  - `'page_title'`
+  - `'meta_title'`
+  - `'meta_keywords'`
+  - `'meta_description'`
+
 - _значение_ `value` задается искомое значение
-- *параметр поиска в БД* `sign` задается параметр _SQL_ запроса. Одно из следующих значений:
-    - `'LIKE'` устанавливает соответствие символьной строки с шаблоном
-    - `'IN'` устанав. соотв. со значением в списке
-    - `'='` устанав. соотв. со значением
 
+- _параметр поиска в БД_ `sign` задается параметр _SQL_ запроса. Одно из следующих значений:
 
+  - `'LIKE'` устанавливает соответствие символьной строки с шаблоном
+  - `'IN'` устанав. соотв. со значением в списке
+  - `'='` устанав. соотв. со значением
 
 ### URL
 
@@ -265,7 +278,6 @@ _Аргумент_ принимает значения задаваемые в �
 - `id`
 - `code`
 
-
 ## Подменю Редактор модуля
 
 Данный раздел отвечает за создание модулей для сайта.
@@ -274,18 +286,21 @@ _Аргумент_ принимает значения задаваемые в �
 - _удалить_
 - _сохранить_
 - _выбрать_ (HTML/Контроллер/CSS/JavaScript)
-    - `HTML` - верстка модуля
-    - `Контроллер`
-        - _main_ - отвечает за вывод текущей страница
-        - _item_ - внутренняя страница с содержанием одной записи
-        - _group_ - внутренняя страница с содержанием одно (выбранной) группы
-    - `CSS` - настройки css для модулей
-    - `JavaScript` - скрипты для отображения и работы с Ajax
 
+  - `HTML` - верстка модуля
+  - `Контроллер`
+
+    - _main_ - отвечает за вывод текущей страница
+    - _item_ - внутренняя страница с содержанием одной записи
+    - _group_ - внутренняя страница с содержанием одно (выбранной) группы
+
+  - `CSS` - настройки css для модулей
+
+  - `JavaScript` - скрипты для отображения и работы с Ajax
 
 - _селектор модуля_ (из созданных)
-- _растянуть на весь экран_
 
+- _растянуть на весь экран_
 
 ### Создание модуля
 
@@ -294,119 +309,148 @@ _Аргумент_ принимает значения задаваемые в �
 - _Выбрать шаблон модуля_: образец готового модуля. Для ознакомления и использования в качестве основы
 - _Связать с разделом_: связка модуля с конкретным разделом (данными из меню `Разделы`)
 
-
 ### part (массив переменных текущего раздела)
 
 Данный массив хранит переменные разделов, групп, записей.
 
 - _part_ {массив}
-    - _args_ {массив} содержит список переданных аргументов
-	- _groups_ {массив} данные по группам
-    	- _count_ {числовое} количество групп
-    	- _items_ {массив} значения групп
-        	- `[0]` {массив} запись 1
-            	- _id_ {числовое} индетефикатор группы
-            	- _idSection_ {числовое} индетефикатор раздела
-            	- _idParent_ {числовое} индетефикатор родителя
-            	- _name_ {строка} имя
-            	- _code_ {строка} код
-            	- _note_ {строка} текст записи (или описание)
-            	- _pageTitle_ {строка} заголовок страницы
-            	- _metaTitle_ {строка} мета заголовок страницы
-            	- _metaKeywords_ {строка} мета ключевые слова
-            	- _metaDescription_ {строка} мета описание
-            	- _sort_ {числовое} позиция в списке
-            	- _updatedAt_ {строка} дата последнего обновления
-            	- _createdAt_ {строка} дата создания
-            	- _url_ {строка} адрес
-            - `[1]` {массив} запись 2 ...
-	- _valuesCount_ {числовое} количество записе
-	- _values_ {массив} значения
-		- _count_ {числовое} количество значений
-		- _items_ {массив} записи
-    		- `[0]` {массив} запись 1
-    			- _id_ {числовое} индетефикатор записи
-    			- _idParent_ {числовое} индетефикатор родителя
-    			- _idSection_ {числовое} индетефикатор раздела
-    			- _name_ {строка} имя
-    			- _code_ {строка} код
-    			- _url_ {строка} адрес
-    			- _note_ {строка} текст записи (или описание)
-    			- _datePublic_ {строка} дата публикации
-    			- _pageTitle_ {строка} заголовок страницы
-    			- _metaTitle_ {строка} мета заголовок страницы
-    			- _metaKeywords_ {строка} мета ключевые слова
-    			- _metaDescription_ {строка} мета описание
-    			- _visible_ {логическая} видимость `true` - отображать
-    			- _sort_ {числовое} позиция в списке
-    			- _visits_ {числовое} количество просмотров
-    			- _updatedAt_ {строка} дата последнего обновления
-    			- _createdAt_ {строка} дата создания
-    			- _image_ {строка} главное изображение товара
-    			- _groups_ {массив} категории записи
-        			- `[0]` {числовое} индетефикатор группы
-    			- _rating_ {числовое} рейтинг записи
-    			- _commentsCount_ {числовое} количество коментариев
-    			- _imagePrev_ {строка} адрес предпоказ-изображения записи
-    			- _files_ {массив} файлы записи
-    				- _count_ {числовое} количество файлов
-					- _items_ {массив} данные по файлам
-    					- `[0]` {массив} запись 1
-        					- _file_ {строка} файл (с указанием расширения)
-        					- _title_ {строка} название файла
-        					- _description_ {строка} описание файла
-        					- _icon_ {строка} ссылка на изображение иконки
-        					- _url_ {строка} адрес изображения в URL
-    			- _fields_ {массив} поля
-    				- _~additionalVariable~_  код доп. переменной (задается в настройках раздела)
-			- `[1]` {массив} запись 2 ...
+
+  - _args_ {массив} содержит список переданных аргументов
+  - _groups_ {массив} данные по группам
+
+    - _count_ {числовое} количество групп
+    - _items_ {массив} значения групп
+
+      - `[0]` {массив} запись 1
+
+        - _id_ {числовое} индетефикатор группы
+        - _idSection_ {числовое} индетефикатор раздела
+        - _idParent_ {числовое} индетефикатор родителя
+        - _name_ {строка} имя
+        - _code_ {строка} код
+        - _note_ {строка} текст записи (или описание)
+        - _pageTitle_ {строка} заголовок страницы
+        - _metaTitle_ {строка} мета заголовок страницы
+        - _metaKeywords_ {строка} мета ключевые слова
+        - _metaDescription_ {строка} мета описание
+        - _sort_ {числовое} позиция в списке
+        - _updatedAt_ {строка} дата последнего обновления
+        - _createdAt_ {строка} дата создания
+        - _url_ {строка} адрес
+
+      - `[1]` {массив} запись 2 ...
+
+  - _valuesCount_ {числовое} количество записе
+
+  - _values_ {массив} значения
+
+    - _count_ {числовое} количество значений
+    - _items_ {массив} записи
+
+      - `[0]` {массив} запись 1
+
+        - _id_ {числовое} индетефикатор записи
+        - _idParent_ {числовое} индетефикатор родителя
+        - _idSection_ {числовое} индетефикатор раздела
+        - _name_ {строка} имя
+        - _code_ {строка} код
+        - _url_ {строка} адрес
+        - _note_ {строка} текст записи (или описание)
+        - _datePublic_ {строка} дата публикации
+        - _pageTitle_ {строка} заголовок страницы
+        - _metaTitle_ {строка} мета заголовок страницы
+        - _metaKeywords_ {строка} мета ключевые слова
+        - _metaDescription_ {строка} мета описание
+        - _visible_ {логическая} видимость `true` - отображать
+        - _sort_ {числовое} позиция в списке
+        - _visits_ {числовое} количество просмотров
+        - _updatedAt_ {строка} дата последнего обновления
+        - _createdAt_ {строка} дата создания
+        - _image_ {строка} главное изображение товара
+        - _groups_ {массив} категории записи
+
+          - `[0]` {числовое} индетефикатор группы
+
+        - _rating_ {числовое} рейтинг записи
+
+        - _commentsCount_ {числовое} количество коментариев
+
+        - _imagePrev_ {строка} адрес предпоказ-изображения записи
+
+        - _files_ {массив} файлы записи
+
+          - _count_ {числовое} количество файлов
+          - _items_ {массив} данные по файлам
+
+            - `[0]` {массив} запись 1
+
+              - _file_ {строка} файл (с указанием расширения)
+              - _title_ {строка} название файла
+              - _description_ {строка} описание файла
+              - _icon_ {строка} ссылка на изображение иконки
+              - _url_ {строка} адрес изображения в URL
+
+        - _fields_ {массив} поля
+
+          - _~additionalVariable~_ код доп. переменной (задается в настройках раздела)
+
+      - `[1]` {массив} запись 2 ...
+
 - _gvalues_ {массив} записи принадлежащие группам
-    - `[3]` {массив} индетефикатор группы
-        - _items_ {массив} записи
-            - `[0]` {массив} запись
-                - _id_ {числовое} индетефикатор записи
-                - _idParent_ {числовое} индетефикатор родителя
-                - _idSection_ {числовое} индетефикатор раздела
-                - ... аналогично _part.values.items_ в данном списке
+
+  - `[3]` {массив} индетефикатор группы
+
+    - _items_ {массив} записи
+
+      - `[0]` {массив} запись
+
+        - _id_ {числовое} индетефикатор записи
+        - _idParent_ {числовое} индетефикатор родителя
+        - _idSection_ {числовое} индетефикатор раздела
+        - ... аналогично _part.values.items_ в данном списке
+
 - _thisgroups_ {массив} список подгрупп выбранной группы
-    - _items_ {массив} массив данных групп
-        - `[3]` {массив} индетефикатор группы
-            - _id_ {числовое} индетефикатор группы
-            - _idSection_ {числовое} индетефикатор раздела
-            - _idParent_ {числовое} индетефикатор родителя
-            - _name_ {строка} имя
-            - _code_ {строка} код
-            - _note_ {строка} текст записи (или описание)
-            - _pageTitle_ {строка} заголовок страницы
-            - _metaTitle_ {строка} мета заголовок страницы
-            - _metaKeywords_ {строка} мета ключевые слова
-            - _metaDescription_ {строка} мета описание
-            - _sort_ {числовое} позиция в списке
-            - _updatedAt_ {строка} дата последнего обновления
-            - _createdAt_ {строка} дата создания
-            - _url_ {строка} адрес изображения в URL
+
+  - _items_ {массив} массив данных групп
+
+    - `[3]` {массив} индетефикатор группы
+
+      - _id_ {числовое} индетефикатор группы
+      - _idSection_ {числовое} индетефикатор раздела
+      - _idParent_ {числовое} индетефикатор родителя
+      - _name_ {строка} имя
+      - _code_ {строка} код
+      - _note_ {строка} текст записи (или описание)
+      - _pageTitle_ {строка} заголовок страницы
+      - _metaTitle_ {строка} мета заголовок страницы
+      - _metaKeywords_ {строка} мета ключевые слова
+      - _metaDescription_ {строка} мета описание
+      - _sort_ {числовое} позиция в списке
+      - _updatedAt_ {строка} дата последнего обновления
+      - _createdAt_ {строка} дата создания
+      - _url_ {строка} адрес изображения в URL
+
 - _groupId_ {числовое} индетефикатор группы
 
 _Примеры вывода переменных part_:
 
 ```html
 {% for group in part.thisgroups.items %} // запрос переменных part
-	{% for record in part.gvalues[group.id].items %}
-		<div id="id-{{ record.id }}" class="block">
-			<div class="photo"><a href="{{ record.url }}"><img src="{{ record.image }}" class="image" alt="{{ record.image_alt }}" /></a></div>
-			<h2 class="name"><a href="{{ record.url }}">{{ record.name }}</a></h2>
-			{% if record.fields.info %} // произвольная переменная
-				<p class="info-block">{{ record.fields.info }}</p>
-			{% else %}
-				<p class="info-block">No info</p>
-			{% endif %}
-			<div class="description">{{ record.note }}</div>
-			<a href="{{ record.url }}" class="btn" >Read more</a>
-		</div>
-	{% endfor %}
+    {% for record in part.gvalues[group.id].items %}
+        <div id="id-{{ record.id }}" class="block">
+            <div class="photo"><a href="{{ record.url }}"><img src="{{ record.image }}" class="image" alt="{{ record.image_alt }}" /></a></div>
+            <h2 class="name"><a href="{{ record.url }}">{{ record.name }}</a></h2>
+            {% if record.fields.info %} // произвольная переменная
+                <p class="info-block">{{ record.fields.info }}</p>
+            {% else %}
+                <p class="info-block">No info</p>
+            {% endif %}
+            <div class="description">{{ record.note }}</div>
+            <a href="{{ record.url }}" class="btn" >Read more</a>
+        </div>
+    {% endfor %}
 {% endfor %}
 ```
-
 
 ### handler (ссылка на слушающий метод контроллера)
 
@@ -422,7 +466,7 @@ _Пример подключения метода_ `handler` [HTML]:
 
 _Пример вызова метода_ `handler` [JavaScript]:
 
-```js
+```javascript
 $("#partner-form").on('submit', function(e){
     e.preventDefault();
     var form = $(this);
@@ -519,58 +563,57 @@ _Примеры_:
 {% endfor %}
 ```
 
-
 ```html
 <div class="container">
-		<div class=" row tm_pb_row tm_pb_row_9">
-		    {% for group in part.thisgroups.items %}
-    	    {% for record in part.gvalues[group.id].items %}
-			<div class="tm_pb_column tm_pb_column_1_2  tm_pb_column_14 col-xs-12 col-sm-6 col-md-6 col-lg-6 col-xl-6">
-				<div class="tm_pb_testimonial tm_pb_testimonial_0 tm_pb_bg_layout_light tm_pb_text_align_center tm_pb_testimonial_no_bg  clearfix tm_pb_module" data-icon="">
-					<div class="tm_pb_testimonial_portrait" style="background-image: url({{ record.image }});">
-					</div>
-					<div class="tm_pb_testimonial_description">
-						<div class="tm_pb_testimonial_description_inner">
-							<p>{{ record.note }}</p>
-							<strong class="tm_pb_testimonial_author">
-							{{ record.name }} <em>—</em> 		</strong>
-							<span class="tm_pb_testimonial_job_title">
-							client		</span>
-							<p class="tm_pb_testimonial_meta"></p>
-						</div>
-						<!-- .tm_pb_testimonial_description_inner -->
-					</div>
-					<!-- .tm_pb_testimonial_description -->
-				</div>
-				<!-- .tm_pb_testimonial -->
-			</div>
-			<!-- .tm_pb_column -->
-			{% endfor %}
-			{% endfor %}
-		</div>
-		<!-- .tm_pb_row -->
-	</div>
+        <div class=" row tm_pb_row tm_pb_row_9">
+            {% for group in part.thisgroups.items %}
+            {% for record in part.gvalues[group.id].items %}
+            <div class="tm_pb_column tm_pb_column_1_2  tm_pb_column_14 col-xs-12 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                <div class="tm_pb_testimonial tm_pb_testimonial_0 tm_pb_bg_layout_light tm_pb_text_align_center tm_pb_testimonial_no_bg  clearfix tm_pb_module" data-icon="">
+                    <div class="tm_pb_testimonial_portrait" style="background-image: url({{ record.image }});">
+                    </div>
+                    <div class="tm_pb_testimonial_description">
+                        <div class="tm_pb_testimonial_description_inner">
+                            <p>{{ record.note }}</p>
+                            <strong class="tm_pb_testimonial_author">
+                            {{ record.name }} <em>—</em>         </strong>
+                            <span class="tm_pb_testimonial_job_title">
+                            client        </span>
+                            <p class="tm_pb_testimonial_meta"></p>
+                        </div>
+                        <!-- .tm_pb_testimonial_description_inner -->
+                    </div>
+                    <!-- .tm_pb_testimonial_description -->
+                </div>
+                <!-- .tm_pb_testimonial -->
+            </div>
+            <!-- .tm_pb_column -->
+            {% endfor %}
+            {% endfor %}
+        </div>
+        <!-- .tm_pb_row -->
+    </div>
 ```
 
 ```html
 {% set record = part.values.item %}
 <div class="row invert head_wrap gradient">
-	<div class="col-xs-12 col-sm-12 col-lg-12 col-xl-6 bg_image_wrap" style="background-image:url({{ record.image }})"></div>
-	<div class="col-xs-12 col-sm-12 col-lg-12 col-xl-6 single_content_wrap">
-		<div class="title_wrap">
-			<div class="container">
-				<h1 class="services-macros">{{ record.name }}</h1>
-			</div>
-		</div>
-		<div class="content_wrap">
-			<div class="container">
-				<div class="services-macros">
-					<p>{{ record.fields.full_text }}
-					</p>
-				</div>
-			</div>
-		</div>
-	</div>
+    <div class="col-xs-12 col-sm-12 col-lg-12 col-xl-6 bg_image_wrap" style="background-image:url({{ record.image }})"></div>
+    <div class="col-xs-12 col-sm-12 col-lg-12 col-xl-6 single_content_wrap">
+        <div class="title_wrap">
+            <div class="container">
+                <h1 class="services-macros">{{ record.name }}</h1>
+            </div>
+        </div>
+        <div class="content_wrap">
+            <div class="container">
+                <div class="services-macros">
+                    <p>{{ record.fields.full_text }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 ```
 
@@ -584,9 +627,13 @@ _Примеры_:
 - _$Alias_ {строка} псевдоним модуля
 - _$sectionAlias_ {строка} псевдоним раздела
 - _$vars_ {массив}
-    - содержит переменные _$app['vars']_
+
+  - содержит переменные _$app['vars']_
+
 - _$valuesLimit_ {числовое} лимит
+
 - _$valuesOffset_ {числовое} смещение
+
 - _$sortBy_ {строка} сортировка
 
 #### Методы контроллера
@@ -603,10 +650,10 @@ _Примеры_:
 
 class BlogPreviewCard_Controller extends Controller
 {
-	public function Main($args = false)
-	{
-		parent::Main($args);
-	}
+    public function Main($args = false)
+    {
+        parent::Main($args);
+    }
 }
 ```
 
@@ -628,7 +675,7 @@ _Пример_:
 
 _Пример_ подключения к HTML элементу по имени класса `block`, подключение к элементу по id происходит так же стандартно.
 
-```js
+```javascript
 var block = document.getElementsByClassName('block');
 alert( block.length );
 ```
@@ -652,7 +699,7 @@ _Представление_ на странице. `handler` в `action` зам
 
 Редактор _JavaScript_:
 
-```js
+```javascript
 $("#mainform").on('submit', function(e){ // происходит получение данных из HTML-элемента с id = "mainform"
     e.preventDefault();
     var form = $(this);
@@ -691,61 +738,59 @@ class BannerBlock_Controller extends Controller
         // какой нибудь код
     }
 
-	public function Main($args = false)
-	{
+    public function Main($args = false)
+    {
         // какой нибудь код
-	}
+    }
 }
 ```
 
-
 ### SQL запросы к DB
 
-|Метод БД|Параметрый на входе|Параметры на выходе|Описане|
-|---|---|---|---|
-| initConnection      | **внутреннее пользование?**  | -   | подключение к DB  |
-| setErrorMode        | $errorMode   | -   | включает вывод ошибок  |
-| getTables           | -  | self::$tables  | выводит все таблицы БД  |
-| existTable          | $tableName (имя_таблицы)  | true   | проверка наличия таблицы  |
-| beginTransaction    | -   | -  | инициализация транзакции  |
-| commit              | -   | -  | фиксирует транзакцию  |
-| rollBack            | -   | -  | откат транзакции  |
-| query               | $connection  | результирующий массив  | выполняет SQL-запрос и возвращает результирующий набор в виде объекта PDOStatement  |
-| exec                | $statement   | количество затронутых строк   | выполняет SQL-запрос и возвращает количество затронутых строк  |
-| quote               | $string      | строка в кавычках   | заключает строку в кавычки для использования в запросе  |
-| prepare             | $statement   | объект  | подготавливает запрос к выполнению и возвращает связанный с этим запросом объект  |
-| add_index           | $field_name, $index = 1  |   | добавить индекс  |
-| is_field            | $field       |   | проверить наличие столбца таблицы  |
-| is_index            | $field_name, $name_index = ''  |   | проверить наличие индекса таблицы  |
-| getField            | $field       |   | получить поля таблицы  |
-| addField            | $field, $type = 'varchar(20)', $default = null, $index=0  |   | добавить поле в таблицу  |
-| strToCamelCase      | $str  |   | приводит строку к formatString  |
-| strToUnderscore     | $str  |   | приводит строку к format_string  |
-| insertList          | $tableName, $data, $isIgnoreMode = false     |   | добавляет в таблицу несколько записей  |
-| saveManyToMany      | $idKey, $links = array(), $setting = array()  |   | **todo**  |
-| getFields           | -   |   | получить значения столбцов таблицы  |
-| getColumns          | -   |   | получить имена столбцов таблицы  |
-| select              | $selectExpression  |   | вернеть значения ...  |
-| innerJoin           | $tableName, $condition = null  |   | выбрать записи, имеющие соответствующие значения в обеих таблицах  |
-| leftJoin            | $tableName, $condition = null  |   | вернуть все записи из левой таблицы и сопоставленные записи из правой таблицы  |
-| rightJoin           | $tableName, $condition = null  |   | вернуть все записи из правой таблицы и сопоставленные записи из левой таблицы  |
-| groupBy             | $field = null  |   | группировать по ...  |
-| orderBy             | $field = null, $desc = false  |   | сортировать по ...  |
-| addOrderBy          | $field, $desc = false  |   | сортировать по нескольким полям ...  |
-| getListCount        | -   |   | получить количество записей  |
-| getListAggregation  | $statement  |   | **todo**  |
-| getList             | $limit = null, $offset = null  |   | получить массив записей  |
-| getInfo             | $id(ид))  |   | или *find* получить информацию записи по id  |
-| setLimit            | $limit(лимит), $offset   |   | устанавливает лимит выдачи  |
-| where               | $where, $values = null   |   | условие отбора  |
-| andWhere            | $where, $values = null   |   | дополнительное условие отбора  |
-| findList            | $findText                |   | получить информацию записи по списку id's  |
-| fetchOne            | -   |   | возращает массив записей из БД  |
-| deleteList          | -   |   | удаляет массив записей в БД  |
-| getSql              | -   |   | дебаг (вывод строки SQL-запроса)  |
-| setValuesFields     | $values  |   | добавление или изменение значения полей в существующие записи БД  |
-| save                | $isInsertId = false  |   | сохраняет запись в БД  |
-
+Метод БД           | Параметрый на входе                                      | Параметры на выходе | Описане
+------------------ | -------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------
+initConnection     | **внутреннее пользование?**                              | -                   | подключение к DB
+setErrorMode       | $errorMode                                               | -                   | включает вывод ошибок
+getTables          | -                                                        | array               | выводит все таблицы БД
+existTable         | $tableName (имя_таблицы)                                 | bool                | проверка наличия таблицы
+beginTransaction   | -                                                        | -                   | инициализация транзакции
+commit             | -                                                        | -                   | фиксирует транзакцию
+rollBack           | -                                                        | -                   | откат транзакции
+query              | $connection                                              | array               | выполняет SQL-запрос и возвращает результирующий набор в виде объекта PDOStatement
+exec               | $statement                                               | num                 | выполняет SQL-запрос и возвращает количество затронутых строк
+quote              | $string                                                  | str                 | заключает строку в кавычки для использования в запросе
+prepare            | $statement                                               | obj                 | подготавливает запрос к выполнению и возвращает связанный с этим запросом объект
+add_index          | $field_name, $index = 1                                  | -                   | добавить индекс
+is_field           | $field                                                   | bool                | проверить наличие столбца таблицы
+is_index           | $field_name, $name_index = ''                            | bool                | проверить наличие индекса таблицы
+getField           | $field                                                   | array               | получить поля таблицы
+addField           | $field, $type = 'varchar(20)', $default = null, $index=0 | -                   | добавить поле в таблицу
+strToCamelCase     | $str                                                     | str                 | приводит строку к formatString
+strToUnderscore    | $str                                                     | str                 | приводит строку к format_string
+insertList         | $tableName, $data, $isIgnoreMode = false                 | bool                | добавляет в таблицу несколько записей
+saveManyToMany     | $idKey, $links = array(), $setting = array()             | -                   | **todo**
+getFields          | -                                                        | -                   | получить значения столбцов таблицы
+getColumns         | -                                                        | array               | получить имена столбцов таблицы
+select             | $selectExpression                                        | -                   | вернеть значения ...
+innerJoin          | $tableName, $condition = null                            | -                   | выбрать записи, имеющие соответствующие значения в обеих таблицах
+leftJoin           | $tableName, $condition = null                            | -                   | вернуть все записи из левой таблицы и сопоставленные записи из правой таблицы
+rightJoin          | $tableName, $condition = null                            | -                   | вернуть все записи из правой таблицы и сопоставленные записи из левой таблицы
+groupBy            | $field = null                                            | -                   | группировать по ...
+orderBy            | $field = null, $desc = false                             | -                   | сортировать по ...
+addOrderBy         | $field, $desc = false                                    | -                   | сортировать по нескольким полям ...
+getListCount       | -                                                        | num                 | получить количество записей
+getListAggregation | $statement                                               | num                 | **todo**
+getList            | $limit = null, $offset = null                            | array               | получить массив записей
+getInfo или _find_ | $id (ид)                                                 | array               | получить информацию записи по id
+setLimit           | $limit (лимит), $offset                                  | -                   | устанавливает лимит выдачи
+where              | $where, $values = null                                   | obj                 | условие отбора
+andWhere           | $where, $values = null                                   | obj                 | дополнительное условие отбора
+findList           | $findText                                                | obj                 | получить информацию записи по списку id's
+fetchOne           | -                                                        | array               | возращает массив записей из БД
+deleteList         | -                                                        | -                   | удаляет массив записей в БД
+getSql             | -                                                        | str                 | дебаг (вывод строки SQL-запроса)
+setValuesFields    | $values                                                  | -                   | добавление или изменение значения полей в существующие записи БД
+save               | $isInsertId = false                                      | num                 | сохраняет запись в БД, возращает id
 
 _Примеры_ вызова методов DB:
 
