@@ -786,7 +786,7 @@ setLimit           | $limit (лимит), $offset                               
 where              | $where, $values = null                                   | obj                 | условие отбора
 andWhere           | $where, $values = null                                   | obj                 | дополнительное условие отбора
 findList           | $findText                                                | obj                 | получить информацию записи по списку id's
-fetchOne           | -                                                        | array               | возращает массив записей из БД
+fetchOne           | -                                                        | array               | возращает массив полей записи из БД
 deleteList         | -                                                        | -                   | удаляет массив записей в БД
 getSql             | -                                                        | str                 | дебаг (вывод строки SQL-запроса)
 setValuesFields    | $values                                                  | -                   | добавление или изменение значения полей в существующие записи БД
