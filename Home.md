@@ -776,12 +776,12 @@ innerJoin          | $tableName, $condition = null                            | 
 leftJoin           | $tableName, $condition = null                            | -                   | вернуть все записи из левой таблицы и сопоставленные записи из правой таблицы
 rightJoin          | $tableName, $condition = null                            | -                   | вернуть все записи из правой таблицы и сопоставленные записи из левой таблицы
 groupBy            | $field = null                                            | -                   | группировать по ...
-orderBy            | $field = null, $desc = false                             | -                   | сортировать по ...
+orderBy            | $field = null, $desc = false                             | -                   | сортировать по ... (`$desc = false` от меньшего, `$desc = ture` от большего)
 addOrderBy         | $field, $desc = false                                    | -                   | сортировать по нескольким полям ...
 getListCount       | -                                                        | num                 | получить количество записей
 getListAggregation | $statement                                               | array               | возвращает масивзапрошенных параметров + всего элементов (int/float)
 getList            | $limit = null, $offset = null                            | array               | получить массив записей
-getInfo или _find_ | $id (ид)                                                 | array               | получить информацию записи по id
+getInfo или find   | $id (ид)                                                 | array               | получить информацию записи по id
 setLimit           | $limit (лимит), $offset                                  | -                   | устанавливает лимит выдачи
 where              | $where, $values = null                                   | obj                 | условие отбора
 andWhere           | $where, $values = null                                   | obj                 | дополнительное условие отбора
@@ -796,7 +796,6 @@ _Примеры_ вызова методов DB:
 
 ```php
 $u = new DB('shop_price', 'sp');  // подключаемся к таблице shop_price и присваиваем псевдоним sp
-$u->reConnection();               // перезагрузка запроса (опционально)
 $u->select('COUNT(*) `count`');   // отобрать данные из строкчек
 $result = $u->getList();          // получить данные
 ```
@@ -859,10 +858,164 @@ DB::query("
 ");
 ```
 
-### MySQL таблицы **todo**
+### MySQL таблицы
 
-таблица | описание
-------- | --------
--       | -
+Таблица                              | Описание                           | Столбцы
+------------------------------------ | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+app_geo_contact                      | таблица гео-контактов              | id, name, id_city, url, updated_at, created_at
+app_image                            | изображения                        | id, id_folder, name, title, alt, updated_at, created_at
+app_image_folder                     | папоки для файлов изображениями    | id, name, updated_at, created_at
+app_language                         | язык сайта                         | id, code, title, updated_at, created_at
+app_nav                              | навигация по сайту (названия)      | id, id_app, name, code, updated_at, created_at
+app_nav_url                          | навигация по сайту                 | id, id_nav, id_url, id_parent, name, sort, is_active, updated_at, created_at
+app_page_permission                  | установка прав доступа к страницам | id, id_page, id_permission, updated_at, created_at
+app_pages                            | страницы                           | id, id_lang, name, title, template, page_title, meta_title, meta_keywords, meta_description, priority, id_permission, created_at, updated_at
+app_permission                       | права                              | id, name, level, description, sort, updated_at, created_at
+app_section                          | разделы                            | id, id_app, id_parent, id_page, alias, description, typename, name, text, parametrs, translate, visible, seo_enable, sort, updated_at, created_at
+app_section_collection               | список записей раздала             | id, id_parent, id_section, id_lang, name, code, url, note, is_date_public, date_public, page_title, meta_title, meta_keywords, meta_description, visible, sort, visits, updated_at, created_at
+app_section_collection_comments      | коментарии записей раздела         | id, id_collection, name, email, commentary, response, date, mark, showing, is_active, updated_at, created_at
+app_section_collection_files         | ссылки на файлы записей раздела    | id, id_collection, id_owner, file, name, description, icon, sort, updated_at, created_at
+app_section_collection_gcontacts     | гео-контакты записей раздела       | id, id_collection, id_gcontact, updated_at, created_at
+app_section_collection_group         | группы записей раздела             | id, id_collection, id_group, updated_at, created_at
+app_section_collection_image         | изображения записей раздела        | id, id_collection, id_image, title, alt, sort, is_main, updated_at, created_at
+app_section_collection_permission    | права записей раздела              | id, id_collection, id_permission, updated_at, created_at
+app_section_collection_reviews       | отзывы записей раздела             | id, id_collection, id_user, mark, merits, demerits, comment, use_time, date, likes, dislikes, active, updated_at, created_at
+app_section_collection_reviews_votes |                                    | id, id_review, id_user, vote, updated_at, created_at
+app_section_collection_values        |                                    | id, id_collection, id_field, intvalue, value, updated_at, created_at
+app_section_fields                   |                                    | id, id_section, id_group, code, name, type, required, placeholder, mask, description, values, min, max, size, child_level, defvalue, enabled, sort, updated_at, created_at
+app_section_fieldsgroup              |                                    | id, id_section, name, is_multi, sort, updated_at, created_at
+app_section_groups                   | категории                          | id, id_section, id_parent, name, code, note, page_title, meta_title, meta_keywords, meta_description, sort, updated_at, created_at
+app_section_groups_image             | изображения категорий              | id, id_group, id_image, title, alt, sort, is_main, updated_at, created_at
+app_section_parametrs                | параметры раздела                  | id, id_section, field, value, sort, updated_at, created_at
+app_section_permission               |                                    | id, id_section, id_permission, updated_at, created_at
+app_urls                             | url адреса                         | id, id_app, id_page, id_section, pattern, type, alias, from_phone, from_email, updated_at, created_at
+apps                                 |                                    | id, app_name, caption, lang, domain, domainredirect, alias, multidomain, robots, favicon, from_email, sms_phone, sms_sender, is_main, updated_at, created_at
+se_group                             | категории                          | id, level, name, title, id_parent, email_settings, updated_at, created_at
+se_notice                            | уведомления                        | id, sender, recipient, name, subject, content, target, is_active, updated_at, created_at
+se_notice_log                        | логи уведомлений                   | id, sender, recipient, target, content, status, service_info, updated_at, created_at
+se_notice_trigger                    |                                    | id, id_notice, id_trigger, updated_at, created_at
+se_permission_object                 | разделы сайта                      | id, code, name, updated_at, created_at
+se_permission_object_role            | доступ ролей к разделам сайта      | id, id_object, id_role, mask, updated_at, created_at
+se_permission_role                   | роли                               | id, name, description, updated_at, created_at
+se_permission_role_user              | роли пользователей                 | id, id_role, id_user, updated_at, created_at
+se_settings                          | настройки                          | version, db_version
+se_trigger                           |                                    | id, code, name, updated_at, created_at
+se_user                              | пользователи                       | id, id_affiliate, username, password, tmppassw, is_active, is_super_admin, is_manager, last_login, person_name, sex, birth_date, email, email_confirm, phone, phone_confirm, country, time_last_send, send_try, ip, dbl_auth, ga_secret, updated_at, created_at
+se_user_collection                   |                                    | id, id_user, id_collection, updated_at, created_at
+se_user_file                         | файлы пользователей                | id, id_user, id_file, updated_at, created_at
+se_user_permission                   | права пользователей                | id, id_user, id_permission, updated_at, created_at
+se_user_values                       |                                    | id, id_userfield, id_user, intvalue, value, updated_at, created_at
+se_userfields                        |                                    | id, sect, id_group, code, name, type, required, placeholder, mask, description, values, min, max, size, child_level, defvalue, enabled, sort, updated_at, created_at
+se_userfields_group                  |                                    | id, sect, name, is_multi, sort, updated_at, created_at
+session                              | данные по сессиям                  | SID, TIMES, IDUSER, GROUPUSER, ADMINUSER, USER, LOGIN, PASSW, PAGES
 
-## Создание "Hello world!"
+## Примеры
+
+Первым шагом создаем шаблон страницы - по сути это структура нашей страницы. Он может быть использован как на одной странице, так и на нескольких.
+
+**Шаблон**
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+</head>
+<body>
+    <section class="container">
+        {{ module('module_test.main') }} <!-- вызов модуля, который будем создавать -->
+    </section>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+</body>
+</html>
+```
+
+Далее в меню `Страницы` нажимаем кнопку `Добавить` заполняем поля `Заголовок` и `Псевдоним` (последний должен состоять из латинских символов и чисел). Далее попадаем в меню редактора страницы, назначение шаблона происходит в поле `Шаблон`.
+
+Далее приступаем к созданию модуля. Нажимаем на кнопку добавить модуль, заполняем `Псевдоним модуля` (латинские, более 3 символов).
+
+После этого создаем верстку модуля:
+
+**HTML**
+
+```html
+<div class="module">
+    <form class="form" id="form" method="post" action="{{ handler }}">
+        <p><input type="text" name="name" value=""></p>
+        <p><input type="submit"></p>
+    </form>
+</div>
+```
+
+Прописываем стили:
+
+**CSS**
+
+```css
+.module {
+    text-align: center;
+}
+
+.form {
+    width: 300px;
+    margin: 0 auto;
+    padding: 10px;
+}
+```
+
+Пишем серверную часть кода:
+
+**Контроллер**
+
+```php
+<?php
+
+class ModuleTest_Controller extends Controller
+{
+    public function Main($args = false)
+    {
+        parent::Main($args);
+    }
+
+    public function Handler()
+    {
+        $this->ReturnInput();
+    }
+
+    private function ReturnInput()
+    {
+        $response = array();
+
+        $name = trim($_REQUEST['name']);
+
+        if($name) {
+            $response['name'] = $name;
+            echo json_encode($response);
+        }
+    }
+
+}
+```
+
+После переходим к скриптам клиентской части
+
+**JavaScript**
+
+```javascript
+$("#form").on('submit', function(e){
+    e.preventDefault();
+    var form = $(this);
+    $.ajax({
+        url: form[0].action,
+        type:"post",
+        dataType: 'json',
+        data: form.serialize(),
+        success:function(data){
+            if(data.name) {
+                alert(data.name);
+            }
+        }
+    });
+});
+```
