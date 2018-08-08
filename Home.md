@@ -1,9 +1,9 @@
 # TODO
 
-- дописать таблицы
 - todo
 - разбить на страницы
 - примеры SQL запросов
+- модули и плагины
 
 # Меню Структура
 
@@ -909,9 +909,9 @@ se_user                              | пользователи                 
 se_user_collection                   | связи пользователя с записью раздела (например владелец записи)                           | id, id_user, id_collection, updated_at, created_at
 se_user_file                         | файлы пользователей                                                                       | id, id_user, id_file, updated_at, created_at
 se_user_permission                   | права пользователей                                                                       | id, id_user, id_permission, updated_at, created_at
-se_user_values                       |                                                                                           | id, id_userfield, id_user, intvalue, value, updated_at, created_at
-se_userfields                        |                                                                                           | id, sect, id_group, code, name, type, required, placeholder, mask, description, values, min, max, size, child_level, defvalue, enabled, sort, updated_at, created_at
-se_userfields_group                  |                                                                                           | id, sect, name, is_multi, sort, updated_at, created_at
+se_user_values                       | связи для привязки дополнительных полей к учетной записи пользователя                     | id, id_userfield, id_user, intvalue, value, updated_at, created_at
+se_userfields                        | список дополнительных полей                                                               | id, sect, id_group, code, name, type, required, placeholder, mask, description, values, min, max, size, child_level, defvalue, enabled, sort, updated_at, created_at
+se_userfields_group                  | список категорий для дополнительных полей                                                 | id, sect, name, is_multi, sort, updated_at, created_at
 session                              | данные по сессиям                                                                         | SID, TIMES, IDUSER, GROUPUSER, ADMINUSER, USER, LOGIN, PASSW, PAGES
 
 _Триггер_ - служит для связи определенных сообщений (email, sms) с функционалом сайта. Функционал дает команду триггеру отправить сообщение пользователю
