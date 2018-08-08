@@ -1,6 +1,15 @@
+# TODO
+
+- дописать таблицы
+- todo
+- разбить на страницы
+- примеры SQL запросов
+
 # Меню Структура
 
 Компонентами раздела `Структура` являются шаблоны и модули.
+
+![](https://downloader.disk.yandex.ru/preview/6c6424501390a8bcd900f35cdeaf6164664a973457da58b7146eb41e6c7e549c/5b6b1008/xzQpX45O2WF8_Z1k5mvpFUlC6FMnC-Q3VCiYuMrUNEQ5eBnEBYASgc4NSiag6DlUgYHKUWYbSvZTMINboSGEbA%3D%3D?uid=0&filename=SE6_menu_structure.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
 ## Подменю Редактор шаблона
 
@@ -646,8 +655,6 @@ _Примеры_:
 Пример _Контроллера_ с обращением к методу _Main_:
 
 ```php
-<?php
-
 class BlogPreviewCard_Controller extends Controller
 {
     public function Main($args = false)
@@ -721,8 +728,6 @@ $("#mainform").on('submit', function(e){ // происходит получен�
 Редактор _Контроллера_:
 
 ```php
-<?php
-
 class BannerBlock_Controller extends Controller
 {
 
@@ -860,54 +865,56 @@ DB::query("
 
 ### MySQL таблицы
 
-Таблица                              | Описание                           | Столбцы
------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-app_geo_contact                      | таблица гео-контактов              | id, name, id_city, url, updated_at, created_at
-app_image                            | изображения                        | id, id_folder, name, title, alt, updated_at, created_at
-app_image_folder                     | папоки для файлов изображениями    | id, name, updated_at, created_at
-app_language                         | язык сайта                         | id, code, title, updated_at, created_at
-app_nav                              | навигация по сайту (названия)      | id, id_app, name, code, updated_at, created_at
-app_nav_url                          | навигация по сайту                 | id, id_nav, id_url, id_parent, name, sort, is_active, updated_at, created_at
-app_page_permission                  | установка прав доступа к страницам | id, id_page, id_permission, updated_at, created_at
-app_pages                            | страницы                           | id, id_lang, name, title, template, page_title, meta_title, meta_keywords, meta_description, priority, id_permission, created_at, updated_at
-app_permission                       | права                              | id, name, level, description, sort, updated_at, created_at
-app_section                          | разделы                            | id, id_app, id_parent, id_page, alias, description, typename, name, text, parametrs, translate, visible, seo_enable, sort, updated_at, created_at
-app_section_collection               | список записей раздала             | id, id_parent, id_section, id_lang, name, code, url, note, is_date_public, date_public, page_title, meta_title, meta_keywords, meta_description, visible, sort, visits, updated_at, created_at
-app_section_collection_comments      | коментарии записей раздела         | id, id_collection, name, email, commentary, response, date, mark, showing, is_active, updated_at, created_at
-app_section_collection_files         | ссылки на файлы записей раздела    | id, id_collection, id_owner, file, name, description, icon, sort, updated_at, created_at
-app_section_collection_gcontacts     | гео-контакты записей раздела       | id, id_collection, id_gcontact, updated_at, created_at
-app_section_collection_group         | группы записей раздела             | id, id_collection, id_group, updated_at, created_at
-app_section_collection_image         | изображения записей раздела        | id, id_collection, id_image, title, alt, sort, is_main, updated_at, created_at
-app_section_collection_permission    | права записей раздела              | id, id_collection, id_permission, updated_at, created_at
-app_section_collection_reviews       | отзывы записей раздела             | id, id_collection, id_user, mark, merits, demerits, comment, use_time, date, likes, dislikes, active, updated_at, created_at
-app_section_collection_reviews_votes |                                    | id, id_review, id_user, vote, updated_at, created_at
-app_section_collection_values        |                                    | id, id_collection, id_field, intvalue, value, updated_at, created_at
-app_section_fields                   |                                    | id, id_section, id_group, code, name, type, required, placeholder, mask, description, values, min, max, size, child_level, defvalue, enabled, sort, updated_at, created_at
-app_section_fieldsgroup              |                                    | id, id_section, name, is_multi, sort, updated_at, created_at
-app_section_groups                   | категории                          | id, id_section, id_parent, name, code, note, page_title, meta_title, meta_keywords, meta_description, sort, updated_at, created_at
-app_section_groups_image             | изображения категорий              | id, id_group, id_image, title, alt, sort, is_main, updated_at, created_at
-app_section_parametrs                | параметры раздела                  | id, id_section, field, value, sort, updated_at, created_at
-app_section_permission               |                                    | id, id_section, id_permission, updated_at, created_at
-app_urls                             | url адреса                         | id, id_app, id_page, id_section, pattern, type, alias, from_phone, from_email, updated_at, created_at
-apps                                 |                                    | id, app_name, caption, lang, domain, domainredirect, alias, multidomain, robots, favicon, from_email, sms_phone, sms_sender, is_main, updated_at, created_at
-se_group                             | категории                          | id, level, name, title, id_parent, email_settings, updated_at, created_at
-se_notice                            | уведомления                        | id, sender, recipient, name, subject, content, target, is_active, updated_at, created_at
-se_notice_log                        | логи уведомлений                   | id, sender, recipient, target, content, status, service_info, updated_at, created_at
-se_notice_trigger                    |                                    | id, id_notice, id_trigger, updated_at, created_at
-se_permission_object                 | разделы сайта                      | id, code, name, updated_at, created_at
-se_permission_object_role            | доступ ролей к разделам сайта      | id, id_object, id_role, mask, updated_at, created_at
-se_permission_role                   | роли                               | id, name, description, updated_at, created_at
-se_permission_role_user              | роли пользователей                 | id, id_role, id_user, updated_at, created_at
-se_settings                          | настройки                          | version, db_version
-se_trigger                           |                                    | id, code, name, updated_at, created_at
-se_user                              | пользователи                       | id, id_affiliate, username, password, tmppassw, is_active, is_super_admin, is_manager, last_login, person_name, sex, birth_date, email, email_confirm, phone, phone_confirm, country, time_last_send, send_try, ip, dbl_auth, ga_secret, updated_at, created_at
-se_user_collection                   |                                    | id, id_user, id_collection, updated_at, created_at
-se_user_file                         | файлы пользователей                | id, id_user, id_file, updated_at, created_at
-se_user_permission                   | права пользователей                | id, id_user, id_permission, updated_at, created_at
-se_user_values                       |                                    | id, id_userfield, id_user, intvalue, value, updated_at, created_at
-se_userfields                        |                                    | id, sect, id_group, code, name, type, required, placeholder, mask, description, values, min, max, size, child_level, defvalue, enabled, sort, updated_at, created_at
-se_userfields_group                  |                                    | id, sect, name, is_multi, sort, updated_at, created_at
-session                              | данные по сессиям                  | SID, TIMES, IDUSER, GROUPUSER, ADMINUSER, USER, LOGIN, PASSW, PAGES
+Таблица                              | Описание                                                                                  | Столбцы
+------------------------------------ | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+app_geo_contact                      | таблица гео-контактов                                                                     | id, name, id_city, url, updated_at, created_at
+app_image                            | изображения                                                                               | id, id_folder, name, title, alt, updated_at, created_at
+app_image_folder                     | папоки для файлов изображениями                                                           | id, name, updated_at, created_at
+app_language                         | язык сайта                                                                                | id, code, title, updated_at, created_at
+app_nav                              | навигация по сайту (названия)                                                             | id, id_app, name, code, updated_at, created_at
+app_nav_url                          | навигация по сайту                                                                        | id, id_nav, id_url, id_parent, name, sort, is_active, updated_at, created_at
+app_page_permission                  | установка прав доступа к страницам                                                        | id, id_page, id_permission, updated_at, created_at
+app_pages                            | страницы                                                                                  | id, id_lang, name, title, template, page_title, meta_title, meta_keywords, meta_description, priority, id_permission, created_at, updated_at
+app_permission                       | права                                                                                     | id, name, level, description, sort, updated_at, created_at
+app_section                          | разделы                                                                                   | id, id_app, id_parent, id_page, alias, description, typename, name, text, parametrs, translate, visible, seo_enable, sort, updated_at, created_at
+app_section_collection               | список записей раздала                                                                    | id, id_parent, id_section, id_lang, name, code, url, note, is_date_public, date_public, page_title, meta_title, meta_keywords, meta_description, visible, sort, visits, updated_at, created_at
+app_section_collection_comments      | коментарии записей раздела                                                                | id, id_collection, name, email, commentary, response, date, mark, showing, is_active, updated_at, created_at
+app_section_collection_files         | ссылки на файлы записей раздела                                                           | id, id_collection, id_owner, file, name, description, icon, sort, updated_at, created_at
+app_section_collection_gcontacts     | гео-контакты записей раздела                                                              | id, id_collection, id_gcontact, updated_at, created_at
+app_section_collection_group         | группы записей раздела                                                                    | id, id_collection, id_group, updated_at, created_at
+app_section_collection_image         | изображения записей раздела                                                               | id, id_collection, id_image, title, alt, sort, is_main, updated_at, created_at
+app_section_collection_permission    | права записей раздела                                                                     | id, id_collection, id_permission, updated_at, created_at
+app_section_collection_reviews       | отзывы записей раздела                                                                    | id, id_collection, id_user, mark, merits, demerits, comment, use_time, date, likes, dislikes, active, updated_at, created_at
+app_section_collection_reviews_votes | рейтинги записей                                                                          | id, id_review, id_user, vote, updated_at, created_at
+app_section_collection_values        | значения записей                                                                          | id, id_collection, id_field, intvalue, value, updated_at, created_at
+app_section_fields                   | дополнительные поля раздела (Дополнительные поля будут доступны у записей для заполнения) | id, id_section, id_group, code, name, type, required, placeholder, mask, description, values, min, max, size, child_level, defvalue, enabled, sort, updated_at, created_at
+app_section_fieldsgroup              | группы дополнительных полей раздела                                                       | id, id_section, name, is_multi, sort, updated_at, created_at
+app_section_groups                   | категории                                                                                 | id, id_section, id_parent, name, code, note, page_title, meta_title, meta_keywords, meta_description, sort, updated_at, created_at
+app_section_groups_image             | изображения категорий                                                                     | id, id_group, id_image, title, alt, sort, is_main, updated_at, created_at
+app_section_parametrs                | параметры раздела                                                                         | id, id_section, field, value, sort, updated_at, created_at
+app_section_permission               | права раздела                                                                             | id, id_section, id_permission, updated_at, created_at
+app_urls                             | url адреса                                                                                | id, id_app, id_page, id_section, pattern, type, alias, from_phone, from_email, updated_at, created_at
+apps                                 | главные настройки сайта                                                                   | id, app_name, caption, lang, domain, domainredirect, alias, multidomain, robots, favicon, from_email, sms_phone, sms_sender, is_main, updated_at, created_at
+se_group                             | категории                                                                                 | id, level, name, title, id_parent, email_settings, updated_at, created_at
+se_notice                            | уведомления                                                                               | id, sender, recipient, name, subject, content, target, is_active, updated_at, created_at
+se_notice_log                        | логи уведомлений                                                                          | id, sender, recipient, target, content, status, service_info, updated_at, created_at
+se_notice_trigger                    | связи сообщений и триггеров                                                               | id, id_notice, id_trigger, updated_at, created_at
+se_permission_object                 | разделы сайта                                                                             | id, code, name, updated_at, created_at
+se_permission_object_role            | доступ ролей к разделам сайта                                                             | id, id_object, id_role, mask, updated_at, created_at
+se_permission_role                   | роли                                                                                      | id, name, description, updated_at, created_at
+se_permission_role_user              | роли пользователей                                                                        | id, id_role, id_user, updated_at, created_at
+se_settings                          | настройки                                                                                 | version, db_version
+se_trigger                           | список тригеров                                                                           | id, code, name, updated_at, created_at
+se_user                              | пользователи                                                                              | id, id_affiliate, username, password, tmppassw, is_active, is_super_admin, is_manager, last_login, person_name, sex, birth_date, email, email_confirm, phone, phone_confirm, country, time_last_send, send_try, ip, dbl_auth, ga_secret, updated_at, created_at
+se_user_collection                   | связи пользователя с записью раздела (например владелец записи)                           | id, id_user, id_collection, updated_at, created_at
+se_user_file                         | файлы пользователей                                                                       | id, id_user, id_file, updated_at, created_at
+se_user_permission                   | права пользователей                                                                       | id, id_user, id_permission, updated_at, created_at
+se_user_values                       |                                                                                           | id, id_userfield, id_user, intvalue, value, updated_at, created_at
+se_userfields                        |                                                                                           | id, sect, id_group, code, name, type, required, placeholder, mask, description, values, min, max, size, child_level, defvalue, enabled, sort, updated_at, created_at
+se_userfields_group                  |                                                                                           | id, sect, name, is_multi, sort, updated_at, created_at
+session                              | данные по сессиям                                                                         | SID, TIMES, IDUSER, GROUPUSER, ADMINUSER, USER, LOGIN, PASSW, PAGES
+
+_Триггер_ - служит для связи определенных сообщений (email, sms) с функционалом сайта. Функционал дает команду триггеру отправить сообщение пользователю
 
 ## Примеры
 
@@ -933,7 +940,13 @@ session                              | данные по сессиям         
 
 Далее в меню `Страницы` нажимаем кнопку `Добавить` заполняем поля `Заголовок` и `Псевдоним` (последний должен состоять из латинских символов и чисел). Далее попадаем в меню редактора страницы, назначение шаблона происходит в поле `Шаблон`.
 
-Далее приступаем к созданию модуля. Нажимаем на кнопку добавить модуль, заполняем `Псевдоним модуля` (латинские, более 3 символов).
+![](https://downloader.disk.yandex.ru/preview/d1a5802383c6e692babf95c9c7f473e653b9399a5960b517cfa2cc8ce8f5ed22/5b6b0f9e/xzQpX45O2WF8_Z1k5mvpFc5Z_qBz-6TIrpOfvYD8Wtn5WA9gmv-h8rWOvOB5sTTNrA1RdhkVgzD03iE7ojanrw%3D%3D?uid=0&filename=SE6_add_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+
+![](https://downloader.disk.yandex.ru/preview/91c7778325baf82dfa71d5dec3c0ac0e0712e22a2ef082f2f15871544e8a3cb1/5b6b0ee2/xzQpX45O2WF8_Z1k5mvpFbzSqNuWT933ddhHlga8jVYfuYLPL6QDxArEyRMpmqRCPX8DuPQGHayi2DGcbq_pUQ%3D%3D?uid=0&filename=SE6_edit_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+
+Далее приступаем к созданию модуля. Нажимаем на кнопку добавить модуль (в меню `Структура`), заполняем `Псевдоним модуля` (латинские, более 3 символов). Нажимаем `Добавить`.
+
+![](https://downloader.disk.yandex.ru/preview/44e5884e27cbca1cd81a5623ac9e01601b4cfd0340b315ee86765771e74c9c83/5b6b11c1/xzQpX45O2WF8_Z1k5mvpFdbzzTVGuE93ge0veKpBO9sDtOGbwjpuF4BsQjlhhgahDpV6uYY_ZShJtkVHfFf09A%3D%3D?uid=0&filename=SE6_creating_module.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
 После этого создаем верстку модуля:
 
@@ -969,8 +982,6 @@ session                              | данные по сессиям         
 **Контроллер**
 
 ```php
-<?php
-
 class ModuleTest_Controller extends Controller
 {
     public function Main($args = false)
