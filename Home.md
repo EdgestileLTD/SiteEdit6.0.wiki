@@ -960,7 +960,6 @@ getPermission     | _public_                          | -                       
 setPermission     | _public_                          | $name, $title                 | -
 checkUserName     | _public_                          | $username, $password          | $user->fetchOne()
 login             | _public_ авторизация пользователя | $login, $password, $code = '' | array('status' => 'success', 'idUser' => $result['id'], 'double' => $result['dblAuth'], 'ip' => $this->IP) _или_ array('status' => 'success', 'idUser' => $result['id'], 'double' => false, 'ip' => $this->IP)
-                  |                                   |                               |
 
 ### trigger.module.php
 
