@@ -6,9 +6,9 @@
 
 # Содержанием
 
-- <p><a href="#MenuStructure">Меню Структура</a></p>
-    - <p><a href="#SubmenuTemplateEditor">Подменю Редактор шаблона</a></p>
-        - <p><a href="#Variables">Переменные</a></p>
+- <a href="#MenuStructure">Меню Структура</a>
+    - <a href="#SubmenuTemplateEditor">Подменю Редактор шаблона</a>
+        - <a href="#Variables">Переменные</a>
 
 <p><a name="MenuStructure"></a></p>
 
