@@ -9,8 +9,8 @@
 - <a href="#MenuStructure">Меню Структура</a>
     - <a href="#SubmenuTemplateEditor">Подменю Редактор шаблона</a>
         - <a href="#Variables">Переменные</a>
-        - [Переменные](#Variables)
         - [Переменные](#Переменные)
+        - [Модули](#Модули)
 
 <p><a name="MenuStructure"></a></p>
 
