@@ -941,7 +941,7 @@ _Триггер_ - служит для связи определенных со�
 | **getGroups**              | _public_                                     | -                                                                      | $this->groups                                                   |
 | **getSectionGroup**        | _private_                                    | -                                                                      | array('count'=>count($items), 'items' => $items)                |
 | **setTree**                | _private_                                    | $groups, $idParent = 0                                                 | $items                                                          |
-| **GetSectionElementEx**    |                                              | $alias = '', $params = array()                                         | new section($alias, $params);                                   |
+| **GetSectionElementEx**    | -                                            | $alias = '', $params = array()                                         | new section($alias, $params);                                   |
 
 ### auth.module.php
 
@@ -974,7 +974,6 @@ _Триггер_ - служит для связи определенных со�
 | **seUserEmail**       | -                                 | -                             | $\_SESSION['AUTH_USER']['email']                                                                                                                                                                               |
 | **seUserPhone**       | -                                 | -                             | $\_SESSION['AUTH_USER']['phone']                                                                                                                                                                               |
 
-
 ### trigger.module.php
 
 | Имя метода      | Описание        | Param                    | Return                               |
@@ -985,10 +984,25 @@ _Триггер_ - служит для связи определенных со�
 | **getNotices**  | _public_        | $event                   | $t->getList() (по таблице se_notice) |
 | **notify**      | _public_        | $notice, $args = array() | true                                 |
 
-
 ### translite.module.php
 
+| Имя метода           | Описание | Param   | Return  |
+| -------------------- | -------- | ------- | ------- |
+| **rus2translit**     | -        | $string | $string |
+| **se_translite_url** | -        | $string | $string |
+
 ### utf8.module.php
+
+| Имя метода        | Описание | Param                           | Return                                           |
+| ----------------- | -------- | ------------------------------- | ------------------------------------------------ |
+| utf8_strtolower   | -        | $string                         | str_replace($convert_from, $convert_to, $string) |
+| utf8_strtoupper   | -        | $string                         | str_replace($convert_from, $convert_to, $string) |
+| utf8_strlen       | -        | $s                              | strlen(utf8_decode($s))                          |
+| utf8_substr       | -        | $s, $offset, $len = 'all'       | (isset($tmp[1])) ? $tmp[1] : false               |
+| utf8_strpos       | -        | $haystack, $needle, $offset = 0 | $r (количество с поправкой на смещение)          |
+| utf8_substr_count | -        | $h, $n                          | count($dummy[0])                                 |
+| is_utf8           | -        | $string                         | true                                             |
+| autoencode        | -        | $string, $encoding = 'utf-8'    | $string                                          |
 
 ## Плагины
 
