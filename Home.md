@@ -1034,6 +1034,11 @@ _Методы_:
 
 Отправка почты с аттачем.
 
+_Имя класса_: `plugin_email`
+
+_Пример инициализации класса_: `$email = new plugin_email();`
+
+
 _Параметры_:
 
 | Имя               | Тип      | Описание                                                     |
@@ -1064,6 +1069,20 @@ $content_id = $mailfile->attach(array(
 $mailfile->addtext(тело_письма, mime-type);
 $mailfile->send();
 ```
+
+_Методы_:
+
+| Имя метода         | Описание                 | Param                                                    | Return                                                            |
+| ------------------ | ------------------------ | -------------------------------------------------------- | ----------------------------------------------------------------- |
+| **\__construct**   | _public_                 | $subject, $to_email, $from_email                         | -                                                                 |
+| **attach**         | _public_                 | $filename = '', $filepath = '', $mime = '', $cid = false | $content_id                                                       |
+| **addtext**        | _public_                 | $message, $mime                                          | -                                                                 |
+| **encode_file**    | _private_                | $sourcefile                                              | $encoded                                                          |
+| **my_chunk_split** | _private_                | $str                                                     | $out                                                              |
+| **create**         | _private_                | -                                                        | -                                                                 |
+| **show_headers**   | _public_                 | -                                                        | -                                                                 |
+| **send**           | _public_ Отправка письма | -                                                        | mail($this->addr_to, $this->subject, $this->body, $this->headers) |
+
 
 ### plugin_capcha.class.php
 
