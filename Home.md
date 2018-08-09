@@ -942,7 +942,25 @@ getSectionGroup        | _private_                                    | -       
 setTree                | _private_                                    | $groups, $idParent = 0                                                 | $items
 GetSectionElementEx    |                                              | $alias = '', $params = array()                                         | new section($alias, $params);
 
-### auth.module.php**
+### auth.module.php
+
+Имя метода        | Описание                          | Param                         | Return
+----------------- | --------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+registration      | _public_                          | $params, $confirm = false     | array('status'=>'success', 'idUser'=>$id)
+remember          | _public_                          | $username                     | array('status'=>'success', 'result'=>1)
+validateSMS       | _public_                          | $idUser = false               | array('status' => 'success', 'result' => $response['ids'][0])
+confirmSMS        | _public_                          | $code = '', $idUser = false   | array('status' => 'success', 'result' => $result['id'])
+validateEmail     | _public_                          | $hash                         | true
+editUser          | _public_                          | $idUser, $data = array()      | array('status'=>'success', 'result'=>1)
+getUsersAffiliate | _public_                          | $idUser                       | $user->getList() (массив данных по пользователям)
+setUserValues     | _public_                          | $idUser, $values              | true
+getUserValues     | _public_                          | $idUser                       | $result
+setUserPermission | _public_                          | $idUser, $groups = array()    | -
+getPermission     | _public_                          | -                             | $gr->getList() (массив)
+setPermission     | _public_                          | $name, $title                 | -
+checkUserName     | _public_                          | $username, $password          | $user->fetchOne()
+login             | _public_ авторизация пользователя | $login, $password, $code = '' | array('status' => 'success', 'idUser' => $result['id'], 'double' => $result['dblAuth'], 'ip' => $this->IP) _или_ array('status' => 'success', 'idUser' => $result['id'], 'double' => false, 'ip' => $this->IP)
+                  |                                   |                               |
 
 ### trigger.module.php
 
