@@ -919,6 +919,8 @@ _Триггер_ - служит для связи определенных со�
 
 ### section.module.php
 
+_Методы_:
+
 | Имя метода                 | Описание                                     | Param                                                                  | Return                                                          |
 | -------------------------- | -------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------- |
 | **\__construct**           | _public_                                     | $alias, $params = array()                                              | $this                                                           |
@@ -944,6 +946,8 @@ _Триггер_ - служит для связи определенных со�
 | **GetSectionElementEx**    | -                                            | $alias = '', $params = array()                                         | new section($alias, $params);                                   |
 
 ### auth.module.php
+
+_Методы_:
 
 | Имя метода            | Описание                          | Param                         | Return                                                                                                                                                                                                         |
 | --------------------- | --------------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -976,6 +980,8 @@ _Триггер_ - служит для связи определенных со�
 
 ### trigger.module.php
 
+_Методы_:
+
 | Имя метода      | Описание        | Param                    | Return                               |
 | --------------- | --------------- | ------------------------ | ------------------------------------ |
 | **__construct** | _public_        | -                        | -                                    |
@@ -986,6 +992,10 @@ _Триггер_ - служит для связи определенных со�
 
 ### translite.module.php
 
+Модуль предназначен для транслитерации строк (перевода из кирилицы в латынь и обратно).
+
+_Методы_:
+
 | Имя метода           | Описание | Param   | Return  |
 | -------------------- | -------- | ------- | ------- |
 | **rus2translit**     | -        | $string | $string |
@@ -993,26 +1003,57 @@ _Триггер_ - служит для связи определенных со�
 
 ### utf8.module.php
 
-| Имя метода        | Описание | Param                           | Return                                           |
-| ----------------- | -------- | ------------------------------- | ------------------------------------------------ |
-| utf8_strtolower   | -        | $string                         | str_replace($convert_from, $convert_to, $string) |
-| utf8_strtoupper   | -        | $string                         | str_replace($convert_from, $convert_to, $string) |
-| utf8_strlen       | -        | $s                              | strlen(utf8_decode($s))                          |
-| utf8_substr       | -        | $s, $offset, $len = 'all'       | (isset($tmp[1])) ? $tmp[1] : false               |
-| utf8_strpos       | -        | $haystack, $needle, $offset = 0 | $r (количество с поправкой на смещение)          |
-| utf8_substr_count | -        | $h, $n                          | count($dummy[0])                                 |
-| is_utf8           | -        | $string                         | true                                             |
-| autoencode        | -        | $string, $encoding = 'utf-8'    | $string                                          |
+_Методы_:
+
+| Имя метода            | Описание | Param                           | Return                                           |
+| --------------------- | -------- | ------------------------------- | ------------------------------------------------ |
+| **utf8_strtolower**   | -        | $string                         | str_replace($convert_from, $convert_to, $string) |
+| **utf8_strtoupper**   | -        | $string                         | str_replace($convert_from, $convert_to, $string) |
+| **utf8_strlen**       | -        | $s                              | strlen(utf8_decode($s))                          |
+| **utf8_substr**       | -        | $s, $offset, $len = 'all'       | (isset($tmp[1])) ? $tmp[1] : false               |
+| **utf8_strpos**       | -        | $haystack, $needle, $offset = 0 | $r (количество с поправкой на смещение)          |
+| **utf8_substr_count** | -        | $h, $n                          | count($dummy[0])                                 |
+| **is_utf8**           | -        | $string                         | true                                             |
+| **autoencode**        | -        | $string, $encoding = 'utf-8'    | $string                                          |
 
 ## Плагины
 
-- **plugin_blockchain**
-- **plugin_export**
-- **plugin_sms**
-- **plugin_translate**
-- **plugin_email**
-- **plugin_image**
-- **plugin_trading**
+### plugin_email.class.php
+
+Отправка почты с аттачем.
+
+_Параметры_:
+
+| Имя               | Тип      | Описание                                                     |
+| ----------------- | -------- | ------------------------------------------------------------ |
+| **subject**       | _string_ | тема письма                                                  |
+| **to_email**      | _string_ | майл@получателя                                              |
+| **from_email**    | _string_ | майл@отправителя                                             |
+| **msg**           | _string_ | тело письма(если нужно)                                      |
+| **contenttype**   | _string_ | тип письма ('text/plain' - текст, 'text/html' - html)        |
+| **filename**      | _string_ | имя файла                                                    |
+| **filepath**      | _string_ | путь к файлу                                                 |
+| **mimetype**      | _string_ | тип аттача(например image/jpeg или application/octet-stream) |
+| **mime_filename** | _string_ | определять тип по имени                                      |
+
+_Пример_:
+
+```
+$mailfile = new plugin_mail("тема_письма",
+			"мыло@получателя",
+			"мыло@отправителя");
+$content_id = $mailfile->attach(array(
+	array(
+		'filename' => "имя_файла"
+		'filepath' => "путь_к_файлу",
+		'mime'	   => "тип_аттача(например image/jpeg)"
+	)
+);
+$mailfile->addtext(тело_письма, mime-type);
+$mailfile->send();
+```
+
+### plugin_capcha.class.php
 
 ## Примеры
 
