@@ -919,6 +919,10 @@ _Триггер_ - служит для связи определенных со�
 
 ### section.module.php
 
+_Имя класса_: `section`
+
+_Пример инициализации класса_: `$section = new section();`
+
 _Методы_:
 
 | Имя метода                 | Описание                                     | Param                                                                  | Return                                                          |
@@ -943,9 +947,13 @@ _Методы_:
 | **getGroups**              | _public_                                     | -                                                                      | $this->groups                                                   |
 | **getSectionGroup**        | _private_                                    | -                                                                      | array('count'=>count($items), 'items' => $items)                |
 | **setTree**                | _private_                                    | $groups, $idParent = 0                                                 | $items                                                          |
-| **GetSectionElementEx**    | -                                            | $alias = '', $params = array()                                         | new section($alias, $params);                                   |
+| **GetSectionElementEx**    | *вне_класса*                                 | $alias = '', $params = array()                                         | new section($alias, $params);                                   |
 
 ### auth.module.php
+
+_Имя класса_: `auth`
+
+_Пример инициализации класса_: `$auth = new auth();`
 
 _Методы_:
 
@@ -967,18 +975,22 @@ _Методы_:
 | **checkUserName**     | _public_                          | $username, $password          | $user->fetchOne()                                                                                                                                                                                              |
 | **login**             | _public_ авторизация пользователя | $login, $password, $code = '' | array('status' => 'success', 'idUser' => $result['id'], 'double' => $result['dblAuth'], 'ip' => $this->IP) _или_ array('status' => 'success', 'idUser' => $result['id'], 'double' => false, 'ip' => $this->IP) |
 | **signIn**            | _private_                         | $id                           | true                                                                                                                                                                                                           |
-| **checkSession**      | _public_                          |                               | true                                                                                                                                                                                                           |
+| **checkSession**      | _public_                          | -                             | true                                                                                                                                                                                                           |
 | **getUser**           | _public_                          | -                             | $\_SESSION['AUTH_USER']                                                                                                                                                                                        |
 | **checkNameUser**     | _private_                         | $nameuser                     | true ($result['id'] > 0)                                                                                                                                                                                       |
 | **logout**            | _public_                          | -                             | -                                                                                                                                                                                                              |
 | **checkPermission**   | _public_                          | $idPermission                 | true                                                                                                                                                                                                           |
-| **seUserLogin**       | -                                 | -                             | $\_SESSION['AUTH_USER']['username']                                                                                                                                                                            |
-| **seUserId**          | -                                 | -                             | $\_SESSION['AUTH_USER']['id']                                                                                                                                                                                  |
-| **seUserName**        | -                                 | -                             | $\_SESSION['AUTH_USER']['personName']                                                                                                                                                                          |
-| **seUserEmail**       | -                                 | -                             | $\_SESSION['AUTH_USER']['email']                                                                                                                                                                               |
-| **seUserPhone**       | -                                 | -                             | $\_SESSION['AUTH_USER']['phone']                                                                                                                                                                               |
+| **seUserLogin**       | *вне_класса*                      | -                             | $\_SESSION['AUTH_USER']['username']                                                                                                                                                                            |
+| **seUserId**          | *вне_класса*                      | -                             | $\_SESSION['AUTH_USER']['id']                                                                                                                                                                                  |
+| **seUserName**        | *вне_класса*                      | -                             | $\_SESSION['AUTH_USER']['personName']                                                                                                                                                                          |
+| **seUserEmail**       | *вне_класса*                      | -                             | $\_SESSION['AUTH_USER']['email']                                                                                                                                                                               |
+| **seUserPhone**       | *вне_класса*                      | -                             | $\_SESSION['AUTH_USER']['phone']                                                                                                                                                                               |
 
 ### trigger.module.php
+
+_Имя класса_: `Trigger`
+
+_Пример инициализации класса_: `$trigger = new Trigger();`
 
 _Методы_:
 
@@ -992,29 +1004,29 @@ _Методы_:
 
 ### translite.module.php
 
-Модуль предназначен для транслитерации строк (перевода из кирилицы в латынь и обратно).
+Модуль предназначен для транслитерации строк (перевода из кириллицы в латынь и обратно).
 
 _Методы_:
 
-| Имя метода           | Описание | Param   | Return  |
-| -------------------- | -------- | ------- | ------- |
-| **rus2translit**     | -        | $string | $string |
-| **se_translite_url** | -        | $string | $string |
+| Имя метода           | Описание                                                           | Param   | Return  |
+| -------------------- | ------------------------------------------------------------------ | ------- | ------- |
+| **rus2translit**     | *вне_класса* преобразование кириллической строки в транслит        | $string | $string |
+| **se_translite_url** | *вне_класса* преобразование кириллической строки адреса в транслит | $string | $string |
 
 ### utf8.module.php
 
 _Методы_:
 
-| Имя метода            | Описание | Param                           | Return                                           |
-| --------------------- | -------- | ------------------------------- | ------------------------------------------------ |
-| **utf8_strtolower**   | -        | $string                         | str_replace($convert_from, $convert_to, $string) |
-| **utf8_strtoupper**   | -        | $string                         | str_replace($convert_from, $convert_to, $string) |
-| **utf8_strlen**       | -        | $s                              | strlen(utf8_decode($s))                          |
-| **utf8_substr**       | -        | $s, $offset, $len = 'all'       | (isset($tmp[1])) ? $tmp[1] : false               |
-| **utf8_strpos**       | -        | $haystack, $needle, $offset = 0 | $r (количество с поправкой на смещение)          |
-| **utf8_substr_count** | -        | $h, $n                          | count($dummy[0])                                 |
-| **is_utf8**           | -        | $string                         | true                                             |
-| **autoencode**        | -        | $string, $encoding = 'utf-8'    | $string                                          |
+| Имя метода            | Описание                                                        | Param                           | Return                                           |
+| --------------------- | --------------------------------------------------------------- | ------------------------------- | ------------------------------------------------ |
+| **utf8_strtolower**   | *вне_класса* аналог strtolower для UTF8                         | $string                         | str_replace($convert_from, $convert_to, $string) |
+| **utf8_strtoupper**   | *вне_класса* аналог strtoupper для UTF8                         | $string                         | str_replace($convert_from, $convert_to, $string) |
+| **utf8_strlen**       | *вне_класса* аналог strlen для UTF8                             | $s                              | strlen(utf8_decode($s))                          |
+| **utf8_substr**       | *вне_класса* аналог substr для UTF8                             | $s, $offset, $len = 'all'       | (isset($tmp[1])) ? $tmp[1] : false               |
+| **utf8_strpos**       | *вне_класса* аналог strops для UTF8                             | $haystack, $needle, $offset = 0 | $r (количество с поправкой на смещение)          |
+| **utf8_substr_count** | *вне_класса* число символов в субстроке                         | $h, $n                          | count($dummy[0])                                 |
+| **is_utf8**           | *вне_класса* функция проверяет, является строка кодировкой UTF8 | $string                         | true                                             |
+| **autoencode**        | *вне_класса* автоконвертор текста в назаначенную кодировку      | $string, $encoding = 'utf-8'    | $string                                          |
 
 ## Плагины
 
