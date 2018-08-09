@@ -919,28 +919,28 @@ _Триггер_ - служит для связи определенных со�
 
 ### section.module.php
 
-Имя метода             | Описание                                   | Param                                                                  | Return
----------------------- | ------------------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------
-isVisible              | public обработка прав доступа пользователя | -                                                                      | $this->section['visible']
-getSection             | public                                     | -                                                                      | this->section
-GetCollection          | public                                     | limit = NULL, $offset = NULL                                           | array('count'=>$count, 'items' => $u->getList($limit, $offset))
-getShortItemCollection | public                                     | arg                                                                    | $u->fetchOne()
-getParametrList        | public                                     | $idSection = false                                                     | $result
-getCollectionList      | public                                     | idSection = false, params = array(), limit = false, offset = false     | array('count'=>$count, 'items' => $items)
-getCollectionListId    | public                                     | $idSection = false, $params = array(), $limit = false, $offset = false | return array('count'=>$count, 'items' => $items);
-getCollectionItems     | public                                     | idCollections = array(), $isValues = false                             | $items
-getCollectionFiles     | public                                     | $idCollection, $idField = false                                        | array('count'=>count($files), 'items'=>$files)
-GetCollectionValues    | public                                     | $collection = array(), $field = false                                  | array('count'=>count($items), 'items'=>$items)
-getIdFromName          | public                                     | $name                                                                  | $result['id'] (перемешанный)
-getCollectionItem      | public                                     | idCollection                                                           | $result
-getSectionGroupsId     | public                                     | $uri = array()                                                         | $this->findGroupId($this->groups['items'], $uri)
-getSectionGroupItem    | public                                     | id                                                                     | $this->findGroupItem($this->groups['items'], $id)
-findGroupId            | private                                    | $items, $arr, $childs = false                                          | $find
-findGroupItem          | private                                    | $items, $id                                                            | $res
-getGroups              | public                                     | -                                                                      | $this->groups
-getSectionGroup        | private                                    | -                                                                      | array('count'=>count($items), 'items' => $items)
-setTree                | private                                    | $groups, $idParent = 0                                                 | $items
-GetSectionElementEx    |                                            | $alias = '', $params = array()                                         | new section($alias, $params);
+Имя метода             | Описание                                     | Param                                                                  | Return
+---------------------- | -------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------
+isVisible              | _public_ обработка прав доступа пользователя | -                                                                      | $this->section['visible']
+getSection             | _public_                                     | -                                                                      | this->section
+GetCollection          | _public_                                     | limit = NULL, $offset = NULL                                           | array('count'=>$count, 'items' => $u->getList($limit, $offset))
+getShortItemCollection | _public_                                     | arg                                                                    | $u->fetchOne()
+getParametrList        | _public_                                     | $idSection = false                                                     | $result
+getCollectionList      | _public_                                     | idSection = false, params = array(), limit = false, offset = false     | array('count'=>$count, 'items' => $items)
+getCollectionListId    | _public_                                     | $idSection = false, $params = array(), $limit = false, $offset = false | return array('count'=>$count, 'items' => $items);
+getCollectionItems     | _public_                                     | idCollections = array(), $isValues = false                             | $items
+getCollectionFiles     | _public_                                     | $idCollection, $idField = false                                        | array('count'=>count($files), 'items'=>$files)
+GetCollectionValues    | _public_                                     | $collection = array(), $field = false                                  | array('count'=>count($items), 'items'=>$items)
+getIdFromName          | _public_                                     | $name                                                                  | $result['id'] (перемешанный)
+getCollectionItem      | _public_                                     | idCollection                                                           | $result
+getSectionGroupsId     | _public_                                     | $uri = array()                                                         | $this->findGroupId($this->groups['items'], $uri)
+getSectionGroupItem    | _public_                                     | id                                                                     | $this->findGroupItem($this->groups['items'], $id)
+findGroupId            | _private_                                    | $items, $arr, $childs = false                                          | $find
+findGroupItem          | _private_                                    | $items, $id                                                            | $res
+getGroups              | _public_                                     | -                                                                      | $this->groups
+getSectionGroup        | _private_                                    | -                                                                      | array('count'=>count($items), 'items' => $items)
+setTree                | _private_                                    | $groups, $idParent = 0                                                 | $items
+GetSectionElementEx    |                                              | $alias = '', $params = array()                                         | new section($alias, $params);
 
 ### auth.module.php**
 
