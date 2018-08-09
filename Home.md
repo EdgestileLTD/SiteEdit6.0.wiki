@@ -1,9 +1,8 @@
 # TODO
 
-- todo
-- разбить на страницы
-- примеры SQL запросов
 - модули и плагины
+- разбивка на страницы
+- примеры SQL запросов
 
 # Меню Структура
 
@@ -72,7 +71,7 @@ _Пример_:
 
 - _section_ ид раздела `38`
 
-- _user_ массив данных авторизованного пользователя **TODO**
+- _user_ массив данных авторизованного пользователя
 
 ### Модули
 
@@ -752,7 +751,7 @@ class BannerBlock_Controller extends Controller
 
 ### SQL запросы к DB
 
-Метод БД           | Параметрый на входе                                      | Параметры на выходе | Описане
+Метод БД           | Параметры на входе                                       | Параметры на выходе | Описане
 ------------------ | -------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 initConnection     | $connection                                              | -                   | подключение к DB передается массив: DBSerial, DBPassword, ProjectKey, HostName, DBName, DBUserName, DBPassword
 setErrorMode       | $errorMode                                               | -                   | включает вывод ошибок
@@ -915,6 +914,51 @@ se_userfields_group                  | список категорий для д
 session                              | данные по сессиям                                                                         | SID, TIMES, IDUSER, GROUPUSER, ADMINUSER, USER, LOGIN, PASSW, PAGES
 
 _Триггер_ - служит для связи определенных сообщений (email, sms) с функционалом сайта. Функционал дает команду триггеру отправить сообщение пользователю
+
+## Модули
+
+### section.module.php
+
+Имя метода             | Видимость | Описание                            | Param                                                                  | Return
+---------------------- | --------- | ----------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------
+isVisible              | public    | обработка прав доступа пользователя | -                                                                      | $this->section['visible']
+getSection             | public    |                                     | -                                                                      | this->section
+GetCollection          | public    |                                     | limit = NULL, $offset = NULL                                           | array('count'=>$count, 'items' => $u->getList($limit, $offset))
+getShortItemCollection | public    |                                     | arg                                                                    | $u->fetchOne()
+getParametrList        | public    |                                     | $idSection = false                                                     | $result
+getCollectionList      | public    |                                     | idSection = false, params = array(), limit = false, offset = false     | array('count'=>$count, 'items' => $items)
+getCollectionListId    | public    |                                     | $idSection = false, $params = array(), $limit = false, $offset = false | return array('count'=>$count, 'items' => $items);
+getCollectionItems     | public    |                                     | idCollections = array(), $isValues = false                             | $items
+getCollectionFiles     | public    |                                     | $idCollection, $idField = false                                        | array('count'=>count($files), 'items'=>$files)
+GetCollectionValues    | public    |                                     | $collection = array(), $field = false                                  | array('count'=>count($items), 'items'=>$items)
+getIdFromName          | public    |                                     | $name                                                                  | $result['id'] (перемешанный)
+getCollectionItem      | public    |                                     | idCollection                                                           | $result
+getSectionGroupsId     | public    |                                     | $uri = array()                                                         | $this->findGroupId($this->groups['items'], $uri)
+getSectionGroupItem    | public    |                                     | id                                                                     | $this->findGroupItem($this->groups['items'], $id)
+findGroupId            | private   |                                     | $items, $arr, $childs = false                                          | $find
+findGroupItem          | private   |                                     | $items, $id                                                            | $res
+getGroups              | public    |                                     | -                                                                      | $this->groups
+getSectionGroup        | private   |                                     | -                                                                      | array('count'=>count($items), 'items' => $items)
+setTree                | private   |                                     | $groups, $idParent = 0                                                 | $items
+GetSectionElementEx    | -         |                                     | $alias = '', $params = array()                                         | new section($alias, $params);
+
+### auth.module.php**
+
+### trigger.module.php
+
+### translite.module.php
+
+### utf8.module.php
+
+## Плагины
+
+- **plugin_blockchain**
+- **plugin_export**
+- **plugin_sms**
+- **plugin_translate**
+- **plugin_email**
+- **plugin_image**
+- **plugin_trading**
 
 ## Примеры
 
