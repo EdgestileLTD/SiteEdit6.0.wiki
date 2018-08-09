@@ -4,12 +4,20 @@
 - разбивка на страницы
 - примеры SQL запросов
 
+# Содержанием
+
+- <p><a href="#MenuStructure">Меню Структура</a></p>
+    - <p><a href="#SubmenuTemplateEditor">Подменю Редактор шаблона</a></p>
+        - <p><a href="#Variables">Переменные</a></p>
+
+<p><a name="MenuStructure"></a></p>
 # Меню Структура
 
 Компонентами раздела `Структура` являются шаблоны и модули.
 
 ![](https://downloader.disk.yandex.ru/preview/6c6424501390a8bcd900f35cdeaf6164664a973457da58b7146eb41e6c7e549c/5b6b1008/xzQpX45O2WF8_Z1k5mvpFUlC6FMnC-Q3VCiYuMrUNEQ5eBnEBYASgc4NSiag6DlUgYHKUWYbSvZTMINboSGEbA%3D%3D?uid=0&filename=SE6_menu_structure.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
+<p><a name="SubmenuTemplateEditor"></a></p>
 ## Подменю Редактор шаблона
 
 - добавить: вводится имя шаблона, так же сразу можно создать страницу с этим шаблоном
@@ -39,6 +47,7 @@
 
 - растянуть на весь экран
 
+<p><a name="Variables"></a></p>
 ### Переменные
 
 Вставки переменных в код производятся по средству двойных фигурных скобок `{{<переменная>}}`
@@ -1200,4 +1209,3 @@ $("#form").on('submit', function(e){
     });
 });
 ```
-<p><a name="down"></a></p>
