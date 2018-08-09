@@ -6,22 +6,16 @@
 
 # Содержание
 
-- <a href="#MenuStructure">Меню Структура</a>
+- [Меню Структура](#Меню-Структура)
     - [Подменю Редактор шаблона](#Подменю-Редактор-шаблона)
-    - <a href="#SubmenuTemplateEditor">Подменю Редактор шаблона</a>
-        - <a href="#Variables">Переменные</a>
         - [Переменные](#Переменные)
         - [Модули](#Модули)
-
-<p><a name="MenuStructure"></a></p>
 
 # Меню Структура
 
 Компонентами раздела `Структура` являются шаблоны и модули.
 
 ![](https://downloader.disk.yandex.ru/preview/6c6424501390a8bcd900f35cdeaf6164664a973457da58b7146eb41e6c7e549c/5b6b1008/xzQpX45O2WF8_Z1k5mvpFUlC6FMnC-Q3VCiYuMrUNEQ5eBnEBYASgc4NSiag6DlUgYHKUWYbSvZTMINboSGEbA%3D%3D?uid=0&filename=SE6_menu_structure.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
-
-<p><a name="SubmenuTemplateEditor"></a></p>
 
 ## Подменю Редактор шаблона
 
@@ -51,8 +45,6 @@
 - селектор шаблона (из созданных)
 
 - растянуть на весь экран
-
-<p><a name="Variables"></a></p>
 
 ### Переменные
 
