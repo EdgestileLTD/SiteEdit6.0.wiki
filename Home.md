@@ -1,7 +1,5 @@
 ![SiteEdit](https://www.siteedit.ru/skin/img/logo-min.svg)
 
-----
-
 # Содержание
 
 - [Меню Структура](#Меню-Структура)
