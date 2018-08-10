@@ -1,4 +1,4 @@
-
+<center><img src="https://www.siteedit.ru/skin/img/logo-min.svg" alt=""></center>
 
 # TODO
 
