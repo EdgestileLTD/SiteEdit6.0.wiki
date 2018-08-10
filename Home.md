@@ -1,3 +1,5 @@
+![](https://www.siteedit.ru/skin/img/logo-min.svg)
+
 # TODO
 
 - плагины
