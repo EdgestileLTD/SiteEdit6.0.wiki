@@ -36,10 +36,6 @@
         - [plugin_capcha.class.php](#plugin_capchaclassphp)
     - [Примеры](#Примеры)
 
-# TODO
-
-- плагины
-
 # Меню Структура
 
 [Содержание](#Содержание)
