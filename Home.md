@@ -1,4 +1,4 @@
-<center>![](https://www.siteedit.ru/skin/img/logo-min.svg)</center>
+
 
 # TODO
 
