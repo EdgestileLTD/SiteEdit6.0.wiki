@@ -27,7 +27,7 @@
             - [Методы контроллера](#Методы-контроллера)
         - [CSS](#css)
         - [JavaScript](#javascript)
-        - [SQL запросы к DB](#sql-запросы-к-DB)
+        - [SQL запросы к DB](#sql-запросы-к-db)
         - [MySQL таблицы](#mysql-таблицы)
     - [Системные модули](#Системные-модули)
         - [section.module.php](#sectionmodulephp)
