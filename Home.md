@@ -830,7 +830,7 @@ class BannerBlock_Controller extends Controller
 
 [Содержание](#Содержание)
 
-|Метод БД               | Параметры на входе                                       | Параметры на выходе | Описане
+|Метод БД               | Параметры на входе / выходе                              | Параметры на выходе | Описане
 |---------------------- | -------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 |**initConnection**     | $connection                                              | -                   | подключение к DB передается массив: DBSerial, DBPassword, ProjectKey, HostName, DBName, DBUserName, DBPassword. _Пример:_ `DB::initConnection($connection);`
 |**setErrorMode**       | $errorMode                                               | -                   | включает вывод ошибок. _Пример:_ `DB::setErrorMode(\PDO::ERRMODE_SILENT);` _или_ `DB::setErrorMode(\PDO::ERRMODE_EXCEPTION);`
@@ -851,7 +851,7 @@ class BannerBlock_Controller extends Controller
 |**strToCamelCase**     | $str                                                     | str                 | приводит строку к formatString. _Пример:_ `DB::strToCamelCase($match[1]);`
 |**strToUnderscore**    | $str                                                     | str                 | приводит строку к format\_string. _Пример:_ `DB::strToUnderscore($name);`
 |**insertList**         | $tableName, $data, $isIgnoreMode = false                 | bool                | добавляет в таблицу несколько записей. _Пример:_ `DB::insertList('app_image', $data);`
-|**saveManyToMany**     | $idKey, $links = array(), $setting = array()             | -                   | используется для составления cводных таблиц, например в `shop_discount_links` при присваивании скидок группам товаров. _Пример входящих параметров_: `28, Array([0] => Array([id]=>1 [title]=>скидка1 [action]=>single [stepTime]=>0 [stepDiscount]=>0 ...)), Array([table] => shop_discount_links [key] => id_group [link] => discount_id)`. _Пример:_ `DB::saveManyToMany($id, $this->input["discounts"], array("table" => "shop_discount_links", "key" => "id_group", "link" => "discount_id"));`
+|**saveManyToMany**     | $idKey, $links = array(), $setting = array()             | -                   | используется для составления cводных таблиц, например в `shop_discount_links` при присваивании скидок группам товаров. _Пример:_ смотреть под таблицей
 |**getFields**          | -                                                        | array               | получить значения столбцов таблицы. _Пример:_ ``
 |**getColumns**         | -                                                        | array               | получить имена столбцов таблицы. _Пример:_ ``
 |**select**             | $selectExpression                                        | -                   | вернеть значения ... _Пример:_ ``
@@ -876,6 +876,19 @@ class BannerBlock_Controller extends Controller
 |**save**               | $isInsertId = false                                      | num                 | сохраняет запись в БД, возращает id. _Пример:_ ``
 
 _Примеры_ вызова методов DB:
+
+```php
+/**
+ * Пример входящих параметров:
+ *   28,
+ *   Array([0] =>
+ *     Array([id]=>1 [title]=>скидка1 [action]=>single [stepTime]=>0 [stepDiscount]=>0 ...)
+ *   ),
+ *   Array([table] => shop_discount_links [key] => id_group [link] => discount_id)
+ */
+
+DB::saveManyToMany($id, $this->input["discounts"], array("table" => "shop_discount_links", "key" => "id_group", "link" => "discount_id"));
+```
 
 ```php
 $u = new DB('shop_price', 'sp');  // подключаемся к таблице shop_price и присваиваем псевдоним sp
