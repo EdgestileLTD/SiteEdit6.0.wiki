@@ -1215,13 +1215,13 @@ _Пример инициализации класса_: `$capcha = new plugin_ca
 
 _Методы_:
 
-| Имя метода       | Описание  | Param                          | Return                                                                   |
-| ---------------- | --------- | ------------------------------ | ------------------------------------------------------------------------ |
-| **\__construct** | _public_  | $keySite = false, $key = false | -                                                                        |
-| **getCapcha**    | _public_  | $title = '', $error = ''       | '<div class="g-recaptcha" data-sitekey="' . $this->keySite  . '"></div>' |
-| **detect_ip**    | _private_ | -                              | $ip                                                                      |
-| **getError**     | _public_  | -                              | $this->errstpin                                                          |
-| **check**        | _public_  | -                              | true                                                                     |
+| Имя метода       | Описание  | Param                          | Return                                                                     |
+| ---------------- | --------- | ------------------------------ | -------------------------------------------------------------------------- |
+| **\__construct** | _public_  | $keySite = false, $key = false | -                                                                          |
+| **getCapcha**    | _public_  | $title = '', $error = ''       | `'<div class="g-recaptcha" data-sitekey="' . $this->keySite  . '"></div>'` |
+| **detect_ip**    | _private_ | -                              | $ip                                                                        |
+| **getError**     | _public_  | -                              | $this->errstpin                                                            |
+| **check**        | _public_  | -                              | true                                                                       |
 
 ## Примеры
 
