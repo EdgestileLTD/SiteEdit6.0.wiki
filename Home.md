@@ -830,7 +830,7 @@ class BannerBlock_Controller extends Controller
 
 [Содержание](#Содержание)
 
-| Метод БД               <br> / Параметры на входе                                       / выходе | Описане                                                                                                                                                                          |
+| Метод БД               <br> Параметры на входе                                       / выходе | Описане                                                                                                                                                                          |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **initConnection**     <br> $connection                                              / -        | подключение к DB передается массив: DBSerial, DBPassword, ProjectKey, HostName, DBName, DBUserName, DBPassword. <br> _Пример:_ `DB::initConnection($connection);`                |
 | **setErrorMode**       <br> $errorMode                                               / -        | включает вывод ошибок. <br>_Пример:_ `DB::setErrorMode(\PDO::ERRMODE_SILENT);` _или_ `DB::setErrorMode(\PDO::ERRMODE_EXCEPTION);`                                                |
