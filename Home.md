@@ -832,48 +832,48 @@ class BannerBlock_Controller extends Controller
 
 |Метод БД               | Параметры на входе                                       | Параметры на выходе | Описане
 |---------------------- | -------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-|**initConnection**     | $connection                                              | -                   | подключение к DB передается массив: DBSerial, DBPassword, ProjectKey, HostName, DBName, DBUserName, DBPassword
-|**setErrorMode**       | $errorMode                                               | -                   | включает вывод ошибок
-|**getTables**          | -                                                        | array               | выводит все таблицы БД
-|**existTable**         | $tableName (имя_таблицы)                                 | bool                | проверка наличия таблицы
-|**beginTransaction**   | -                                                        | -                   | инициализация транзакции
-|**commit**             | -                                                        | -                   | фиксирует транзакцию
-|**rollBack**           | -                                                        | -                   | откат транзакции
-|**query**              | $connection                                              | array               | выполняет SQL-запрос и возвращает результирующий набор в виде объекта PDOStatement
-|**exec**               | $statement                                               | num                 | выполняет SQL-запрос и возвращает количество затронутых строк
-|**quote**              | $string                                                  | str                 | заключает строку в кавычки для использования в запросе
-|**prepare**            | $statement                                               | obj                 | подготавливает запрос к выполнению и возвращает связанный с этим запросом объект
-|**add_index**          | $field_name, $index = 1                                  | -                   | добавить индекс
-|**is_field**           | $field                                                   | bool                | проверить наличие столбца таблицы
-|**is_index**           | $field_name, $name_index = ''                            | bool                | проверить наличие индекса таблицы
-|**getField**           | $field                                                   | array               | получить поля таблицы
-|**addField**           | $field, $type = 'varchar(20)', $default = null, $index=0 | -                   | добавить поле в таблицу
-|**strToCamelCase**     | $str                                                     | str                 | приводит строку к formatString
-|**strToUnderscore**    | $str                                                     | str                 | приводит строку к format_string
-|**insertList**         | $tableName, $data, $isIgnoreMode = false                 | bool                | добавляет в таблицу несколько записей
-|**saveManyToMany**     | $idKey, $links = array(), $setting = array()             | -                   | используется для составления cводных таблиц, например в `shop_discount_links` при присваивании скидок группам товаров. _Пример входящих параметров_: `28, Array([0] => Array([id]=>1 [title]=>скидка1 [action]=>single [stepTime]=>0 [stepDiscount]=>0 ...)), Array([table] => shop_discount_links [key] => id_group [link] => discount_id)`
-|**getFields**          | -                                                        | array               | получить значения столбцов таблицы
-|**getColumns**         | -                                                        | array               | получить имена столбцов таблицы
-|**select**             | $selectExpression                                        | -                   | вернеть значения ...
-|**innerJoin**          | $tableName, $condition = null                            | -                   | выбрать записи, имеющие соответствующие значения в обеих таблицах
-|**leftJoin**           | $tableName, $condition = null                            | -                   | вернуть все записи из левой таблицы и сопоставленные записи из правой таблицы
-|**rightJoin**          | $tableName, $condition = null                            | -                   | вернуть все записи из правой таблицы и сопоставленные записи из левой таблицы
-|**groupBy**            | $field = null                                            | -                   | группировать по ...
-|**orderBy**            | $field = null, $desc = false                             | -                   | сортировать по ... (`$desc = false` от меньшего, `$desc = ture` от большего)
-|**addOrderBy**         | $field, $desc = false                                    | -                   | сортировать по нескольким полям ...
-|**getListCount**       | -                                                        | num                 | получить количество записей
-|**getListAggregation** | $statement                                               | array               | возвращает масивзапрошенных параметров + всего элементов (int/float)
-|**getList**            | $limit = null, $offset = null                            | array               | получить массив записей
-|**getInfo** или find   | $id (ид)                                                 | array               | получить информацию записи по id
-|**setLimit**           | $limit (лимит), $offset                                  | -                   | устанавливает лимит выдачи
-|**where**              | $where, $values = null                                   | obj                 | условие отбора
-|**andWhere**           | $where, $values = null                                   | obj                 | дополнительное условие отбора
-|**findList**           | $findText                                                | obj                 | получить информацию записи по списку id's
-|**fetchOne**           | -                                                        | array               | возращает массив полей записи из БД
-|**deleteList**         | -                                                        | -                   | удаляет массив записей в БД
-|**getSql**             | -                                                        | str                 | дебаг (вывод строки SQL-запроса)
-|**setValuesFields**    | $values                                                  | -                   | добавление или изменение значения полей в существующие записи БД
-|**save**               | $isInsertId = false                                      | num                 | сохраняет запись в БД, возращает id
+|**initConnection**     | $connection                                              | -                   | подключение к DB передается массив: DBSerial, DBPassword, ProjectKey, HostName, DBName, DBUserName, DBPassword. _Пример:_ `DB::initConnection($connection);`
+|**setErrorMode**       | $errorMode                                               | -                   | включает вывод ошибок. _Пример:_ `DB::setErrorMode(\PDO::ERRMODE_SILENT);` _или_ `DB::setErrorMode(\PDO::ERRMODE_EXCEPTION);`
+|**getTables**          | -                                                        | array               | выводит все таблицы БД. _Пример:_ `DB::getTables();`
+|**existTable**         | $tableName (имя_таблицы)                                 | bool                | проверка наличия таблицы . _Пример:_ `DB::existTable($tableImages);`
+|**beginTransaction**   | -                                                        | -                   | инициализация транзакции. _Пример:_ `DB::beginTransaction();`
+|**commit**             | -                                                        | -                   | фиксирует транзакцию. _Пример:_ `DB::commit();`
+|**rollBack**           | -                                                        | -                   | откат транзакции. _Пример:_ `DB::rollBack();`
+|**query**              | $connection                                              | array               | выполняет SQL-запрос и возвращает результирующий набор в виде объекта PDOStatement. _Пример:_ `DB::query("SELECT * FROM {$table}");`
+|**exec**               | $statement                                               | num                 | выполняет SQL-запрос и возвращает количество затронутых строк. _Пример:_ `DB::exec($sql);`
+|**quote**              | $string                                                  | str                 | заключает строку в кавычки для использования в запросе. _Пример:_ `DB::quote($value);`
+|**prepare**            | $statement                                               | obj                 | подготавливает запрос к выполнению и возвращает связанный с этим запросом объект. _Пример:_ `DB::prepare($sql);`
+|**add_index**          | $field_name, $index = 1                                  | -                   | добавить индекс. _Пример:_ `DB::add_index($field, $index);`
+|**is_field**           | $field                                                   | bool                | проверить наличие столбца таблицы. _Пример:_ `DB::is_field($field);`
+|**is_index**           | $field_name, $name_index = ''                            | bool                | проверить наличие индекса таблицы. _Пример:_ `DB::is_index($field_name);`
+|**getField**           | $field                                                   | array               | получить поля таблицы. _Пример:_ `$u->getFields();`
+|**addField**           | $field, $type = 'varchar(20)', $default = null, $index=0 | -                   | добавить поле в таблицу. _Пример:_ `$u->addField('def', 'text');`
+|**strToCamelCase**     | $str                                                     | str                 | приводит строку к formatString. _Пример:_ `DB::strToCamelCase($match[1]);`
+|**strToUnderscore**    | $str                                                     | str                 | приводит строку к format\_string. _Пример:_ `DB::strToUnderscore($name);`
+|**insertList**         | $tableName, $data, $isIgnoreMode = false                 | bool                | добавляет в таблицу несколько записей. _Пример:_ `DB::insertList('app_image', $data);`
+|**saveManyToMany**     | $idKey, $links = array(), $setting = array()             | -                   | используется для составления cводных таблиц, например в `shop_discount_links` при присваивании скидок группам товаров. _Пример входящих параметров_: `28, Array([0] => Array([id]=>1 [title]=>скидка1 [action]=>single [stepTime]=>0 [stepDiscount]=>0 ...)), Array([table] => shop_discount_links [key] => id_group [link] => discount_id)`. _Пример:_ `DB::saveManyToMany($id, $this->input["discounts"], array("table" => "shop_discount_links", "key" => "id_group", "link" => "discount_id"));`
+|**getFields**          | -                                                        | array               | получить значения столбцов таблицы. _Пример:_ ``
+|**getColumns**         | -                                                        | array               | получить имена столбцов таблицы. _Пример:_ ``
+|**select**             | $selectExpression                                        | -                   | вернеть значения ... _Пример:_ ``
+|**innerJoin**          | $tableName, $condition = null                            | -                   | выбрать записи, имеющие соответствующие значения в обеих таблицах. _Пример:_ ``
+|**leftJoin**           | $tableName, $condition = null                            | -                   | вернуть все записи из левой таблицы и сопоставленные записи из правой таблицы. _Пример:_ ``
+|**rightJoin**          | $tableName, $condition = null                            | -                   | вернуть все записи из правой таблицы и сопоставленные записи из левой таблицы. _Пример:_ ``
+|**groupBy**            | $field = null                                            | -                   | группировать по ... _Пример:_ ``
+|**orderBy**            | $field = null, $desc = false                             | -                   | сортировать по ... (`$desc = false` от меньшего, `$desc = ture` от большего). _Пример:_ ``
+|**addOrderBy**         | $field, $desc = false                                    | -                   | сортировать по нескольким полям ... _Пример:_ ``
+|**getListCount**       | -                                                        | num                 | получить количество записей. _Пример:_ ``
+|**getListAggregation** | $statement                                               | array               | возвращает масивзапрошенных параметров + всего элементов (int/float). _Пример:_ ``
+|**getList**            | $limit = null, $offset = null                            | array               | получить массив записей. _Пример:_ ``
+|**getInfo** или find   | $id (ид)                                                 | array               | получить информацию записи по id. _Пример:_ ``
+|**setLimit**           | $limit (лимит), $offset                                  | -                   | устанавливает лимит выдачи. _Пример:_ ``
+|**where**              | $where, $values = null                                   | obj                 | условие отбора. _Пример:_ ``
+|**andWhere**           | $where, $values = null                                   | obj                 | дополнительное условие отбора. _Пример:_ ``
+|**findList**           | $findText                                                | obj                 | получить информацию записи по списку id's. _Пример:_ ``
+|**fetchOne**           | -                                                        | array               | возращает массив полей записи из БД. _Пример:_ ``
+|**deleteList**         | -                                                        | -                   | удаляет массив записей в БД. _Пример:_ ``
+|**getSql**             | -                                                        | str                 | дебаг (вывод строки SQL-запроса). _Пример:_ ``
+|**setValuesFields**    | $values                                                  | -                   | добавление или изменение значения полей в существующие записи БД. _Пример:_ ``
+|**save**               | $isInsertId = false                                      | num                 | сохраняет запись в БД, возращает id. _Пример:_ ``
 
 _Примеры_ вызова методов DB:
 
