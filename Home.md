@@ -1,9 +1,5 @@
 ![SiteEdit](https://www.siteedit.ru/skin/img/logo-min.svg)
 
-# TODO
-
-- плагины
-
 # Содержание
 
 - [Меню Структура](#Меню-Структура)
@@ -39,6 +35,10 @@
         - [plugin_email.class.php](#plugin_emailclassphp)
         - [plugin_capcha.class.php](#plugin_capchaclassphp)
     - [Примеры](#Примеры)
+
+# TODO
+
+- плагины
 
 # Меню Структура
 
