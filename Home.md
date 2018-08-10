@@ -1207,6 +1207,22 @@ _Методы_:
 
 [Содержание](#Содержание)
 
+Обеспечение работы каптчи.
+
+_Имя класса_: `plugin_capcha`
+
+_Пример инициализации класса_: `$capcha = new plugin_capcha();`
+
+_Методы_:
+
+| Имя метода       | Описание  | Param                          | Return                                                                   |
+| ---------------- | --------- | ------------------------------ | ------------------------------------------------------------------------ |
+| **\__construct** | _public_  | $keySite = false, $key = false | -                                                                        |
+| **getCapcha**    | _public_  | $title = '', $error = ''       | '<div class="g-recaptcha" data-sitekey="' . $this->keySite  . '"></div>' |
+| **detect_ip**    | _private_ | -                              | $ip                                                                      |
+| **getError**     | _public_  | -                              | $this->errstpin                                                          |
+| **check**        | _public_  | -                              | true                                                                     |
+
 ## Примеры
 
 [Содержание](#Содержание)
