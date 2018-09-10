@@ -122,23 +122,23 @@ _Пример_:
 
 [Содержание](#Содержание)
 
-- _base_
+- _base_ имя базовой директории
 ```html
 <base href="{{ base }}">
 ```
-- _pageTitle_
+- _pageTitle_ имя страницы
 ```html
 <title>{{ pageTitle }}</title>
 ```
-- _metaTitle_
+- _metaTitle_ мета имя
 ```html
 <title>Stephania {{ metaTitle }}</title>
 ```
-- _metaKeywords_
+- _metaKeywords_ ключевые слова
 ```htnl
 <meta name="keywords" content="{{ metaKeywords }}">
 ```
-- _metaDescription_
+- _metaDescription_ мета описание
 ```html
 <meta name="description" content="{{ metaDescription }}">
 ```
@@ -401,6 +401,10 @@ _Аргумент_ принимает значения задаваемые в �
 ## Подменю Редактор модуля
 
 [Содержание](#Содержание)
+
+Раздел по умолчанию свернут, открывается при нажатии на кнопку "Свернуть" (редактор шаблона):
+
+![](https://yadi.sk/i/ffU0YfYE0fkyVQ)
 
 Данный раздел отвечает за создание модулей для сайта.
 
