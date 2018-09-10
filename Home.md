@@ -404,7 +404,7 @@ _Аргумент_ принимает значения задаваемые в �
 
 Раздел по умолчанию свернут, открывается при нажатии на кнопку "Свернуть" (редактор шаблона):
 
-![](https://yadi.sk/i/ffU0YfYE0fkyVQ)
+![](https://downloader.disk.yandex.ru/preview/6f2a0ef34f1ce80ac3b49c70a2f96193ea829a6cdd55ac7dc2e3dd507b3b78dd/5b9670e7/xzQpX45O2WF8_Z1k5mvpFcEuvwrMe-03H9AOvj53gSQ3hr7qeWToletqVKvJHEaDDpfoOWKFIPIE7CHSIifNag%3D%3D?uid=0&filename=SE6_module_editor_open.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
 Данный раздел отвечает за создание модулей для сайта.
 
