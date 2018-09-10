@@ -47,6 +47,8 @@
 
 [Содержание](#Содержание)
 
+Меню "Структура" определяет внешний вид и функционал сайта.
+
 Компонентами раздела `Структура` являются шаблоны и модули.
 
 ![](https://downloader.disk.yandex.ru/preview/6c6424501390a8bcd900f35cdeaf6164664a973457da58b7146eb41e6c7e549c/5b6b1008/xzQpX45O2WF8_Z1k5mvpFUlC6FMnC-Q3VCiYuMrUNEQ5eBnEBYASgc4NSiag6DlUgYHKUWYbSvZTMINboSGEbA%3D%3D?uid=0&filename=SE6_menu_structure.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
@@ -402,9 +404,9 @@ _Аргумент_ принимает значения задаваемые в �
 
 [Содержание](#Содержание)
 
-Раздел по умолчанию свернут, открывается при нажатии на кнопку "Свернуть" (редактор шаблона):
+Раздел по умолчанию свернут, открывается при нажатии на кнопку "Свернуть" (1) (редактор шаблона):
 
-![](https://downloader.disk.yandex.ru/preview/6f2a0ef34f1ce80ac3b49c70a2f96193ea829a6cdd55ac7dc2e3dd507b3b78dd/5b9670e7/xzQpX45O2WF8_Z1k5mvpFcEuvwrMe-03H9AOvj53gSQ3hr7qeWToletqVKvJHEaDDpfoOWKFIPIE7CHSIifNag%3D%3D?uid=0&filename=SE6_module_editor_open.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](https://downloader.disk.yandex.ru/preview/a8cd868158e9b6cb13f70b7c0cbd1950da6392343d7038b8bca898f9ce3029f5/5b9674d2/xzQpX45O2WF8_Z1k5mvpFZp9Fsf2OG2Xo0mDlJNafCMaXr3djD5f1SLzmZjppcFpl3iQU_Smy_VKIh7j-nxtew%3D%3D?uid=0&filename=SE6_module_editor_open.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1360x669)
 
 Данный раздел отвечает за создание модулей для сайта.
 
@@ -1397,5 +1399,14 @@ $("#form").on('submit', function(e){
     });
 });
 ```
+
+# Меню Ресурсы
+
+Меню "Ресурсы" является аналгогом проводника-редактора по директориям сайта.
+
+Все текстовые файлы сайта можно редактировать в данном разделе меню
+
+# Меню Страницы
+# Меню Разделы
 
 [Содержание](#Содержание)
