@@ -1418,9 +1418,7 @@ $("#form").on('submit', function(e){
 
 ![](https://downloader.disk.yandex.ru/preview/45c446fb279e85cb99cd122c850dc61385d89c28a6e1150183a97c482dba7017/5b967c68/xzQpX45O2WF8_Z1k5mvpFS4hKuonk19CBebbdHudkaJKFdi4Bq7CAobw85xKMvZyZ3hI1vKGTvym6TdFyHljAw%3D%3D?uid=0&filename=SE6_resources_edit.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1360x669)
 
-Вставка ссылки на файл в шаблоне страницы осуществляется через следующиий синтаксис `<script type="text/javascript" src="js/jquery.tm-pb-simple-slider.js"></script>`. Или в следующем порядке: `Структура` > `Действия` > `Вставить файл`.
-
-![](https://docviewer.yandex.ru/view/34149234/htmlimage?id=fefr-72hxtt6rbankr2osdqcq17aocrww3impm84xu6t8iuylrgp2cq1x1nw6zvng4kkqx84dsvyi4pjtt1912myran0nre5wcls2ijp&name=image-Y7dXtPn0eYsj08xp5w.gif&dsid=dfb5ae6514528f1718818abb159268db)
+Вставка ссылки на файл в шаблоне страницы осуществляется через следующиий синтаксис `<script type="text/javascript" src="js/jquery.tm-pb-simple-slider.js"></script>`. Или в [следующем порядке](https://docviewer.yandex.ru/view/34149234/htmlimage?id=fefr-72hxtt6rbankr2osdqcq17aocrww3impm84xu6t8iuylrgp2cq1x1nw6zvng4kkqx84dsvyi4pjtt1912myran0nre5wcls2ijp&name=image-Y7dXtPn0eYsj08xp5w.gif&dsid=dfb5ae6514528f1718818abb159268db): `Структура` > `Действия` > `Вставить файл`.
 
 # Меню Страницы
 
