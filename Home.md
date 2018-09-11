@@ -42,6 +42,7 @@
 - [Меню Ресурсы](#Меню-Ресурсы)
 - [Меню Страницы](#Меню-Страницы)
 - [Меню Разделы](#Меню-Разделы)
+- [Мультиязычность](#Мультиязычность)
 
 # Меню Структура
 
@@ -1542,6 +1543,42 @@ class BannerBlock_Controller extends Controller
 ```
 
 # Мультиязычность
+
+[**Содержание**](#Содержание)
+
+Настройка языка сайта осуществляется на вкладке `Настройки` (1) > `Настройки сайта` (2) > `Язык по умолчанию` (3)
+
+![](https://downloader.disk.yandex.ru/preview/36b557478bfec8f51c9dbefa214e00f92d45042518bd3d40db543f2bec271a80/5b97f158/xzQpX45O2WF8_Z1k5mvpFXKHqRnLyMyoEdA-fvbqnZbQAF8uQiQkGAbeb_HJGMswZwArqifQOQRZ3S6hH3zGZg%3D%3D?uid=0&filename=SE6_language.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+
+Переключение языка происходит в селекторе (1). При необходимости добавить или удалить из списка язык: нажмите на значек шестеренки рядом с пунктом `Язык по умолчанию` (2)
+
+![](https://downloader.disk.yandex.ru/preview/833185b6e343e84367c064b83f02cda33fa6c60cd3a6fd5b4d5c4c22ed976df2/5b97f390/xzQpX45O2WF8_Z1k5mvpFUdakaurLZV8ja8kKgTrebSPQer9JitgFKVIsWAiVq213uiVuP-O1yP70ScHE3vgBA%3D%3D?uid=0&filename=SE6_language2.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+
+Далее попадаем в _список всех языков_. Для удаления языка выберите язык (3), появится кнопка удалить (2), нажмите на нее. Для добавления языка нажимаем `Добавить` (1)...
+
+![](https://downloader.disk.yandex.ru/preview/c47dc6429e30b15bb3027f6a958b83400881c5624eb5d0f82e897ecbc9368ff0/5b97f570/xzQpX45O2WF8_Z1k5mvpFeGwHzRNXndd4HwKRqsLZVYB1NOuVFShPJrdA0G8kmX-uFDDOZ1hMYnty7GvC_d-Ww%3D%3D?uid=0&filename=SE6_language3.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+
+... при нажатии кнопки `Добавить` попадаем в меню _создания языка_
+
+![](https://downloader.disk.yandex.ru/preview/af0ed3ddd09a5f7ccd74e9f4c089caffabaf27d9633153ddf15256e8d79f53a6/5b97f75e/xzQpX45O2WF8_Z1k5mvpFUakHX6JASFtOiD9IFc6fNa8SC_73_FTdQiTuGMgC3JOa9hchraFGed9nro12HaRJA%3D%3D?uid=0&filename=SE6_language4.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+
+Далее в таблице приведены **коды языков**:
+
+| Язык        | Код (ISO 639-1) |
+| ----------- | --------------- |
+| Английский  | en              |
+| Арабский    | ar              |
+| Испанский   | es              |
+| Китайский   | zh              |
+| Немецкий    | de              |
+| Русский     | ru              |
+| Французский | fr              |
+
+[Полный список кодов языков](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%B4%D1%8B_%D1%8F%D0%B7%D1%8B%D0%BA%D0%BE%D0%B2)
+
+**Язык страницы** можно указать отдельно. Для этого пройдем в `Страницы` > выбираем страницу и двойным щелчком переходим в _редактор страницы_ > `Содержание` > `Язык страницы`
+
+![](https://downloader.disk.yandex.ru/preview/7dc3ea462de8e550be9d9571e5d68da07696fb1d86f06d7ac8bf0cba79a5d8a5/5b97ff3f/xzQpX45O2WF8_Z1k5mvpFScQ6FLtqbN12JUiHJGirRugO70Bs9eWgY0HPpclAgBUJYIZRgpy-b-TqChvsZl5Zg%3D%3D?uid=0&filename=SE6_language_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
 
 
 
