@@ -1460,8 +1460,6 @@ $("#form").on('submit', function(e){
 
 # Меню Разделы
 
-TODO писать вызов
-
 [**Содержание**](#Содержание)
 
 ![](https://downloader.disk.yandex.ru/preview/5299002dbe768b54cdb0cc0474860dd716bd02ec0717232f9d28f016bd13bf61/5b969738/xzQpX45O2WF8_Z1k5mvpFULC9ID3VDBAyZLwb0a3OaU0WFKzFW8K4aQ3dSKNhV_HuOFCcHVJ0nbKULhR0PeMRw%3D%3D?uid=0&filename=SE6_sections.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
@@ -1522,6 +1520,26 @@ TODO писать вызов
         - _МЕТА-заголовок_
         - _Ключевые слова_
         - _META-описание_
+
+Вставка ссылки на разделы в контроллере модуля осуществляется через следующиий синтаксис: `this->sectionAlias = 'home';`, где `home` имя раздела. Напомню, что [вставка модуля в шаблон страницы](#Модули) осуществляется через синтаксис `{{ module('banner_block.main')}}`, где `banner_block.main` имя модуля.
+
+```php
+class BannerBlock_Controller extends Controller
+{
+
+    public function Handler($args = false)
+    {
+
+    }
+
+	public function Main($args = false)
+	{
+	    $this->sectionAlias = 'home';
+
+		parent::Main($args);
+	}
+}
+```
 
 # Мультиязычность
 
