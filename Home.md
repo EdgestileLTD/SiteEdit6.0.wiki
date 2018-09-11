@@ -1309,13 +1309,13 @@ _Методы_:
 
 Далее в меню `Страницы` нажимаем кнопку `Добавить` заполняем поля `Заголовок` и `Псевдоним` (последний должен состоять из латинских символов и чисел). Далее попадаем в меню редактора страницы, назначение шаблона происходит в поле `Шаблон`.
 
-![](https://downloader.disk.yandex.ru/preview/d1a5802383c6e692babf95c9c7f473e653b9399a5960b517cfa2cc8ce8f5ed22/5b6b0f9e/xzQpX45O2WF8_Z1k5mvpFc5Z_qBz-6TIrpOfvYD8Wtn5WA9gmv-h8rWOvOB5sTTNrA1RdhkVgzD03iE7ojanrw%3D%3D?uid=0&filename=SE6_add_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](https://4.downloader.disk.yandex.ru/preview/74bf037228ffc4d750497b7a9341e70f7617491fec2b093f099ce9afd1f13472/inf/xzQpX45O2WF8_Z1k5mvpFc5Z_qBz-6TIrpOfvYD8Wtn5WA9gmv-h8rWOvOB5sTTNrA1RdhkVgzD03iE7ojanrw%3D%3D?uid=34149234&filename=SE6_add_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
 
-![](https://downloader.disk.yandex.ru/preview/91c7778325baf82dfa71d5dec3c0ac0e0712e22a2ef082f2f15871544e8a3cb1/5b6b0ee2/xzQpX45O2WF8_Z1k5mvpFbzSqNuWT933ddhHlga8jVYfuYLPL6QDxArEyRMpmqRCPX8DuPQGHayi2DGcbq_pUQ%3D%3D?uid=0&filename=SE6_edit_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](https://1.downloader.disk.yandex.ru/preview/28dcc478df0a6fb81997562ea71e9c0c031d28e1bdda3deadebc087e5bf2c6a2/inf/xzQpX45O2WF8_Z1k5mvpFbzSqNuWT933ddhHlga8jVYfuYLPL6QDxArEyRMpmqRCPX8DuPQGHayi2DGcbq_pUQ%3D%3D?uid=34149234&filename=SE6_edit_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
 
 Далее приступаем к созданию модуля. Нажимаем на кнопку добавить модуль (в меню `Структура`), заполняем `Псевдоним модуля` (латинские, более 3 символов). Нажимаем `Добавить`.
 
-![](https://downloader.disk.yandex.ru/preview/44e5884e27cbca1cd81a5623ac9e01601b4cfd0340b315ee86765771e74c9c83/5b6b11c1/xzQpX45O2WF8_Z1k5mvpFdbzzTVGuE93ge0veKpBO9sDtOGbwjpuF4BsQjlhhgahDpV6uYY_ZShJtkVHfFf09A%3D%3D?uid=0&filename=SE6_creating_module.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](https://1.downloader.disk.yandex.ru/preview/6975186571eb0d56d6afec8a6b60032e54dda3c77338d269763b18054d351a95/inf/xzQpX45O2WF8_Z1k5mvpFdbzzTVGuE93ge0veKpBO9sDtOGbwjpuF4BsQjlhhgahDpV6uYY_ZShJtkVHfFf09A%3D%3D?uid=34149234&filename=SE6_creating_module.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
 
 После этого создаем верстку модуля:
 
@@ -1418,6 +1418,10 @@ $("#form").on('submit', function(e){
 
 ![](https://downloader.disk.yandex.ru/preview/45c446fb279e85cb99cd122c850dc61385d89c28a6e1150183a97c482dba7017/5b967c68/xzQpX45O2WF8_Z1k5mvpFS4hKuonk19CBebbdHudkaJKFdi4Bq7CAobw85xKMvZyZ3hI1vKGTvym6TdFyHljAw%3D%3D?uid=0&filename=SE6_resources_edit.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1360x669)
 
+Вставка ссылки на файл в шаблоне страницы осуществляется через следующиий синтаксис `<script type="text/javascript" src="js/jquery.tm-pb-simple-slider.js"></script>`. Или в следующем порядке: `Структура` > `Действия` > `Вставить файл`.
+
+![](https://docviewer.yandex.ru/view/34149234/htmlimage?id=fefr-72hxtt6rbankr2osdqcq17aocrww3impm84xu6t8iuylrgp2cq1x1nw6zvng4kkqx84dsvyi4pjtt1912myran0nre5wcls2ijp&name=image-Y7dXtPn0eYsj08xp5w.gif&dsid=e1799153798cc549b27c7b6a96c25634)
+
 # Меню Страницы
 
 [**Содержание**](#Содержание)
@@ -1457,6 +1461,8 @@ $("#form").on('submit', function(e){
 
 
 # Меню Разделы
+
+TODO писать вызов
 
 [**Содержание**](#Содержание)
 
@@ -1518,5 +1524,9 @@ $("#form").on('submit', function(e){
         - _МЕТА-заголовок_
         - _Ключевые слова_
         - _META-описание_
+
+# Мультиязычность
+
+
 
 [**Содержание**](#Содержание)
