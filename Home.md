@@ -1426,7 +1426,7 @@ $("#form").on('submit', function(e){
 
 [**Содержание**](#Содержание)
 
-![](https://downloader.disk.yandex.ru/preview/74ec1ac52a12de4e82fa1ae55772fb9970d1aa5388e3601ca6271456f54bd2d1/5b968352/xzQpX45O2WF8_Z1k5mvpFc7Rap8iGMKCBKKBBara5hLFPfQpiae07Ptcfj6-yx8MRSAUseYzJci_x7s_t5BjCw%3D%3D?uid=0&filename=SE6_pages.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1360x669)
+![](https://docviewer.yandex.ru/view/34149234/htmlimage?id=fefr-72hxtt6rbankr2osdqcq17aocrww3impm84xu6t8iuylrgp2cq1x1nw6zvng4kkqx84dsvyi4pjtt1912myran0nre5wcls2ijp&name=image-Y7dXtPn0eYsj08xp5w.gif&dsid=dfb5ae6514528f1718818abb159268db)
 
 В меню страницы расположена информация по страницам сайта и редактор навигации.
 
