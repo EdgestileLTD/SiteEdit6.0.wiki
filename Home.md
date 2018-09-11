@@ -1420,13 +1420,13 @@ $("#form").on('submit', function(e){
 
 Вставка ссылки на файл в шаблоне страницы осуществляется через следующиий синтаксис `<script type="text/javascript" src="js/jquery.tm-pb-simple-slider.js"></script>`. Или в следующем порядке: `Структура` > `Действия` > `Вставить файл`.
 
-![](https://docviewer.yandex.ru/view/34149234/htmlimage?id=fefr-72hxtt6rbankr2osdqcq17aocrww3impm84xu6t8iuylrgp2cq1x1nw6zvng4kkqx84dsvyi4pjtt1912myran0nre5wcls2ijp&name=image-Y7dXtPn0eYsj08xp5w.gif&dsid=e1799153798cc549b27c7b6a96c25634)
+![](https://docviewer.yandex.ru/view/34149234/htmlimage?id=fefr-72hxtt6rbankr2osdqcq17aocrww3impm84xu6t8iuylrgp2cq1x1nw6zvng4kkqx84dsvyi4pjtt1912myran0nre5wcls2ijp&name=image-Y7dXtPn0eYsj08xp5w.gif&dsid=dfb5ae6514528f1718818abb159268db)
 
 # Меню Страницы
 
 [**Содержание**](#Содержание)
 
-![](https://docviewer.yandex.ru/view/34149234/htmlimage?id=fefr-72hxtt6rbankr2osdqcq17aocrww3impm84xu6t8iuylrgp2cq1x1nw6zvng4kkqx84dsvyi4pjtt1912myran0nre5wcls2ijp&name=image-Y7dXtPn0eYsj08xp5w.gif&dsid=dfb5ae6514528f1718818abb159268db)
+![](https://downloader.disk.yandex.ru/preview/74ec1ac52a12de4e82fa1ae55772fb9970d1aa5388e3601ca6271456f54bd2d1/5b968352/xzQpX45O2WF8_Z1k5mvpFc7Rap8iGMKCBKKBBara5hLFPfQpiae07Ptcfj6-yx8MRSAUseYzJci_x7s_t5BjCw%3D%3D?uid=0&filename=SE6_pages.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1360x669)
 
 В меню страницы расположена информация по страницам сайта и редактор навигации.
 
