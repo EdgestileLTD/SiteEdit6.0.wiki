@@ -1,5 +1,7 @@
 ![SiteEdit](https://www.siteedit.ru/skin/img/logo-min.svg)
 
+# SiteEdit 6
+
 # Содержание
 
 - [Меню Структура](#Меню-Структура)
@@ -60,7 +62,7 @@
 
 Компонентами раздела `Структура` являются шаблоны и модули.
 
-![](https://4.downloader.disk.yandex.ru/preview/ef18edbf7d581b4ec4de181400f0598d0b3d25496687da6dc0351b0e34bf8e96/inf/xzQpX45O2WF8_Z1k5mvpFUlC6FMnC-Q3VCiYuMrUNEQ5eBnEBYASgc4NSiag6DlUgYHKUWYbSvZTMINboSGEbA%3D%3D?uid=34149234&filename=SE6_menu_structure.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+![](https://downloader.disk.yandex.ru/preview/ae8b19795ed569553e5f437536ae3fbb5d4b7a4e519e59eb85c9044c4a623ee3/5b9939a9/xzQpX45O2WF8_Z1k5mvpFUlC6FMnC-Q3VCiYuMrUNEQ5eBnEBYASgc4NSiag6DlUgYHKUWYbSvZTMINboSGEbA%3D%3D?uid=0&filename=SE6_menu_structure.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
 ## Подменю Редактор шаблона
 
@@ -1383,13 +1385,13 @@ _Методы_:
 
 Далее в меню `Страницы` нажимаем кнопку `Добавить` заполняем поля `Заголовок` и `Псевдоним` (последний должен состоять из латинских символов и чисел). Далее попадаем в меню редактора страницы, назначение шаблона происходит в поле `Шаблон`.
 
-![](https://4.downloader.disk.yandex.ru/preview/74bf037228ffc4d750497b7a9341e70f7617491fec2b093f099ce9afd1f13472/inf/xzQpX45O2WF8_Z1k5mvpFc5Z_qBz-6TIrpOfvYD8Wtn5WA9gmv-h8rWOvOB5sTTNrA1RdhkVgzD03iE7ojanrw%3D%3D?uid=34149234&filename=SE6_add_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+![](https://downloader.disk.yandex.ru/preview/51e13620022e36b291e9e3a77d624fe67c8a3625616d6c1d03dd1791b1c26b9a/5b993e01/xzQpX45O2WF8_Z1k5mvpFc5Z_qBz-6TIrpOfvYD8Wtn5WA9gmv-h8rWOvOB5sTTNrA1RdhkVgzD03iE7ojanrw%3D%3D?uid=0&filename=SE6_add_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
-![](https://1.downloader.disk.yandex.ru/preview/28dcc478df0a6fb81997562ea71e9c0c031d28e1bdda3deadebc087e5bf2c6a2/inf/xzQpX45O2WF8_Z1k5mvpFbzSqNuWT933ddhHlga8jVYfuYLPL6QDxArEyRMpmqRCPX8DuPQGHayi2DGcbq_pUQ%3D%3D?uid=34149234&filename=SE6_edit_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+![](https://downloader.disk.yandex.ru/preview/fb50f410bad2d06b0b454d1f6f9f4495925f4239da04d58fdc1c406d5e865e7b/5b993e5d/xzQpX45O2WF8_Z1k5mvpFbzSqNuWT933ddhHlga8jVYfuYLPL6QDxArEyRMpmqRCPX8DuPQGHayi2DGcbq_pUQ%3D%3D?uid=0&filename=SE6_edit_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
 Далее приступаем к созданию модуля. Нажимаем на кнопку добавить модуль (в меню `Структура`), заполняем `Псевдоним модуля` (латинские, более 3 символов). Нажимаем `Добавить`.
 
-![](https://1.downloader.disk.yandex.ru/preview/6975186571eb0d56d6afec8a6b60032e54dda3c77338d269763b18054d351a95/inf/xzQpX45O2WF8_Z1k5mvpFdbzzTVGuE93ge0veKpBO9sDtOGbwjpuF4BsQjlhhgahDpV6uYY_ZShJtkVHfFf09A%3D%3D?uid=34149234&filename=SE6_creating_module.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+![](https://downloader.disk.yandex.ru/preview/5c2e72420148109199be5e8bccd174b39eb11f5bf0a28fb1fe9e4eca925fc1b6/5b993e8f/xzQpX45O2WF8_Z1k5mvpFdbzzTVGuE93ge0veKpBO9sDtOGbwjpuF4BsQjlhhgahDpV6uYY_ZShJtkVHfFf09A%3D%3D?uid=0&filename=SE6_creating_module.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
 После этого создаем верстку модуля:
 
@@ -1621,7 +1623,7 @@ class BannerBlock_Controller extends Controller
 
 Все изображения сайта сгрупированны в разделе `Изображения`. Здесь можно добавлять, удалять, переименовывать и группировать по дитекториям наши изображения.
 
-![](https://downloader.disk.yandex.ru/preview/3d882d77208053003a5d88c552c6f63987b8cce42470752431e8de79d83616e0/5b98130e/xzQpX45O2WF8_Z1k5mvpFSJ29o8ZpGLI4OE_JbjboQrMB1Qkf9ilI4yglvmHM6K7o8atHPywqx4q55v-Wx92yQ%3D%3D?uid=0&filename=SE6_images.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](https://downloader.disk.yandex.ru/preview/3fb4db2c1d02f8a8ab0fa4eb5bbb68d6142ca3bb92cf9d70bf815eacb535a721/5b993f2f/xzQpX45O2WF8_Z1k5mvpFSJ29o8ZpGLI4OE_JbjboQrMB1Qkf9ilI4yglvmHM6K7o8atHPywqx4q55v-Wx92yQ%3D%3D?uid=0&filename=SE6_images.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
 # Меню Заявки
 
