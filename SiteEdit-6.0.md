@@ -57,7 +57,7 @@
 
 [**Содержание**](#Содержание)
 
-![](https://downloader.disk.yandex.ru/preview/f0cb7986f250e8a62439436de9ea78f7d4d134c9e67b234ea86fa42fd16d6ed6/5b995344/xzQpX45O2WF8_Z1k5mvpFWJJB4fpdVcmy7w75W9JA04NSZ9SHEUeI_Fnes_chTXkP62IU6-sY0iS9E73_OA7Bw%3D%3D?uid=0&filename=SE6_architecture.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](https://downloader.disk.yandex.ru/preview/c54638ab74168213de377bf72374f4d429c6a9a7a4915c33306926f523276958/5b9955a3/xzQpX45O2WF8_Z1k5mvpFaf6LMAEW8Ug8WDWvE7d9Y_m6GB3VohQKtYmgMVuj4WIWI9ue72kfGVtCNFawRnm4A%3D%3D?uid=0&filename=SE6_architecture.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
 # Меню Структура
 
