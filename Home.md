@@ -56,11 +56,11 @@
 
 [**Содержание**](#Содержание)
 
-Меню "Структура" определяет внешний вид и функционал сайта.
+Меню `Структура` определяет внешний вид и функционал сайта.
 
 Компонентами раздела `Структура` являются шаблоны и модули.
 
-![](https://downloader.disk.yandex.ru/preview/6c6424501390a8bcd900f35cdeaf6164664a973457da58b7146eb41e6c7e549c/5b6b1008/xzQpX45O2WF8_Z1k5mvpFUlC6FMnC-Q3VCiYuMrUNEQ5eBnEBYASgc4NSiag6DlUgYHKUWYbSvZTMINboSGEbA%3D%3D?uid=0&filename=SE6_menu_structure.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](https://4.downloader.disk.yandex.ru/preview/ef18edbf7d581b4ec4de181400f0598d0b3d25496687da6dc0351b0e34bf8e96/inf/xzQpX45O2WF8_Z1k5mvpFUlC6FMnC-Q3VCiYuMrUNEQ5eBnEBYASgc4NSiag6DlUgYHKUWYbSvZTMINboSGEbA%3D%3D?uid=34149234&filename=SE6_menu_structure.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
 
 ## Подменю Редактор шаблона
 
