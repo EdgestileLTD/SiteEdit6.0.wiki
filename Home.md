@@ -395,6 +395,7 @@ _Пример_:
 | **visible**     | bool   | оторажение                |
 | **args**        | array  | агрументы                 |
 | **title**       | string | заголовок раздела         |
+| **description** | text   | Текст раздела             |
 | **groups**      | array  | группы                    |
 | **valuesCount** | int    | количество записей        |
 | **values**      | array  | список записей            |
