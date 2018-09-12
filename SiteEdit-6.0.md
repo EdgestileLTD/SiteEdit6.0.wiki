@@ -2,6 +2,7 @@
 
 # Содержание
 
+- [Архитектура](#Архитектура)
 - [Меню Структура](#Меню-Структура)
     - [Подменю Редактор шаблона](#Подменю-Редактор-шаблона)
         - [Переменные страницы](#Переменные-страницы)
@@ -51,6 +52,12 @@
 - [Меню Редактор](#Меню-Редактор)
 - [Меню Настройки](#Меню-Настройки)
 - [Мультиязычность](#Мультиязычность)
+
+# Архитектура
+
+[**Содержание**](#Содержание)
+
+![](https://downloader.disk.yandex.ru/preview/037b681d8a0d5a1d9df40366d6e50f473b0f2e3baa5c4af16047826f0092a7d2/5b99514b/xzQpX45O2WF8_Z1k5mvpFXB63k2Kjl9pYVT7cjFTXqR_enIesse47WBIw2OOo3r-XQ-rs6LbuskQoPZrC2sAHw%3D%3D?uid=0&filename=SE6_architecture.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
 # Меню Структура
 
