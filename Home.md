@@ -20,7 +20,7 @@
             - [collection](#collection)
             - [collectionimages](#collectionimages)
             - [groupimages](#groupimages)
-        - [Методы шаблонизатора TWIG](#Методы-шаблонизатора-TWIG)
+        - [Методы шаблонизатора TWIG](#Методы-шаблонизатора-twig)
     - [Подменю Редактор модуля](#Подменю-Редактор-модуля)
         - [Создание модуля](#Создание-модуля)
         - [part (массив переменных текущего раздела)](#part-массив-переменных-текущего-раздела)
@@ -57,7 +57,7 @@
 
 [**Содержание**](#Содержание)
 
-![](https://downloader.disk.yandex.ru/preview/c54638ab74168213de377bf72374f4d429c6a9a7a4915c33306926f523276958/5b9955a3/xzQpX45O2WF8_Z1k5mvpFaf6LMAEW8Ug8WDWvE7d9Y_m6GB3VohQKtYmgMVuj4WIWI9ue72kfGVtCNFawRnm4A%3D%3D?uid=0&filename=SE6_architecture.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](https://downloader.disk.yandex.ru/preview/8271068d394849575455aaa066ff9632c3fb8a1dc1b6d419004ebebf7c8814af/5b9a4d58/xzQpX45O2WF8_Z1k5mvpFaf6LMAEW8Ug8WDWvE7d9Y_m6GB3VohQKtYmgMVuj4WIWI9ue72kfGVtCNFawRnm4A%3D%3D?uid=0&filename=SE6_architecture.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
 
 # Меню Структура
 
@@ -515,7 +515,7 @@ _Пример_:
 
 [**Содержание**](#Содержание)
 
-- _Псевдоним модуля_: системное имя модуля для подключения. Имеет структуру `<имя контроллера>.<тип(main, item, group)>`
+- _Псевдоним модуля_: системное имя модуля для подключения. Имеет структуру `<имя контроллера>.<тип(main, item, group)>` (латинские символы, без пробелов)
 - _Описание модуля_: краткое описание для разработчика
 - _Выбрать шаблон модуля_: образец готового модуля. Для ознакомления и использования в качестве основы
 - _Связать с разделом_: связка модуля с конкретным разделом (данными из меню `Разделы`)
