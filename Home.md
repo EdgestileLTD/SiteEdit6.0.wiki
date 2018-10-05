@@ -74,7 +74,7 @@
 
 Компонентами раздела `Структура` являются шаблоны и модули.
 
-![](https://downloader.disk.yandex.ru/preview/ae8b19795ed569553e5f437536ae3fbb5d4b7a4e519e59eb85c9044c4a623ee3/5b9939a9/xzQpX45O2WF8_Z1k5mvpFUlC6FMnC-Q3VCiYuMrUNEQ5eBnEBYASgc4NSiag6DlUgYHKUWYbSvZTMINboSGEbA%3D%3D?uid=0&filename=SE6_menu_structure.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_menu_structure.png)
 
 ## Подменю Редактор шаблона
 
@@ -494,7 +494,7 @@ _Пример_:
 
 Раздел по умолчанию свернут, открывается при нажатии на кнопку `Свернуть` (1) (редактор шаблона):
 
-![](https://downloader.disk.yandex.ru/preview/a8cd868158e9b6cb13f70b7c0cbd1950da6392343d7038b8bca898f9ce3029f5/5b9674d2/xzQpX45O2WF8_Z1k5mvpFZp9Fsf2OG2Xo0mDlJNafCMaXr3djD5f1SLzmZjppcFpl3iQU_Smy_VKIh7j-nxtew%3D%3D?uid=0&filename=SE6_module_editor_open.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1360x669)
+![](http://cms.siteedit.ru/wiki/img/SE6_module_editor_open.png)
 
 Данный раздел отвечает за создание модулей для сайта.
 
@@ -1697,13 +1697,13 @@ _Методы_:
 
 Далее в меню `Страницы` нажимаем кнопку `Добавить` заполняем поля `Заголовок` и `Псевдоним` (последний должен состоять из латинских символов и чисел). Далее попадаем в меню редактора страницы, назначение шаблона происходит в поле `Шаблон`.
 
-![](https://downloader.disk.yandex.ru/preview/51e13620022e36b291e9e3a77d624fe67c8a3625616d6c1d03dd1791b1c26b9a/5b993e01/xzQpX45O2WF8_Z1k5mvpFc5Z_qBz-6TIrpOfvYD8Wtn5WA9gmv-h8rWOvOB5sTTNrA1RdhkVgzD03iE7ojanrw%3D%3D?uid=0&filename=SE6_add_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_add_page.png)
 
-![](https://downloader.disk.yandex.ru/preview/fb50f410bad2d06b0b454d1f6f9f4495925f4239da04d58fdc1c406d5e865e7b/5b993e5d/xzQpX45O2WF8_Z1k5mvpFbzSqNuWT933ddhHlga8jVYfuYLPL6QDxArEyRMpmqRCPX8DuPQGHayi2DGcbq_pUQ%3D%3D?uid=0&filename=SE6_edit_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_edit_page.png)
 
 Далее приступаем к созданию модуля. Нажимаем на кнопку добавить модуль (в меню `Структура`), заполняем `Псевдоним модуля` (латинские, более 3 символов). Нажимаем `Добавить`.
 
-![](https://downloader.disk.yandex.ru/preview/5c2e72420148109199be5e8bccd174b39eb11f5bf0a28fb1fe9e4eca925fc1b6/5b993e8f/xzQpX45O2WF8_Z1k5mvpFdbzzTVGuE93ge0veKpBO9sDtOGbwjpuF4BsQjlhhgahDpV6uYY_ZShJtkVHfFf09A%3D%3D?uid=0&filename=SE6_creating_module.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_creating_module.png)
 
 После этого создаем верстку модуля:
 
@@ -1792,7 +1792,7 @@ $("#form").on('submit', function(e){
 
 [**Содержание**](#Содержание)
 
-![](https://downloader.disk.yandex.ru/preview/160efb4f7184276426e88bb1a2c2e835574fd8a133e1d6a215f52f29acdf8ace/5b968bdc/xzQpX45O2WF8_Z1k5mvpFdX512rUslPxBDS9tEgrJEXCjPwYp84eQvCUgUxtfAK0tTxtG5EmMyUy3Ji4wbL4ew%3D%3D?uid=0&filename=SE6_resources.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_resources.png)
 
 Меню `Ресурсы` является аналгогом проводника по директориям сайта. Во вкладке `Действия` (1) он позволяет (2):
 
@@ -1800,11 +1800,11 @@ $("#form").on('submit', function(e){
 - _создавать директории_
 - _создавать файлы_
 
-![](https://downloader.disk.yandex.ru/preview/c04cb855560158f4d5ed87eaa3180a7b6b2763cc73fac8fd639b92d68cf24d98/5b967b48/xzQpX45O2WF8_Z1k5mvpFZUsY_1xEi_7gjFDGoYX51cyTBZczIdo2qXCI_xyDKqXbN2SjAltCpGbUvYRYZzHFg%3D%3D?uid=0&filename=SE6_resources_actions.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1360x669)
+![](http://cms.siteedit.ru/wiki/img/SE6_resources_actions.png)
 
 Все текстовые файлы сайта можно редактировать, при двойном клике по файлу в данном разделе меню.
 
-![](https://downloader.disk.yandex.ru/preview/45c446fb279e85cb99cd122c850dc61385d89c28a6e1150183a97c482dba7017/5b967c68/xzQpX45O2WF8_Z1k5mvpFS4hKuonk19CBebbdHudkaJKFdi4Bq7CAobw85xKMvZyZ3hI1vKGTvym6TdFyHljAw%3D%3D?uid=0&filename=SE6_resources_edit.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1360x669)
+![](http://cms.siteedit.ru/wiki/img/SE6_resources_edit.png)
 
 Вставка ссылки на файл в шаблоне страницы осуществляется через следующиий синтаксис `<script type="text/javascript" src="js/jquery.tm-pb-simple-slider.js"></script>`. Или в [следующем порядке](https://docviewer.yandex.ru/view/34149234/htmlimage?id=fefr-72hxtt6rbankr2osdqcq17aocrww3impm84xu6t8iuylrgp2cq1x1nw6zvng4kkqx84dsvyi4pjtt1912myran0nre5wcls2ijp&name=image-Y7dXtPn0eYsj08xp5w.gif&dsid=dfb5ae6514528f1718818abb159268db): `Структура` > `Действия` > `Вставить файл`.
 
@@ -1812,7 +1812,7 @@ $("#form").on('submit', function(e){
 
 [**Содержание**](#Содержание)
 
-![](https://downloader.disk.yandex.ru/preview/74ec1ac52a12de4e82fa1ae55772fb9970d1aa5388e3601ca6271456f54bd2d1/5b968352/xzQpX45O2WF8_Z1k5mvpFc7Rap8iGMKCBKKBBara5hLFPfQpiae07Ptcfj6-yx8MRSAUseYzJci_x7s_t5BjCw%3D%3D?uid=0&filename=SE6_pages.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1360x669)
+![](http://cms.siteedit.ru/wiki/img/SE6_pages.png)
 
 В меню страницы расположена информация по страницам сайта и редактор навигации.
 
@@ -1837,23 +1837,23 @@ $("#form").on('submit', function(e){
     - _Ключевые слова_
     - _META-описание_
 
-![](https://downloader.disk.yandex.ru/preview/988a3e190d3edb20183fdf2196f7058f2f24afbf824780c3702b51f671173230/5b968588/xzQpX45O2WF8_Z1k5mvpFWT2X59URR95H_HwSq4R-XGGrstM4HeLW7v1eANNyLnQi2OAlh7ummGhm4fjIVIx_A%3D%3D?uid=0&filename=SE6_pages_edit.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1360x669)
+![](http://cms.siteedit.ru/wiki/img/SE6_pages_edit.png)
 
-![](https://downloader.disk.yandex.ru/preview/da235f901c6f669f2c0382e67565c41129d449c0025fc3dcee0762a0e58b1d97/5b96897f/xzQpX45O2WF8_Z1k5mvpFbzvoLScXbJlib3Twy8yv2m4WcEqotDsPwO1p4nMjtfkouayN_g8dIUfLSNryB240Q%3D%3D?uid=0&filename=SE6_pages_edit_seo.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_pages_edit_seo.png)
 
 Так же здесь редактируется **навигация** по сайту во вкладке `Навигация` (1). Поддерживается несколько меню на сайте, добавить дополнительные можно через кнопку `+ Меню` (2).
 
-![](https://downloader.disk.yandex.ru/preview/56e664fee09b7bcbdcf16e850744dec21c92102171e28fe24568c6b560bbbff5/5b968fe4/xzQpX45O2WF8_Z1k5mvpFTIYqh1CtQRxU48Kzs0z53j4jANjdef33xQOvT90UXZfg2SpWHGaAagu_gFcVRp65Q%3D%3D?uid=0&filename=SE6_pages_navigation.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_pages_navigation.png)
 
 
 # Меню Разделы
 
 [**Содержание**](#Содержание)
 
-![](https://downloader.disk.yandex.ru/preview/5299002dbe768b54cdb0cc0474860dd716bd02ec0717232f9d28f016bd13bf61/5b969738/xzQpX45O2WF8_Z1k5mvpFULC9ID3VDBAyZLwb0a3OaU0WFKzFW8K4aQ3dSKNhV_HuOFCcHVJ0nbKULhR0PeMRw%3D%3D?uid=0&filename=SE6_sections.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_sections.png)
 
 - **Управление разделами** и их записями на сайте осуществляется в меню `Разделы` (1)
-- **Список разделов** расположен в верхней части интерфейса (2). Редактирование раздела производится при нажатии на кнопку `Настройки` (4). ![](https://downloader.disk.yandex.ru/preview/b27a25c4916e0525a71a752ffd1bcf82bed15b9023b323c895cbdfb3a87550ab/5b96b31b/xzQpX45O2WF8_Z1k5mvpFSmBWspcmBZwr2nPGy2wS7VF6olQU3ISZUrVg3slp0jacC9NWfJwJwWzWguRwPhwmQ%3D%3D?uid=0&filename=SE6_sections_editor.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048) **Редактор раздела** имеет следующие поля:
+- **Список разделов** расположен в верхней части интерфейса (2). Редактирование раздела производится при нажатии на кнопку `Настройки` (4). ![](http://cms.siteedit.ru/wiki/img/SE6_sections_editor.png) **Редактор раздела** имеет следующие поля:
     - _Настройки_
         - _Псевдоним_
         - _Наименование_
@@ -1878,7 +1878,7 @@ $("#form").on('submit', function(e){
     - _Параметры_
         - _Размер картинки_
         - _Размер превью_
-- Разделы в свою очередь делятся на **категории**, управление которыми можно открыть нажав кнопку `Категории` (3). Их отображение также расположено слева от списка записей (5). ![](https://downloader.disk.yandex.ru/preview/30e91b09c361e3cdb2d578223c60055e2e570bacb5ec341bad6f50b22743e806/5b96b48e/xzQpX45O2WF8_Z1k5mvpFcnPpakQLh3ocxZp-kNXXVWPYP7B90xoQ457awLyRhVYCKM40NfuWZUQjiofdxbPNg%3D%3D?uid=0&filename=SE6_sections_editor_category.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048) **Редактор категории**, в свою очередь, имеет следующие поля:
+- Разделы в свою очередь делятся на **категории**, управление которыми можно открыть нажав кнопку `Категории` (3). Их отображение также расположено слева от списка записей (5). ![](http://cms.siteedit.ru/wiki/img/SE6_sections_editor_category.png) **Редактор категории**, в свою очередь, имеет следующие поля:
     - _Основная информация_
         - _Наименование_
         - _Родитель_
@@ -1891,7 +1891,7 @@ $("#form").on('submit', function(e){
         - _META-title_
         - _Ключевые слова_
         - _META-описание_
-- В таблице расположенны **записи** раздела с указанием категории (6). ![](https://downloader.disk.yandex.ru/preview/8d9bbe508b7346619a688945e84c617c0cc2d52d72192d08160c31d8730a4818/5b96b5cd/xzQpX45O2WF8_Z1k5mvpFaPN_xVfXczsPfDBJaYlT1N4nkuputQFvv49Bxn5B3ZYJMACb4Nbstfw9_LUZ3gJog%3D%3D?uid=0&filename=SE6_sections_editor_entry.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048) **Редактор записи** имеет следующие поля:
+- В таблице расположенны **записи** раздела с указанием категории (6). ![](http://cms.siteedit.ru/wiki/img/SE6_sections_editor_entry.png) **Редактор записи** имеет следующие поля:
     - _Содержание_
         - _Заголовок_
         - _Уникальный код_
@@ -1935,7 +1935,7 @@ class BannerBlock_Controller extends Controller
 
 Все изображения сайта сгрупированны в разделе `Изображения`. Здесь можно добавлять, удалять, переименовывать и группировать по дитекториям наши изображения.
 
-![](https://downloader.disk.yandex.ru/preview/3fb4db2c1d02f8a8ab0fa4eb5bbb68d6142ca3bb92cf9d70bf815eacb535a721/5b993f2f/xzQpX45O2WF8_Z1k5mvpFSJ29o8ZpGLI4OE_JbjboQrMB1Qkf9ilI4yglvmHM6K7o8atHPywqx4q55v-Wx92yQ%3D%3D?uid=0&filename=SE6_images.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_images.png)
 
 # Меню Заявки
 
@@ -1949,11 +1949,11 @@ TODO делать раздел Заявки
 
 В данном разделе хранится информация по пользователям. Существует две вкладки: `Контакты` - где хранится непосредственная инфомрация по пользователям и `Настройки` - где можно определять дополнительные параметры для контактов, эти параметры можно объединять в группы.
 
-![](https://downloader.disk.yandex.ru/preview/78bfb5e283275a4fac771deea35b98f20f4087bea6dcf460ea8fae2ef01b86b5/5b991d39/xzQpX45O2WF8_Z1k5mvpFflWaP07xDmpdogt-Ep92EhswBRiodARcloyV-b96wFoAyYZf5atDQdE1AbygHCrVA%3D%3D?uid=0&filename=SE6_users.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_users.png)
 
 Редактор контакта выглядит следующим образом:
 
-![](https://downloader.disk.yandex.ru/preview/f8de84365724463eb4d078de83526a21b3630165659f539c765e3137bd911c63/5b991f9e/xzQpX45O2WF8_Z1k5mvpFW99zZ3PsIBffyULFggq7EDxnmkhmvffEb-VSMNeFUO4kawla8FB5vmbPMuVMyzqzg%3D%3D?uid=0&filename=SE6_users_editor.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_users_editor.png)
 
 Существует две основные вкладки (1) `Контакт` - где содержится основная информация по пользователю, `Приглашенные` - где перечисляются пользователи, которых пригласил данный пользователь.
 
@@ -2025,19 +2025,19 @@ TODO делать раздел Редактор
 
 Настройка языка сайта осуществляется на вкладке `Настройки` (1) > `Настройки сайта` (2) > `Язык по умолчанию` (3)
 
-![](https://downloader.disk.yandex.ru/preview/36b557478bfec8f51c9dbefa214e00f92d45042518bd3d40db543f2bec271a80/5b97f158/xzQpX45O2WF8_Z1k5mvpFXKHqRnLyMyoEdA-fvbqnZbQAF8uQiQkGAbeb_HJGMswZwArqifQOQRZ3S6hH3zGZg%3D%3D?uid=0&filename=SE6_language.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+![](http://cms.siteedit.ru/wiki/img/SE6_language.png)
 
 Переключение языка происходит в селекторе (1). При необходимости добавить или удалить из списка язык: нажмите на значек шестеренки рядом с пунктом `Язык по умолчанию` (2)
 
-![](https://downloader.disk.yandex.ru/preview/833185b6e343e84367c064b83f02cda33fa6c60cd3a6fd5b4d5c4c22ed976df2/5b97f390/xzQpX45O2WF8_Z1k5mvpFUdakaurLZV8ja8kKgTrebSPQer9JitgFKVIsWAiVq213uiVuP-O1yP70ScHE3vgBA%3D%3D?uid=0&filename=SE6_language2.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+![](http://cms.siteedit.ru/wiki/img/SE6_language2.png)
 
 Далее попадаем в _список всех языков_. Для удаления языка выберите язык (3), появится кнопка удалить (2), нажмите на нее. Для добавления языка нажимаем `Добавить` (1)...
 
-![](https://downloader.disk.yandex.ru/preview/c47dc6429e30b15bb3027f6a958b83400881c5624eb5d0f82e897ecbc9368ff0/5b97f570/xzQpX45O2WF8_Z1k5mvpFeGwHzRNXndd4HwKRqsLZVYB1NOuVFShPJrdA0G8kmX-uFDDOZ1hMYnty7GvC_d-Ww%3D%3D?uid=0&filename=SE6_language3.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+![](http://cms.siteedit.ru/wiki/img/SE6_language3.png)
 
 ... при нажатии кнопки `Добавить` попадаем в меню _создания языка_
 
-![](https://downloader.disk.yandex.ru/preview/af0ed3ddd09a5f7ccd74e9f4c089caffabaf27d9633153ddf15256e8d79f53a6/5b97f75e/xzQpX45O2WF8_Z1k5mvpFUakHX6JASFtOiD9IFc6fNa8SC_73_FTdQiTuGMgC3JOa9hchraFGed9nro12HaRJA%3D%3D?uid=0&filename=SE6_language4.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+![](http://cms.siteedit.ru/wiki/img/SE6_language4.png)
 
 Далее в таблице приведены **коды языков**:
 
@@ -2055,11 +2055,11 @@ TODO делать раздел Редактор
 
 **Язык страницы** можно указать отдельно. Для этого пройдем в `Страницы` > выбираем страницу и двойным щелчком переходим в _редактор страницы_ > `Содержание` > `Язык страницы`
 
-![](https://downloader.disk.yandex.ru/preview/7dc3ea462de8e550be9d9571e5d68da07696fb1d86f06d7ac8bf0cba79a5d8a5/5b97ff3f/xzQpX45O2WF8_Z1k5mvpFScQ6FLtqbN12JUiHJGirRugO70Bs9eWgY0HPpclAgBUJYIZRgpy-b-TqChvsZl5Zg%3D%3D?uid=0&filename=SE6_language_page.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=1345x669)
+![](http://cms.siteedit.ru/wiki/img/SE6_language_page.png)
 
 Так же есть возможность и **язык интерфейса админки** указать отдельно, для этого достаточно указать язык в верхнем правом углу.
 
-![](https://downloader.disk.yandex.ru/preview/351157a8ea9aa23c2ced15581d488e229f91630e8b919bec7e87af4c9c0c50fd/5b992523/xzQpX45O2WF8_Z1k5mvpFS-pLXHWo6k7tpVoBGPjgJVYrkvyTANu14ShpuUREO6-c2VB497gXpUTE_Ooyizo7w%3D%3D?uid=0&filename=SE6_language5.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_language5.png)
 
 
 
