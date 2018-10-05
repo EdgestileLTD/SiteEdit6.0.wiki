@@ -64,7 +64,7 @@
 
 [**Содержание**](#Содержание)
 
-![](https://downloader.disk.yandex.ru/preview/ee98232f3e64a59fae2b155bd55227038ba7d2e2c2380807cd947c1b707192de/5bb26d71/xzQpX45O2WF8_Z1k5mvpFaf6LMAEW8Ug8WDWvE7d9Y_m6GB3VohQKtYmgMVuj4WIWI9ue72kfGVtCNFawRnm4A%3D%3D?uid=0&filename=SE6_architecture.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&tknv=v2&size=2048x2048)
+![](http://cms.siteedit.ru/wiki/img/SE6_architecture.png)
 
 # Меню Структура
 
