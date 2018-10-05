@@ -39,6 +39,10 @@
         - [trigger.module.php](#triggermodulephp)
         - [translite.module.php](#translitemodulephp)
         - [utf8.module.php](#utf8modulephp)
+        - [image.module.php](#imagemodulephp)
+        - [language.module.php](#languagemodulephp)
+        - [macros.module.php](#macrosmodulephp)
+        - [trigger.module.php](#triggermodulephp)
     - [Плагины](#Плагины)
         - [plugin_email.class.php](#plugin_emailclassphp)
         - [plugin_capcha.class.php](#plugin_capchaclassphp)
@@ -1170,6 +1174,8 @@ _Триггер_ - служит для связи определенных со�
 
 [**Содержание**](#Содержание)
 
+Отвечает за работу с записями, группами записей, разделами.
+
 _Имя класса_: `section`
 
 _Пример инициализации класса_: `$section = new section();`
@@ -1203,6 +1209,8 @@ _Методы_:
 ### auth.module.php
 
 [**Содержание**](#Содержание)
+
+Регистрация и авторизация пользователей.
 
 _Имя класса_: `auth`
 
@@ -1243,6 +1251,8 @@ _Методы_:
 
 [**Содержание**](#Содержание)
 
+События и уведомления.
+
 _Имя класса_: `Trigger`
 
 _Пример инициализации класса_: `$trigger = new Trigger();`
@@ -1274,6 +1284,8 @@ _Методы_:
 
 [**Содержание**](#Содержание)
 
+Работа с кодировками класса.
+
 _Методы_:
 
 | Имя метода            | Описание                                                        | Param                           | Return                                           |
@@ -1286,6 +1298,82 @@ _Методы_:
 | **utf8_substr_count** | *вне_класса* число символов в субстроке                         | $h, $n                          | count($dummy[0])                                 |
 | **is_utf8**           | *вне_класса* функция проверяет, является строка кодировкой UTF8 | $string                         | true                                             |
 | **autoencode**        | *вне_класса* автоконвертор текста в назаначенную кодировку      | $string, $encoding = 'utf-8'    | $string                                          |
+
+### image.module.php
+
+[**Содержание**](#Содержание)
+
+Работа с изображениями.
+
+_Методы_:
+
+| Имя метода              | Описание                                          | Param                                                                                                                                | Return                                              |
+| ----------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| **se_create_fileimage** | создание файла изображения                        | $source, $ext                                                                                                                        | $img                                                |
+| **se_set_image**        | задать изображение                                | $$width, $pathimage, $outname, $itemimage = 0                                                                                        | $filename                                           |
+| **se_set_image_prev**   | задать изображение для предпросмотра              | $thumbwdth, $width, $pathimage, $outname, $itemimage = 0                                                                             | $filename                                           |
+| **ImgCreate**           | создание изображения с пропорциональыми размерами | $thumbdest, $dest, $source, $ext, $wdth, $twdth                                                                                      | -                                                   |
+| **setTransparency**     | установить прозрачность                           | $new_image, $destWidth, $destHeight                                                                                                  | -                                                   |
+| **ThumbCreate**         | создать миниатюру                                 | $dest, $source, $res = 's', $size = 0, $x1 = 0, $y1 = 0, $w = 0, $h = 0, $quality = 75                                               | -                                                   |
+| **SiteScreenshot**      | скриншот с сайта                                  | $url, $resolution = '1024x768', $size = '100', $format = 'png'                                                                       | $ScreenshotDirectory . $Filename                    |
+| **drawWatermark**       | создание водяного знака                           | $image, $watermark, $padding = 0, $opacity = 1                                                                                       | true                                                |
+| **se_getDImage**        | получить изображение или заглушку                 | $img, $size = 200, $res = 's', $water = '', $color = 0x0000FF, $pos = 'center', $defimage = '', $waterquality = 50, $mode = 'create' | '/apps' . CACHE_FOLDER . $path . $dest or $defimage |
+
+### language.module.php
+
+[**Содержание**](#Содержание)
+
+Перевод текстов.
+
+_Методы_:
+
+| Имя метода | Описание | Param                 | Return       |
+| ---------- | -------- | --------------------- | ------------ |
+| **ml**     | перевод  | $text, $s = '', $name | $translation |
+
+
+### macros.module.php
+
+[**Содержание**](#Содержание)
+
+Обработчик макро-команд и макро-переменных.
+
+_Имя класса_: `Macros`
+
+_Пример инициализации класса_: `$macros = new Macros($args);`
+
+_Методы_:
+
+| Имя метода        | Описание  | Param           | Return         |
+| ----------------- | --------- | --------------- | -------------- |
+| **\__construct**  | _public_  | $vars = array() | -              |
+| **exec**          | _public_  | $text           | $text          |
+| **getUserById**   | _public_  | $id             | $u->fetchOne() |
+| **getMonth**      | _public_  | $m              | $month[$m - 1] |
+| **parseSystem**   | _private_ | $text           | $text          |
+| **parseSettings** | _private_ | $text           | $text          |
+| **parseUser**     | _private_ | $text           | $text          |
+| **parseCurrency** | _private_ | $text           | $text          |
+
+### trigger.module.php
+
+[**Содержание**](#Содержание)
+
+События уведомлений.
+
+_Имя класса_: `Trigger`
+
+_Пример инициализации класса_: `$triggers = (new Trigger())->fetch();`
+
+_Методы_:
+
+| Имя метода       | Описание        | Param                    | Return                |
+| ---------------- | --------------- | ------------------------ | --------------------- |
+| **\__construct** | _public_        | -                        | -                     |
+| **run**          | _public_        | $event, $args = array()  | bool                  |
+| **getInstance**  | _public static_ | -                        | self::$instance       |
+| **getNotices**   | _public_        | $event                   | $t->getList() (array) |
+| **notify**       | _public_        | $notice, $args = array() | $result               |
 
 ## Плагины
 
