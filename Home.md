@@ -1806,7 +1806,9 @@ $("#form").on('submit', function(e){
 
 ![](http://cms.siteedit.ru/wiki/img/SE6_resources_edit.png)
 
-Вставка ссылки на файл в шаблоне страницы осуществляется через следующиий синтаксис `<script type="text/javascript" src="js/jquery.tm-pb-simple-slider.js"></script>`. Или в [следующем порядке](https://docviewer.yandex.ru/view/34149234/htmlimage?id=fefr-72hxtt6rbankr2osdqcq17aocrww3impm84xu6t8iuylrgp2cq1x1nw6zvng4kkqx84dsvyi4pjtt1912myran0nre5wcls2ijp&name=image-Y7dXtPn0eYsj08xp5w.gif&dsid=dfb5ae6514528f1718818abb159268db): `Структура` > `Действия` > `Вставить файл`.
+Вставка ссылки на файл в шаблоне страницы осуществляется через следующиий синтаксис `<script type="text/javascript" src="js/jquery.tm-pb-simple-slider.js"></script>`. Или в следующем порядке - `Структура` > `Действия` > `Вставить файл`:
+
+![](http://cms.siteedit.ru/wiki/img/SE6_inserting_file.gif)
 
 # Меню Страницы
 
