@@ -58,6 +58,7 @@
 - [Меню Пользователи](#Меню-Пользователи)
 - [Меню Редактор](#Меню-Редактор)
 - [Меню Настройки](#Меню-Настройки)
+    - [Макропеременные](#Макропеременные)
 - [Мультиязычность](#Мультиязычность)
 
 # Архитектура
@@ -412,8 +413,8 @@ _Пример_:
 
 | Переменная      | Тип    | Описание                  |
 | --------------- | ------ | ------------------------- |
-| **visible**     | bool   | оторажение                |
-| **args**        | array  | агрументы                 |
+| **visible**     | bool   | отображение               |
+| **args**        | array  | аргументы                 |
 | **title**       | string | заголовок раздела         |
 | **groups**      | array  | группы                    |
 | **valuesCount** | int    | количество записей        |
@@ -483,7 +484,7 @@ _Пример_:
 | **max**                  | возвращает наибольшее значение последовательности или набора значений                                           | `{{ max(1, 3, 2) }}`                                                                                            |
 | **min**                  | возвращает наименьшее значение последовательности или набора значений                                           | `{{ min(1, 3, 2) }}`                                                                                            |
 | **parent**               | Когда шаблон использует наследование, можно отобразить содержимое родительского блока при переопределении блока | `{{ parent() }}`                                                                                                |
-| **random**               | возвращает случайное значениеч от передаваемого параметра                                                       | `{{ random(['apple', 'orange', 'citrus']) }} {# вернет 'orange' #}`                                             |
+| **random**               | возвращает случайное значение от передаваемого параметра                                                       | `{{ random(['apple', 'orange', 'citrus']) }} {# вернет 'orange' #}`                                             |
 | **range**                | Возвращает список, содержащий арифметическую прогрессию целых чисел                                             | `{% for i in range(0, 3) %}`                                                                                    |
 | **source**               | возвращает содержимое шаблона без его изменений                                                                 | `{{ source('template.html') }}`, `{{ source(some_var) }}`                                                       |
 | **template_from_string** | template_from_string загружает шаблон из строки                                                                 | `{{ include(template_from_string("Hello {{ name }}")) }}`, `{{ include(template_from_string(page.template)) }}` |
@@ -543,9 +544,9 @@ _Пример_:
 
       - `[0]` {массив} запись 1
 
-        - _id_ {числовое} индетефикатор группы
-        - _idSection_ {числовое} индетефикатор раздела
-        - _idParent_ {числовое} индетефикатор родителя
+        - _id_ {числовое} идентификатор группы
+        - _idSection_ {числовое} идентификатор раздела
+        - _idParent_ {числовое} идентификатор родителя
         - _name_ {строка} имя
         - _code_ {строка} код
         - _note_ {строка} текст записи (или описание)
@@ -560,7 +561,7 @@ _Пример_:
 
       - `[1]` {массив} запись 2 ...
 
-  - _valuesCount_ {числовое} количество записе
+  - _valuesCount_ {числовое} количество записей
 
   - _values_ {массив} значения
 
@@ -569,9 +570,9 @@ _Пример_:
 
       - `[0]` {массив} запись 1
 
-        - _id_ {числовое} индетефикатор записи
-        - _idParent_ {числовое} индетефикатор родителя
-        - _idSection_ {числовое} индетефикатор раздела
+        - _id_ {числовое} идентификатор записи
+        - _idParent_ {числовое} идентификатор родителя
+        - _idSection_ {числовое} идентификатор раздела
         - _name_ {строка} имя
         - _code_ {строка} код
         - _url_ {строка} адрес
@@ -589,11 +590,11 @@ _Пример_:
         - _image_ {строка} главное изображение товара
         - _groups_ {массив} категории записи
 
-          - `[0]` {числовое} индетефикатор группы
+          - `[0]` {числовое} идентификатор группы
 
         - _rating_ {числовое} рейтинг записи
 
-        - _commentsCount_ {числовое} количество коментариев
+        - _commentsCount_ {числовое} количество комментариев
 
         - _imagePrev_ {строка} адрес предпоказ-изображения записи
 
@@ -618,26 +619,26 @@ _Пример_:
 
 - _gvalues_ {массив} записи принадлежащие группам
 
-  - `[3]` {массив} индетефикатор группы
+  - `[3]` {массив} идентификатор группы
 
     - _items_ {массив} записи
 
       - `[0]` {массив} запись
 
-        - _id_ {числовое} индетефикатор записи
-        - _idParent_ {числовое} индетефикатор родителя
-        - _idSection_ {числовое} индетефикатор раздела
+        - _id_ {числовое} идентификатор записи
+        - _idParent_ {числовое} идентификатор родителя
+        - _idSection_ {числовое} идентификатор раздела
         - ... аналогично _part.values.items_ в данном списке
 
 - _thisgroups_ {массив} список подгрупп выбранной группы
 
   - _items_ {массив} массив данных групп
 
-    - `[3]` {массив} индетефикатор группы
+    - `[3]` {массив} идентификатор группы
 
-      - _id_ {числовое} индетефикатор группы
-      - _idSection_ {числовое} индетефикатор раздела
-      - _idParent_ {числовое} индетефикатор родителя
+      - _id_ {числовое} идентификатор группы
+      - _idSection_ {числовое} идентификатор раздела
+      - _idParent_ {числовое} идентификатор родителя
       - _name_ {строка} имя
       - _code_ {строка} код
       - _note_ {строка} текст записи (или описание)
@@ -650,7 +651,7 @@ _Пример_:
       - _createdAt_ {строка} дата создания
       - _url_ {строка} адрес изображения в URL
 
-- _groupId_ {числовое} индетефикатор группы
+- _groupId_ {числовое} идентификатор группы
 
 _Примеры вывода переменных part_:
 
@@ -676,7 +677,7 @@ _Примеры вывода переменных part_:
 
 [**Содержание**](#Содержание)
 
-Содержит динамические URL к методу `handler` текущего модуля. Используется для ассинхронных запросов из _JavaScript_.
+Содержит динамические URL к методу `handler` текущего модуля. Используется для асинхронных запросов из _JavaScript_.
 
 Метод `handler` создается в _Контроллере_ модуля. Данный метод позволяет **в любой момент** обратиться к _Контроллеру_ из _JavaScript_.
 
@@ -849,9 +850,9 @@ _Примеры_:
 
 [**Содержание**](#Содержание)
 
-Контрполлер имеет следующие свойства:
+Контроллер имеет следующие свойства:
 
-- _$app_ {массив} все аргументы приложения. Значения аргументов раскрыты в разделе [Меню Строктура/Подменю Раздел шаблона/Переменные](#Переменные)
+- _$app_ {массив} все аргументы приложения. Значения аргументов раскрыты в разделе [Меню Структура/Подменю Раздел шаблона/Переменные](#Переменные)
 - _$Alias_ {строка} псевдоним модуля
 - _$sectionAlias_ {строка} псевдоним раздела
 - _$vars_ {массив}
@@ -869,7 +870,7 @@ _Примеры_:
 [**Содержание**](#Содержание)
 
 - _setVars_ перезаписывает или дополняет переменную
-- _Handler_ происходиит обращение к методу _Handler_, содержимое которого задается произвольно
+- _Handler_ происходит обращение к методу _Handler_, содержимое которого задается произвольно
 - _Main_ обрабатывает список записей -> устанавливает _$vars_, _$part_
 - _Item_ обрабатывает запись или группу раздела -> возвращает _$vars_, _$part_
 
@@ -979,7 +980,7 @@ class BannerBlock_Controller extends Controller
 
 [**Содержание**](#Содержание)
 
-| Метод БД               <br> Параметры на входе                                       / выходе | Описане                                                                                                                                                                          |
+| Метод БД               <br> Параметры на входе                                       / выходе   | Описание                                                                                                                                                                         |
 | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **initConnection**     <br> $connection                                              / -        | подключение к DB передается массив: DBSerial, DBPassword, ProjectKey, HostName, DBName, DBUserName, DBPassword. <br> _Пример:_ `DB::initConnection($connection);`                |
 | **setErrorMode**       <br> $errorMode                                               / -        | включает вывод ошибок. <br>_Пример:_ `DB::setErrorMode(\PDO::ERRMODE_SILENT);` _или_ `DB::setErrorMode(\PDO::ERRMODE_EXCEPTION);`                                                |
@@ -1011,18 +1012,18 @@ class BannerBlock_Controller extends Controller
 | **orderBy**            <br> $field = null, $desc = false                             / -        | сортировать по ... (`$desc = false` от меньшего, `$desc = ture` от большего). <br>_Пример:_ `$u->orderBy('p.id');`                                                               |
 | **addOrderBy**         <br> $field, $desc = false                                    / -        | сортировать по нескольким полям ... <br>_Пример:_ `$u->addOrderBy('su.sort'); // пишется после orderBy`                                                                          |
 | **getListCount**       <br> -                                                        / num      | получить количество записей. <br>_Пример:_ `$count = $u->getListCount();`                                                                                                        |
-| **getListAggregation** <br> $statement                                               / array    | возвращает масивзапрошенных параметров + всего элементов (int/float). <br>_Пример:_ `$aggregations = $u->getListAggregation($query, $settingsFetch, $this->currData, $colCurr);` |
+| **getListAggregation** <br> $statement                                               / array    | возвращает массив запрошенных параметров + всего элементов (int/float). <br>_Пример:_ `$aggregations = $u->getListAggregation($query, $settingsFetch, $this->currData, $colCurr);` |
 | **getList**            <br> $limit = null, $offset = null                            / array    | получить массив записей. <br>_Пример:_ `$result = $u->getList();`                                                                                                                |
 | **getInfo** или find   <br> $id (ид)                                                 / array    | получить информацию записи по id. <br>_Пример:_ `$contact = $u->getInfo($id);`                                                                                                   |
 | **setLimit**           <br> $limit (лимит), $offset                                  / -        | устанавливает лимит выдачи. <br>_Пример:_ `DB::setLimit($limit, $offset);`                                                                                                       |
 | **where**              <br> $where, $values = null                                   / obj      | условие отбора. <br>_Пример:_ `$u->where('sdl.id_price = ?', $id);` _или_ `$u->where('picture IN (?)', $imagesStr); // для диапазона`                                            |
 | **andWhere**           <br> $where, $values = null                                   / obj      | дополнительное условие отбора. <br>_Пример:_ `$u->andWhere("id_folder = ?", $idFolder); // используется после where`                                                             |
 | **findList**           <br> $findText                                                / obj      | получить информацию записи по списку id's. <br>_Пример:_ `$u->findList("id_delivery = {$idDelivery}")`                                                                           |
-| **fetchOne**           <br> -                                                        / array    | возращает массив полей записи из БД. <br>_Пример:_ `$result = $u->fetchOne();`                                                                                                   |
+| **fetchOne**           <br> -                                                        / array    | возвращает массив полей записи из БД. <br>_Пример:_ `$result = $u->fetchOne();`                                                                                                   |
 | **deleteList**         <br> -                                                        / -        | удаляет массив записей в БД. <br>_Пример:_ `$u->deleteList();`                                                                                                                   |
 | **getSql**             <br> -                                                        / str      | дебаг (вывод строки SQL-запроса). <br>_Пример:_ `$sql = $u->getSql()`                                                                                                            |
 | **setValuesFields**    <br> $values                                                  / -        | добавление или изменение значения полей в существующие записи БД. <br>_Пример:_ `$u->setValuesFields($data);`                                                                    |
-| **save**               <br> $isInsertId = false                                      / num      | сохраняет запись в БД, возращает id. <br>_Пример:_ `$idGroup = $u->save();`                                                                                                      |
+| **save**               <br> $isInsertId = false                                      / num      | сохраняет запись в БД, возвращает id. <br>_Пример:_ `$idGroup = $u->save();`                                                                                                      |
 
 _Примеры_ вызова методов DB:
 
@@ -1041,7 +1042,7 @@ DB::saveManyToMany($id, $this->input["discounts"], array("table" => "shop_discou
 
 ```php
 $u = new DB('shop_price', 'sp');  // подключаемся к таблице shop_price и присваиваем псевдоним sp
-$u->select('COUNT(*) `count`');   // отобрать данные из строкчек
+$u->select('COUNT(*) `count`');   // отобрать данные из строчки
 $result = $u->getList();          // получить данные
 ```
 
@@ -1119,7 +1120,7 @@ DB::query("
 | ---------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **app_regions**                          | таблица регионов                                                                          | id, name, id_city, url, updated_at, created_at                                                                                                                                                                                                                  |
 | **app_image**                            | изображения                                                                               | id, id_folder, name, title, alt, updated_at, created_at                                                                                                                                                                                                         |
-| **app_image_folder**                     | папоки для файлов изображениями                                                           | id, name, updated_at, created_at                                                                                                                                                                                                                                |
+| **app_image_folder**                     | директории для файлов изображениями                                                           | id, name, updated_at, created_at                                                                                                                                                                                                                                |
 | **app_language**                         | язык сайта                                                                                | id, code, title, updated_at, created_at                                                                                                                                                                                                                         |
 | **app_nav**                              | навигация по сайту (названия)                                                             | id, id_app, name, code, updated_at, created_at                                                                                                                                                                                                                  |
 | **app_nav_url**                          | навигация по сайту                                                                        | id, id_nav, id_url, id_parent, name, sort, is_active, updated_at, created_at                                                                                                                                                                                    |
@@ -1128,7 +1129,7 @@ DB::query("
 | **app_permission**                       | права                                                                                     | id, name, level, description, sort, updated_at, created_at                                                                                                                                                                                                      |
 | **app_section**                          | разделы                                                                                   | id, id_app, id_parent, id_page, alias, description, typename, name, text, parametrs, translate, visible, seo_enable, sort, updated_at, created_at                                                                                                               |
 | **app_section_collection**               | список записей раздала                                                                    | id, id_parent, id_section, id_lang, name, code, url, note, is_date_public, date_public, page_title, meta_title, meta_keywords, meta_description, visible, sort, visits, updated_at, created_at                                                                  |
-| **app_section_collection_comments**      | коментарии записей раздела                                                                | id, id_collection, name, email, commentary, response, date, mark, showing, is_active, updated_at, created_at                                                                                                                                                    |
+| **app_section_collection_comments**      | комментарии записей раздела                                                                | id, id_collection, name, email, commentary, response, date, mark, showing, is_active, updated_at, created_at                                                                                                                                                    |
 | **app_section_collection_files**         | ссылки на файлы записей раздела                                                           | id, id_collection, id_owner, file, name, description, icon, sort, updated_at, created_at                                                                                                                                                                        |
 | **app_section_collection_gcontacts**     | гео-контакты записей раздела                                                              | id, id_collection, id_gcontact, updated_at, created_at                                                                                                                                                                                                          |
 | **app_section_collection_group**         | группы записей раздела                                                                    | id, id_collection, id_group, updated_at, created_at                                                                                                                                                                                                             |
@@ -1154,7 +1155,7 @@ DB::query("
 | **se_permission_role**                   | роли                                                                                      | id, name, description, updated_at, created_at                                                                                                                                                                                                                   |
 | **se_permission_role_user**              | роли пользователей                                                                        | id, id_role, id_user, updated_at, created_at                                                                                                                                                                                                                    |
 | **se_settings**                          | настройки                                                                                 | version, db_version                                                                                                                                                                                                                                             |
-| **se_trigger**                           | список тригеров                                                                           | id, code, name, updated_at, created_at                                                                                                                                                                                                                          |
+| **se_trigger**                           | список триггеров                                                                           | id, code, name, updated_at, created_at                                                                                                                                                                                                                          |
 | **se_user**                              | пользователи                                                                              | id, id_affiliate, username, password, tmppassw, is_active, is_super_admin, is_manager, last_login, person_name, sex, birth_date, email, email_confirm, phone, phone_confirm, country, time_last_send, send_try, ip, dbl_auth, ga_secret, updated_at, created_at |
 | **se_user_collection**                   | связи пользователя с записью раздела (например владелец записи)                           | id, id_user, id_collection, updated_at, created_at                                                                                                                                                                                                              |
 | **se_user_file**                         | файлы пользователей                                                                       | id, id_user, id_file, updated_at, created_at                                                                                                                                                                                                                    |
@@ -1297,7 +1298,7 @@ _Методы_:
 | **utf8_strpos**       | *вне_класса* аналог strops для UTF8                             | $haystack, $needle, $offset = 0 | $r (количество с поправкой на смещение)          |
 | **utf8_substr_count** | *вне_класса* число символов в субстроке                         | $h, $n                          | count($dummy[0])                                 |
 | **is_utf8**           | *вне_класса* функция проверяет, является строка кодировкой UTF8 | $string                         | true                                             |
-| **autoencode**        | *вне_класса* автоконвертор текста в назаначенную кодировку      | $string, $encoding = 'utf-8'    | $string                                          |
+| **autoencode**        | *вне_класса* автоконвертер текста в назначенную кодировку      | $string, $encoding = 'utf-8'    | $string                                          |
 
 ### image.module.php
 
@@ -1307,17 +1308,17 @@ _Методы_:
 
 _Методы_:
 
-| Имя метода              | Описание                                          | Param                                                                                                                                | Return                                              |
-| ----------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
-| **se_create_fileimage** | создание файла изображения                        | $source, $ext                                                                                                                        | $img                                                |
-| **se_set_image**        | задать изображение                                | $$width, $pathimage, $outname, $itemimage = 0                                                                                        | $filename                                           |
-| **se_set_image_prev**   | задать изображение для предпросмотра              | $thumbwdth, $width, $pathimage, $outname, $itemimage = 0                                                                             | $filename                                           |
-| **ImgCreate**           | создание изображения с пропорциональыми размерами | $thumbdest, $dest, $source, $ext, $wdth, $twdth                                                                                      | -                                                   |
-| **setTransparency**     | установить прозрачность                           | $new_image, $destWidth, $destHeight                                                                                                  | -                                                   |
-| **ThumbCreate**         | создать миниатюру                                 | $dest, $source, $res = 's', $size = 0, $x1 = 0, $y1 = 0, $w = 0, $h = 0, $quality = 75                                               | -                                                   |
-| **SiteScreenshot**      | скриншот с сайта                                  | $url, $resolution = '1024x768', $size = '100', $format = 'png'                                                                       | $ScreenshotDirectory . $Filename                    |
-| **drawWatermark**       | создание водяного знака                           | $image, $watermark, $padding = 0, $opacity = 1                                                                                       | true                                                |
-| **se_getDImage**        | получить изображение или заглушку                 | $img, $size = 200, $res = 's', $water = '', $color = 0x0000FF, $pos = 'center', $defimage = '', $waterquality = 50, $mode = 'create' | '/apps' . CACHE_FOLDER . $path . $dest or $defimage |
+| Имя метода              | Описание                                           | Param                                                                                                                                | Return                                              |
+| ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| **se_create_fileimage** | создание файла изображения                         | $source, $ext                                                                                                                        | $img                                                |
+| **se_set_image**        | задать изображение                                 | $$width, $pathimage, $outname, $itemimage = 0                                                                                        | $filename                                           |
+| **se_set_image_prev**   | задать изображение для предпросмотра               | $thumbwdth, $width, $pathimage, $outname, $itemimage = 0                                                                             | $filename                                           |
+| **ImgCreate**           | создание изображения с пропорциональными размерами | $thumbdest, $dest, $source, $ext, $wdth, $twdth                                                                                      | -                                                   |
+| **setTransparency**     | установить прозрачность                            | $new_image, $destWidth, $destHeight                                                                                                  | -                                                   |
+| **ThumbCreate**         | создать миниатюру                                  | $dest, $source, $res = 's', $size = 0, $x1 = 0, $y1 = 0, $w = 0, $h = 0, $quality = 75                                               | -                                                   |
+| **SiteScreenshot**      | скриншот с сайта                                   | $url, $resolution = '1024x768', $size = '100', $format = 'png'                                                                       | $ScreenshotDirectory . $Filename                    |
+| **drawWatermark**       | создание водяного знака                            | $image, $watermark, $padding = 0, $opacity = 1                                                                                       | true                                                |
+| **se_getDImage**        | получить изображение или заглушку                  | $img, $size = 200, $res = 's', $water = '', $color = 0x0000FF, $pos = 'center', $defimage = '', $waterquality = 50, $mode = 'create' | '/apps' . CACHE_FOLDER . $path . $dest or $defimage |
 
 ### language.module.php
 
@@ -1439,7 +1440,7 @@ _Методы_:
 
 [**Содержание**](#Содержание)
 
-Обеспечение работы каптчи.
+Обеспечение работы капчи.
 
 _Имя класса_: `plugin_capcha`
 
@@ -1471,7 +1472,7 @@ _Методы_:
 | -------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | **create_fileimage** | _private_ функция, которая сливает два исходных изображения в одно            | $source                                                                                                                     | array($img, $ext)                                                              |
 | **joinimage**        | _private_ создание нового изображения                                         | $main_img_obj, $ext, $watermark_img_obj, $alpha_level = 100, $pos = 'bottom-right'                                          | $return_img                                                                    |
-| **jointext**         | _private_ Слиsяние штампа с фотографией                                       | $main_img_obj, $watermark_text, $color = 0x0000FF, $alpha_level = 100, $pos = 'bottom-right'                                | $main_img_obj                                                                  |
+| **jointext**         | _private_ Слияние штампа с фотографией                                        | $main_img_obj, $watermark_text, $color = 0x0000FF, $alpha_level = 100, $pos = 'bottom-right'                                | $main_img_obj                                                                  |
 | **_get_ave_color**   | _private_ функция для "усреднения" цветов изображений                         | $color_a, $color_b, $alpha_level                                                                                            | round( ( ( $color_a * ( 1 - $alpha_level ) ) + ( $color_b * $alpha_level ) ) ) |
 | **_get_image_color** | _private_ функция, которая находит ближайшие RGB-цвета для нового изображения | $im, $r, $g, $b                                                                                                             | imagecolorclosest($im, $r, $g, $b)                                             |
 | **setTransparency**  | _private_ установить прозрачность                                             | $new_image                                                                                                                  | -                                                                              |
@@ -1794,7 +1795,7 @@ $("#form").on('submit', function(e){
 
 ![](http://cms.siteedit.ru/wiki/img/SE6_resources.png)
 
-Меню `Ресурсы` является аналгогом проводника по директориям сайта. Во вкладке `Действия` (1) он позволяет (2):
+Меню `Ресурсы` является аналогом проводника по директориям сайта. Во вкладке `Действия` (1) он позволяет (2):
 
 - _загружать файлы_ поддерживается групповая (но не древовидная) загрузка файлов
 - _создавать директории_
@@ -1806,7 +1807,7 @@ $("#form").on('submit', function(e){
 
 ![](http://cms.siteedit.ru/wiki/img/SE6_resources_edit.png)
 
-Вставка ссылки на файл в шаблоне страницы осуществляется через следующиий синтаксис `<script type="text/javascript" src="js/jquery.tm-pb-simple-slider.js"></script>`. Или в [следующем порядке](http://cms.siteedit.ru/wiki/img/SE6_inserting_file.gif): `Структура` > `Действия` > `Вставить файл`:
+Вставка ссылки на файл в шаблоне страницы осуществляется через следующий синтаксис `<script type="text/javascript" src="js/jquery.tm-pb-simple-slider.js"></script>`. Или в [следующем порядке](http://cms.siteedit.ru/wiki/img/SE6_inserting_file.gif): `Структура` > `Действия` > `Вставить файл`:
 
 # Меню Страницы
 
@@ -1891,7 +1892,7 @@ $("#form").on('submit', function(e){
         - _META-title_
         - _Ключевые слова_
         - _META-описание_
-- В таблице расположенны **записи** раздела с указанием категории (6). ![](http://cms.siteedit.ru/wiki/img/SE6_sections_editor_entry.png) **Редактор записи** имеет следующие поля:
+- В таблице расположены **записи** раздела с указанием категории (6). ![](http://cms.siteedit.ru/wiki/img/SE6_sections_editor_entry.png) **Редактор записи** имеет следующие поля:
     - _Содержание_
         - _Заголовок_
         - _Уникальный код_
@@ -1909,7 +1910,7 @@ $("#form").on('submit', function(e){
         - _Ключевые слова_
         - _META-описание_
 
-Вставка ссылки на разделы в контроллере модуля осуществляется через следующиий синтаксис: `this->sectionAlias = 'home';`, где `home` имя раздела. Напомню, что [вставка модуля в шаблон страницы](#Модули) осуществляется через синтаксис `{{ module('banner_block.main')}}`, где `banner_block.main` имя модуля.
+Вставка ссылки на разделы в контроллере модуля осуществляется через следующий синтаксис: `this->sectionAlias = 'home';`, где `home` имя раздела. Напомню, что [вставка модуля в шаблон страницы](#Модули) осуществляется через синтаксис `{{ module('banner_block.main')}}`, где `banner_block.main` имя модуля.
 
 ```php
 class BannerBlock_Controller extends Controller
@@ -1933,7 +1934,7 @@ class BannerBlock_Controller extends Controller
 
 [**Содержание**](#Содержание)
 
-Все изображения сайта сгрупированны в разделе `Изображения`. Здесь можно добавлять, удалять, переименовывать и группировать по дитекториям наши изображения.
+Все изображения сайта сгруппированы в разделе `Изображения`. Здесь можно добавлять, удалять, переименовывать и группировать по директориям наши изображения.
 
 ![](http://cms.siteedit.ru/wiki/img/SE6_images.png)
 
@@ -1947,7 +1948,7 @@ TODO делать раздел Заявки
 
 [**Содержание**](#Содержание)
 
-В данном разделе хранится информация по пользователям. Существует две вкладки: `Контакты` - где хранится непосредственная инфомрация по пользователям и `Настройки` - где можно определять дополнительные параметры для контактов, эти параметры можно объединять в группы.
+В данном разделе хранится информация по пользователям. Существует две вкладки: `Контакты` - где хранится непосредственная информация по пользователям и `Настройки` - где можно определять дополнительные параметры для контактов, эти параметры можно объединять в группы.
 
 ![](http://cms.siteedit.ru/wiki/img/SE6_users.png)
 
@@ -1971,7 +1972,7 @@ TODO делать раздел Заявки
 - `Дополнительная информация` (2) (содержит дополнительные произвольно задаваемые параметры, которые можно сортировать по категориям)
 - `Доступ`
 - `Активен` (чекбокс)
-- `Зарегестрирован` (отображается дата регистрации пользователя)
+- `Зарегистрирован` (отображается дата регистрации пользователя)
 
 
 # Меню Редактор
@@ -2008,7 +2009,7 @@ TODO делать раздел Редактор
         - `Триггеры`
         - `Шаблон`
         - `Включено` (чекбокс)
-    - `Триггеры` (индетификаторы события для запуска рассылки)
+    - `Триггеры` (идентификаторы события для запуска рассылки)
         - `Наименование`
         - `Код`
         - `Уведомления`
@@ -2017,6 +2018,55 @@ TODO делать раздел Редактор
     - `Пользователи` (список с добавлением/удалением)
     - `Роли` (список с добавлением/удалением)
 
+
+## Макропеременные
+
+[**Содержание**](#Содержание)
+
+Используются преимущественно в письмах.
+Например передача Email пользователя из контроллера в шаблон письма происходит следующим образом:
+
+```php
+/** @param string $this->userid Ид пользователя **/
+$message = $trigger->run($this->triggername, array('id_user'=> $this->userid));
+```
+
+Прием на стороне шаблона выглядит так (Настройки -> Уведомления -> Шаблоны -> Карточка -> _Получатель_ - `[USER.EMAIL]`):
+
+![](http://cms.siteedit.ru/wiki/img/SE6_macro_variables.png)
+
+Далее перечислены переменные к которым модно обращаться в шаблоне:
+
+| Выражение               | Описание                   |
+| ----------------------- | -------------------------- |
+| `[USER.ID]`             | идентификатор пользователя |
+| `[USER.ID_AFFILIATE]`   | идентификатор партнера     |
+| `[USER.USERNAME]`       | логин                      |
+| `[USER.IS_ACTIVE]`      | активен                    |
+| `[USER.IS_SUPERADMIN]`  | суперадмин                 |
+| `[USER.IS_MANAGER]`     | менеджер                   |
+| `[USER.PERSON_NAME]`    | имя пользователя           |
+| `[USER.SEX]`            | пол                        |
+| `[USER.BIRTH_DATE]`     | дата рождения              |
+| `[USER.EMAIL]`          | email                      |
+| `[USER.EMAIL_CONFIRM]`  | email подтвержден          |
+| `[USER.PHONE]`          | телефон                    |
+| `[USER.PHONE_CONFIRM]`  | телефон подтвержден        |
+| `[USER.IP]`             | ip                         |
+| `[USER.CREATED_AT]`     | дата создания пользователя |
+
+| Выражение              | Описание                    |
+| ---------------------- | --------------------------- |
+| `[APP.ID]`             | идентификатор               |
+| `[APP.APP_NAME]`       | уникальное название проекта |
+| `[APP.CAPTION]`        | наименование проекта        |
+| `[APP.LANG]`           | язык                        |
+| `[APP.ID_LANG]`        | идентификатор языка         |
+| `[APP.DOMAIN]`         | домен                       |
+| `[APP.DOMAINREDIRECT]` | домен переадресации         |
+| `[APP.FROM_EMAIL]`     | email                       |
+| `[APP.SMS_PHONE]`      | телефон                     |
+| `[APP.SMS_SENDER]`     | отправитель смс             |
 
 
 # Мультиязычность
