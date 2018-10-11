@@ -1042,7 +1042,7 @@ DB::saveManyToMany($id, $this->input["discounts"], array("table" => "shop_discou
 
 ```php
 $u = new DB('shop_price', 'sp');  // подключаемся к таблице shop_price и присваиваем псевдоним sp
-$u->select('COUNT(*) `count`');   // отобрать данные из строчки
+$u->select('COUNT(*) `count`');   // отобрать данные из строчек
 $result = $u->getList();          // получить данные
 ```
 
