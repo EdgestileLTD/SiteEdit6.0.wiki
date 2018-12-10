@@ -33,7 +33,7 @@
         - [JavaScript](#javascript)
         - [SQL запросы к DB](#sql-запросы-к-db)
         - [MySQL таблицы](#mysql-таблицы)
-    - [cистемные модули](#cистемные-модули)
+    - [системные модули](#системные-модули)
         - [section.module.php](#sectionmodulephp)
         - [auth.module.php](#authmodulephp)
         - [trigger.module.php](#triggermodulephp)
