@@ -139,7 +139,7 @@
 ```html
 <div class="container">
     <div class="row">
-        <div class="col-4">{{ module('group.main', 'home') }}</div>
+        <div class="col-4">{{ module('group.main', 'news') }}</div>
         <div class="col">{{ module('slider.main') }}</div>
     </div>
 </div>
