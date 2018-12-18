@@ -1,126 +1,152 @@
-# dropdown.css
+# group
 
-**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader](#indexheader)**
+## html
 
-```css
-.dropdown-submenu {
-    position: relative;
-}
-
-.dropdown-submenu>.dropdown-menu {
-    top: 0;
-    left: 100%;
-    margin-top: -6px;
-    margin-left: -1px;
-    -webkit-border-radius: 0 6px 6px 6px;
-    -moz-border-radius: 0 6px 6px;
-    border-radius: 0 6px 6px 6px;
-}
-
-.dropdown-submenu:hover>.dropdown-menu {
-    display: block;
-}
-
-.dropdown-submenu>a:after {
-    display: block;
-    content: " ";
-    float: right;
-    width: 0;
-    height: 0;
-    border-color: transparent;
-    border-style: solid;
-    border-width: 5px 0 5px 5px;
-    border-left-color: #ccc;
-    margin-top: 5px;
-    margin-right: -10px;
-}
-
-.dropdown-submenu:hover>a:after {
-    border-left-color: rgb(109, 109, 109);
-}
-
-.dropdown-submenu.pull-left {
-    float: none;
-}
-
-.dropdown-submenu.pull-left>.dropdown-menu {
-    left: -100%;
-    margin-left: 10px;
-    -webkit-border-radius: 6px 0 6px 6px;
-    -moz-border-radius: 6px 0 6px 6px;
-    border-radius: 6px 0 6px 6px;
-}
-```
-
-
-# nav
-
-**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader](#indexheader)**
+**[html](#html), [css](#css), [indexslider](#indexslider), [ссылка](#ссылка)**
 
 ```html
-<link rel="stylesheet" href="/css/dropdown.css">
-
-<!-- в модуле indexheader вставить -->
-<!-- {% include 'nav2.html' ignore missing with {'menu': nav('menu', {'isTree':true})} only %} -->
-
-<!-- Дерево навигации -->
+<!-- Дерево списка -->
 {% spaceless %}
-    <nav class="navbar navbar-expand-lg navbar-light">
-        <div id="navbarSupportedContent" class="collapse navbar-collapse">
-            <ul class="nav navbar-nav">
-                {% for item in menu %}
-                    {% if item.items %}
-                        <li id="id{{ item.id }}" class="nav-item">
-                            <a class="nav-link dropdown-toggle" href="{{ item.url }}" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                {{ item.name }}
-                            </a>
-                            {% include "nav2element.html" with {'menu': item.items } %}
+    <div class="actions">
+        <a href="/">
+            <svg class="group-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 200 200" xml:space="preserve">
+                <path style="fill:#010002;" d="M132.447,46.884h-88.02l7.267-7.267c4.531-4.531,4.531-11.873,0-16.41
+                    c-4.531-4.531-11.873-4.531-16.41,0l-27.07,27.07c-0.005,0.005-0.011,0.005-0.011,0.005L0,58.491l8.202,8.197
+                    c0,0,0.005,0.005,0.011,0.016L37.214,95.7c2.268,2.268,5.238,3.399,8.202,3.399c2.975,0,5.939-1.131,8.208-3.399
+                    c4.531-4.531,4.531-11.873,0-16.41l-9.197-9.197h88.02c23.459,0,42.544,19.091,42.544,42.544s-19.091,42.544-42.544,42.544H16.421
+                    c-6.413,0-11.607,5.194-11.607,11.602c0,6.407,5.194,11.602,11.607,11.602h116.026c36.257,0,65.747-29.496,65.747-65.747
+                    S168.703,46.884,132.447,46.884z"/>
+            </svg>
+        </a>
+    </div>
+    <div>
+        <!-- тело рекурсии -->
+        {% macro list(items, indent) %}
+            {% import _self as tree %}
+            {% if indent <= 4 %}
+                {% set indent = indent + 1 %}
+            {% endif %}
+
+            <ul class="list-group">
+                <!-- Перебор дерева списка -->
+                {% for item in items %}
+                    <div class="input-group">
+
+                        <li class="list-group-item link" id="id{{ item.id }}">
+                            <!-- Вывод родительских страниц -->
+                            <a
+                                class="text-secondary group-a{{ indent }}"
+                                href="{{ item.url }}"
+                            >{{ item.name }}</a>
                         </li>
-                    {% else %}
-                        <li id="id{{ item.id }}" class="nav-item">
-                            <a class="nav-link" href="{{ item.url }}" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                {{ item.name }}
-                            </a>
+
+                        <div class="input-group-append">
+                            <!-- Вывод дочерних страниц -->
+                            {% if item.items %}
+                                <button type="button" class="btn btn-sm btn-outline-secondary right float-right" data-toggle="collapse" data-parent="#id{{ item.id }}" href="#id{{ item.id }}_child">
+                                    <svg class="group-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 306 306" xml:space="preserve">
+                                            <polygon points="270.3,58.65 153,175.95 35.7,58.65 0,94.35 153,247.35 306,94.35   "/>
+                                    </svg>
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if item.items %}
+                        <li class="list-group-item collapse group-li" id="id{{ item.id }}_child">
+                            <!-- Рекурсивный вызов списка. Вызов макроса Twig -->
+                            {{ tree.list(item.items, indent) }}
                         </li>
                     {% endif %}
 
                 {% endfor %}
-
             </ul>
-        </div>
-    </nav>
+        {% endmacro %}
+        <!-- Рекурсивный вызов списка. Вызов макроса Twig -->
+        {% import _self as tree %}
+        {% set indent = 0 %}
+        {{ tree.list(part.groups.items, indent) }}
+    </div>
 {% endspaceless %}
 ```
 
+## css
 
-# navelement
+**[html](#html), [css](#css), [indexslider](#indexslider), [ссылка](#ссылка)**
 
-**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader](#indexheader)**
+```css
+.group-a1{
+    height:100%;
+    padding-left:0;
+}
 
-```html
-<ul class="dropdown-menu">
-    {% for item in menu %}
-        {% if item.items %}
-           <li id="id{{ item.id }}" class="dropdown-submenu">
-                <a href="{{ item.url }}" class="dropdown-item dropdown-toggle">{{ item.name }}</a>
-                {% include "nav2element.html" with {'menu': item.items } %}
-            </li>
-        {% else %}
-            <li id="id{{ item.id }}">
-                <a href="{{ item.url }}" class="dropdown-item">{{ item.name }}</a>
-            </li>
-        {% endif %}
-    {% endfor %}
-</ul>
+.group-a2{
+    height:100%;
+    padding-left:10;
+}
+
+.group-a3{
+    height:100%;
+    padding-left:20;
+}
+
+.group-a4{
+    height:100%;
+    padding-left:30;
+}
+
+.group-a5{
+    height:100%;
+    padding-left:40;
+}
+
+.group-li{
+    color:undefined;
+    background-color:undefined;
+    padding:0;
+    border:0;
+}
+
+.group-svg{
+    width:20px;
+    height:20px;
+    enable-background:new 0 0 306 306;
+}
+
+.link {
+    height:40px;
+    min-width: 200px;
+    flex: 1;
+}
+
+.link a {
+    display: block; /* Ссылка как блочный элемент */
+    height: 100%; /* Высота на весь слой */
+}
+
+.actions {
+    text-align: right;
+    margin: 10px;
+}
 ```
 
+# indexslider
 
-# indexheader
-
-**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader](#indexheader)**
+**[html](#html), [css](#css), [indexslider](#indexslider), [ссылка](#ссылка)**
 
 Шаблон подключения модуля
 
 ```html
-{% include 'nav.html' ignore missing with {'menu': nav('nav', {'isTree':true})} only %}
+<div class="container">
+    <div class="row">
+        <div class="col-4">{{ module('group.main', 'news') }}</div>
+        <div class="col">{{ module('slider.main') }}</div>
+    </div>
+</div>
 ```
+
+## ссылка
+
+Разделы - Настройки - Шаблон ссылки категорий
+
+    /index/cat/{code}
