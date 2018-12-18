@@ -1,6 +1,6 @@
 # dropdown.css
 
-**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader шаблон подключения модуля](#indexheader-шаблон-подключения-модуля)**
+**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader](#indexheader)**
 
 ```css
 .dropdown-submenu {
@@ -55,7 +55,7 @@
 
 # nav
 
-**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader шаблон подключения модуля](#indexheader-шаблон-подключения-модуля)**
+**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader](#indexheader)**
 
 ```html
 <link rel="stylesheet" href="/css/dropdown.css">
@@ -95,7 +95,7 @@
 
 # navelement
 
-**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader шаблон подключения модуля](#indexheader-шаблон-подключения-модуля)**
+**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader](#indexheader)**
 
 ```html
 <ul class="dropdown-menu">
@@ -115,12 +115,12 @@
 ```
 
 
-# indexheader. шаблон подключения модуля
+# indexheader
 
-**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader шаблон подключения модуля](#indexheader-шаблон-подключения-модуля)**
+**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader](#indexheader)**
+
+Шаблон подключения модуля
 
 ```html
 {% include 'nav.html' ignore missing with {'menu': nav('nav', {'isTree':true})} only %}
 ```
-
-**[dropdown.css](#dropdowncss), [nav](#nav), [navelement](#navelement), [indexheader шаблон подключения модуля](#indexheader-шаблон-подключения-модуля)**
