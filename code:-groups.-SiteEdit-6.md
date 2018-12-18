@@ -1,8 +1,10 @@
+code: groups. SiteEdit 6
+
 # group
 
 ## html
 
-**[html](#html) [css](#css) [indexslider](#indexslider)**
+**[html](#html) [css](#css) [indexslider](#indexslider) [ссылка](#ссылка)**
 
 ```html
 <!-- Дерево списка -->
@@ -72,7 +74,7 @@
 
 ## css
 
-**[html](#html) [css](#css) [indexslider](#indexslider)**
+**[html](#html) [css](#css) [indexslider](#indexslider) [ссылка](#ссылка)**
 
 ```css
 .group-a1{
@@ -132,7 +134,7 @@
 
 # indexslider
 
-**[html](#html) [css](#css) [indexslider](#indexslider)**
+**[html](#html) [css](#css) [indexslider](#indexslider) [ссылка](#ссылка)**
 
 Шаблон подключения модуля
 
@@ -144,3 +146,9 @@
     </div>
 </div>
 ```
+
+## ссылка
+
+Разделы - Настройки - Шаблон ссылки категорий
+
+    /index/cat/{code}
