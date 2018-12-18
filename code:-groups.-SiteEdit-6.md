@@ -1,7 +1,5 @@
 # group
 
-**[html](#html) [css](#css) [indexslider](#indexslider)**
-
 ## html
 
 **[html](#html) [css](#css) [indexslider](#indexslider)**
