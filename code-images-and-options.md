@@ -128,5 +128,3 @@
     padding: 10px
 }
 ```
-
-**[html](#html), [css](#css)**
