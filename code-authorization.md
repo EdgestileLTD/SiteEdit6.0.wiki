@@ -2,7 +2,7 @@
 
 # authorization
 
-## template.html
+## template
 
 **[template](#template), [html](#html), [js](#js), [controller](#controller)**
 
@@ -45,7 +45,7 @@
 </html>
 ```
 
-## html.html
+## html
 
 **[template](#template), [html](#html), [js](#js), [controller](#controller)**
 
@@ -86,7 +86,7 @@
 </form>
 ```
 
-## js.js
+## js
 
 **[template](#template), [html](#html), [js](#js), [controller](#controller)**
 
@@ -121,7 +121,7 @@ $("#formAuthorization").on('submit', function(e){
 });
 ```
 
-## controller.php
+## controller
 
 **[template](#template), [html](#html), [js](#js), [controller](#controller)**
 
