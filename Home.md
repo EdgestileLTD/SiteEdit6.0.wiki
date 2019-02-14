@@ -1259,6 +1259,8 @@ _Методы_:
 | **seUserEmail**       | *вне_класса*                      | -                             | $\_SESSION['AUTH_USER']['email']                                                                                                                                                                               |
 | **seUserPhone**       | *вне_класса*                      | -                             | $\_SESSION['AUTH_USER']['phone']                                                                                                                                                                               |
 
+> Метод isAuth() аналогичен checkSession
+
 ### trigger.module.php
 
 [**содержание**](#содержание)
