@@ -1,4 +1,4 @@
-![](http://cms.siteedit.ru/wiki/img/button_up.md.png)
+![](http://cms.siteedit.ru/wiki/img/SE6_button_up.png)
 
 # button up
 
