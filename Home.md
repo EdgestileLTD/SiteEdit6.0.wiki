@@ -20,6 +20,7 @@
             - [collection](#collection)
             - [collectionimages](#collectionimages)
             - [groupimages](#groupimages)
+            - [getImage](#getImage)
         - [методы шаблонизатора TWIG](#методы-шаблонизатора-twig)
     - [подменю редактор модуля](#подменю-редактор-модуля)
         - [создание модуля](#создание-модуля)
